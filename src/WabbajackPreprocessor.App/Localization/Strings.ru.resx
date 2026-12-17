@@ -110,4 +110,6 @@
   <data name="AboutRepoButton" xml:space="preserve"><value>Репозиторий GitHub</value></data>
   <data name="RestartPendingNote" xml:space="preserve"><value>Новый язык будет использован после перезапуска.</value></data>
   <data name="RestartNowButton" xml:space="preserve"><value>Перезапустить сейчас</value></data>
+  <data name="WarnInstalledCopyFmt" xml:space="preserve"><value>Эта папка — модлист, установленный Wabbajack, а не экземпляр, из которого он компилируется. Записи списка Ignore указывают на файлы, которые никогда не устанавливаются, поэтому отсутствующие записи Ignore не показаны среди устаревших записей (пропущено: {0}). Чтобы очистить файл настроек, откройте копию в папке, из которой вы компилируете.</value></data>
+  <data name="WarnPossiblyInstalledCopy" xml:space="preserve"><value>Все записи списка Ignore указывают на отсутствующие элементы. Обычно это значит, что эта папка — модлист, установленный Wabbajack, а не экземпляр, из которого он компилируется, поэтому эти записи показаны, но не отмечены. Проверьте их, прежде чем удалять.</value></data>
 </root>

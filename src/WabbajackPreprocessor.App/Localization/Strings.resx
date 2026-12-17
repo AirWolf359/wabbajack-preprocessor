@@ -113,4 +113,6 @@
   <data name="AboutRepoButton" xml:space="preserve"><value>GitHub repository</value></data>
   <data name="RestartPendingNote" xml:space="preserve"><value>The new language will be used after a restart.</value></data>
   <data name="RestartNowButton" xml:space="preserve"><value>Restart now</value></data>
+  <data name="WarnInstalledCopyFmt" xml:space="preserve"><value>This folder is a modlist installed by Wabbajack, not the instance it is compiled from. Entries in the Ignore list point at files that are never installed, so missing Ignore entries are not listed under Stale entries ({0} skipped). To clean up the settings file, open the copy in the folder you compile from.</value></data>
+  <data name="WarnPossiblyInstalledCopy" xml:space="preserve"><value>Every entry in the Ignore list points at something missing. That usually means this folder is a modlist installed by Wabbajack rather than the instance it is compiled from, so those entries are listed but not selected. Check them before removing any.</value></data>
 </root>

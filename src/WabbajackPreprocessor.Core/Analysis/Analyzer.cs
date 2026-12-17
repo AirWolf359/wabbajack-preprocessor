@@ -1,5 +1,6 @@
 using WabbajackPreprocessor.Core.Mo2;
 using WabbajackPreprocessor.Core.Settings;
+using WabbajackPreprocessor.Core.Wabbajack;
 
 namespace WabbajackPreprocessor.Core.Analysis;
 
@@ -9,7 +10,10 @@ namespace WabbajackPreprocessor.Core.Analysis;
 /// </summary>
 public static class Analyzer
 {
-    public static AnalysisResult Analyze(CompilerSettings settings, Mo2Instance instance)
+    /// <param name="origin">From <see cref="InstanceOriginDetector"/>. On an installed
+    /// copy, missing Ignore entries say nothing about the author's real instance.</param>
+    public static AnalysisResult Analyze(
+        CompilerSettings settings, Mo2Instance instance, InstanceOrigin origin = InstanceOrigin.Unknown)
     {
         var warnings = new List<AnalysisWarning>();
 
@@ -47,6 +51,25 @@ public static class Analyzer
 
         var (staleEntries, redundantAlwaysEnabled) =
             FindStaleEntries(settings, instance, enabledMods, disabledIn);
+
+        // Ignore entries are paths the author excluded from compilation, so an installed
+        // copy never has them. Wabbajack confirmed this is an install: drop them. Only a
+        // heuristic says so: keep them, but flagged so nothing is pre-selected.
+        if (origin == InstanceOrigin.WabbajackInstall)
+        {
+            var skipped = staleEntries.RemoveAll(e =>
+                e.List == TagList.Ignore && e.Kind == StaleEntryKind.Missing);
+            warnings.Add(new AnalysisWarning(WarningKind.InstalledCopy, Count: skipped));
+        }
+        else if (origin == InstanceOrigin.LikelyInstall)
+        {
+            for (var i = 0; i < staleEntries.Count; i++)
+            {
+                if (staleEntries[i] is { List: TagList.Ignore, Kind: StaleEntryKind.Missing })
+                    staleEntries[i] = staleEntries[i] with { LikelyInstallArtifact = true };
+            }
+            warnings.Add(new AnalysisWarning(WarningKind.PossiblyInstalledCopy));
+        }
         var disabledMods = FindDisabledMods(settings, instance, enabledMods, disabledIn);
         var modsWithoutDownload = FindModsWithoutDownload(settings, instance, enabledMods, warnings);
 
@@ -60,6 +83,7 @@ public static class Analyzer
         return new AnalysisResult
         {
             ProfilesUsed = profilesUsed,
+            Origin = origin,
             StaleEntries = staleEntries,
             RedundantAlwaysEnabled = redundantAlwaysEnabled,
             DisabledMods = disabledMods,

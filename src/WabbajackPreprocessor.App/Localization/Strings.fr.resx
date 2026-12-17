@@ -110,4 +110,6 @@
   <data name="AboutRepoButton" xml:space="preserve"><value>Dépôt GitHub</value></data>
   <data name="RestartPendingNote" xml:space="preserve"><value>La nouvelle langue sera utilisée après un redémarrage.</value></data>
   <data name="RestartNowButton" xml:space="preserve"><value>Redémarrer maintenant</value></data>
+  <data name="WarnInstalledCopyFmt" xml:space="preserve"><value>Ce dossier est une modlist installée par Wabbajack, et non l&apos;instance à partir de laquelle elle est compilée. Les entrées de la liste Ignore désignent des fichiers qui ne sont jamais installés : les entrées Ignore manquantes ne figurent donc pas dans les entrées obsolètes ({0} ignorée(s)). Pour nettoyer le fichier de paramètres, ouvrez la copie du dossier à partir duquel vous compilez.</value></data>
+  <data name="WarnPossiblyInstalledCopy" xml:space="preserve"><value>Toutes les entrées de la liste Ignore désignent un élément manquant. Cela signifie généralement que ce dossier est une modlist installée par Wabbajack plutôt que l&apos;instance à partir de laquelle elle est compilée : ces entrées sont donc listées mais pas cochées. Vérifiez-les avant d&apos;en supprimer.</value></data>
 </root>

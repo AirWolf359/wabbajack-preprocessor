@@ -110,4 +110,6 @@
   <data name="AboutRepoButton" xml:space="preserve"><value>Repozytorium GitHub</value></data>
   <data name="RestartPendingNote" xml:space="preserve"><value>Nowy język zostanie użyty po ponownym uruchomieniu.</value></data>
   <data name="RestartNowButton" xml:space="preserve"><value>Uruchom ponownie teraz</value></data>
+  <data name="WarnInstalledCopyFmt" xml:space="preserve"><value>Ten folder to modlista zainstalowana przez Wabbajack, a nie instancja, z której jest kompilowana. Wpisy z listy Ignore wskazują pliki, które nigdy nie są instalowane, dlatego brakujące wpisy Ignore nie są pokazywane w nieaktualnych wpisach (pominięto: {0}). Aby uporządkować plik ustawień, otwórz kopię z folderu, z którego kompilujesz.</value></data>
+  <data name="WarnPossiblyInstalledCopy" xml:space="preserve"><value>Każdy wpis z listy Ignore wskazuje na coś, czego brakuje. Zwykle oznacza to, że ten folder jest modlistą zainstalowaną przez Wabbajack, a nie instancją, z której jest kompilowana, dlatego te wpisy są pokazane, ale nie zaznaczone. Sprawdź je przed usunięciem.</value></data>
 </root>

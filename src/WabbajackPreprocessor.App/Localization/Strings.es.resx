@@ -110,4 +110,6 @@
   <data name="AboutRepoButton" xml:space="preserve"><value>Repositorio de GitHub</value></data>
   <data name="RestartPendingNote" xml:space="preserve"><value>El nuevo idioma se usará tras reiniciar.</value></data>
   <data name="RestartNowButton" xml:space="preserve"><value>Reiniciar ahora</value></data>
+  <data name="WarnInstalledCopyFmt" xml:space="preserve"><value>Esta carpeta es una modlist instalada por Wabbajack, no la instancia desde la que se compila. Las entradas de la lista Ignore apuntan a archivos que nunca se instalan, así que las entradas Ignore que faltan no se muestran en las entradas obsoletas ({0} omitida(s)). Para limpiar el archivo de ajustes, abre la copia de la carpeta desde la que compilas.</value></data>
+  <data name="WarnPossiblyInstalledCopy" xml:space="preserve"><value>Todas las entradas de la lista Ignore apuntan a algo que falta. Normalmente eso significa que esta carpeta es una modlist instalada por Wabbajack y no la instancia desde la que se compila, por eso esas entradas se muestran pero no se marcan. Revísalas antes de quitar ninguna.</value></data>
 </root>

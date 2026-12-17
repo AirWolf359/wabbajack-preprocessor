@@ -12,8 +12,9 @@ public partial class StaleEntryItem : ObservableObject
     public StaleEntryItem(StaleEntry finding)
     {
         Finding = finding;
-        // Redundant AlwaysEnabled entries are harmless, so leave them unchecked by default.
-        _remove = finding.Kind != StaleEntryKind.RedundantAlwaysEnabled;
+        // Redundant AlwaysEnabled entries are harmless, and entries flagged as installed-copy
+        // artifacts are probably not stale in the real instance: leave both unchecked.
+        _remove = finding.Kind != StaleEntryKind.RedundantAlwaysEnabled && !finding.LikelyInstallArtifact;
     }
 
     public StaleEntry Finding { get; }

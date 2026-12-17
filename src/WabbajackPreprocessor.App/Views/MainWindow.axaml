@@ -145,6 +145,11 @@
             <TextBlock Classes="detail" Text="{Binding InstanceSummary}" />
             <TextBlock Text="{Binding ProfilesSummary}" TextWrapping="Wrap"
                        IsVisible="{Binding HasAnalysis}" />
+            <Border IsVisible="{Binding HasOriginBanner}"
+                    Background="#38D89A20" BorderBrush="#A0D89A20" BorderThickness="1"
+                    CornerRadius="4" Padding="10,6">
+                <TextBlock TextWrapping="Wrap" Text="{Binding OriginBanner}" />
+            </Border>
         </StackPanel>
 
         <!-- Bottom: status + apply -->

@@ -29,6 +29,17 @@ in `Wabbajack.Common/Ext.cs`).
   `KnownFolders.WabbajackAppLocal.Combine("saved_settings")`; `WabbajackAppLocal` =
   `%LOCALAPPDATA%\Wabbajack`). The file is a JSON array of absolute path strings,
   most-recently-saved first.
+- **Registry of installs**: the same `saved_settings` folder holds one
+  `install-settings-<16 hex>.json` per modlist Wabbajack has installed, shaped
+  `{ "ModListLocation": "...\\List.wabbajack", "InstallLocation": "C:\\...\\List",
+  "DownloadLocation": "C:\\...\\List\\downloads", "Metadata": null }` (`Metadata` may
+  instead hold gallery data). The preprocessor reads these, read-only, to tell an
+  **installed copy** of a modlist from the **development instance** it was compiled from:
+  a folder listed as an `InstallLocation` and never compiled from is an installed copy.
+  The two look identical on disk, because Wabbajack ships the `.compiler_settings`
+  file inside the modlist (it is a config extension, see §2.1) and rewrites its paths
+  to the install location. On an installed copy every `Ignore` entry is missing by
+  construction, since ignored files are never compiled in.
 - The file is (re)written by `BaseCompilerVM.SaveSettings()` on essentially every edit in the
   compiler UI (including every click in the file-manager tree), serialized **indented**
   (`WriteIndented = true`).

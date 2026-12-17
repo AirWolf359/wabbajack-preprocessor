@@ -24,6 +24,9 @@ Windows exe.
     (`modlist.txt`), `Mo2Instance` (scans `mods/`, `profiles/`, downloads)
   - `Analysis/` — `Analyzer` (produces the three finding lists + warnings),
     `SettingsUpdater` (applies a `SettingsUpdatePlan`)
+  - `Wabbajack/` — read-only access to Wabbajack's own records in
+    `%LOCALAPPDATA%\Wabbajack\saved_settings`, used to tell an installed copy of a
+    modlist from the dev instance (`InstanceOriginDetector`)
   - `RelPaths` — Wabbajack-style relative path helpers
 - `src/WabbajackPreprocessor.App` — Avalonia MVVM GUI (CommunityToolkit.Mvvm).
   `MainViewModel` orchestrates; row types live in `ViewModels/FindingItems.cs`.
