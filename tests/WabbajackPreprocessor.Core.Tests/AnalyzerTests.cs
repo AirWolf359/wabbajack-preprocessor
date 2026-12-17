@@ -1,6 +1,7 @@
 using WabbajackPreprocessor.Core.Analysis;
 using WabbajackPreprocessor.Core.Mo2;
 using WabbajackPreprocessor.Core.Settings;
+using WabbajackPreprocessor.Core.Wabbajack;
 
 namespace WabbajackPreprocessor.Core.Tests;
 
@@ -151,6 +152,43 @@ public sealed class AnalyzerTests : IDisposable
 
         // Orphan.7z has no .meta -> warning.
         Assert.Contains(result.Warnings, w => w.Kind == WarningKind.DownloadsWithoutMeta && w.Count == 1);
+    }
+
+    [Fact]
+    public void Installed_Copy_Drops_Missing_Ignore_Entries_With_A_Warning()
+    {
+        // Fixture Ignore list: "logs" exists, "mods\LongGoneMod" does not.
+        var result = Analyzer.Analyze(MakeSettings(), Mo2Instance.Load(_source), InstanceOrigin.WabbajackInstall);
+
+        Assert.DoesNotContain(result.StaleEntries, e => e.List == TagList.Ignore);
+        var warning = Assert.Single(result.Warnings, w => w.Kind == WarningKind.InstalledCopy);
+        Assert.Equal(1, warning.Count);
+        // Other lists are unaffected: the NoMatchInclude duplicate is still reported.
+        Assert.Contains(result.StaleEntries, e => e.Kind == StaleEntryKind.Duplicate);
+        Assert.Equal(InstanceOrigin.WabbajackInstall, result.Origin);
+    }
+
+    [Fact]
+    public void Likely_Installed_Copy_Keeps_Missing_Ignore_Entries_Flagged()
+    {
+        var result = Analyzer.Analyze(MakeSettings(), Mo2Instance.Load(_source), InstanceOrigin.LikelyInstall);
+
+        var ignoreEntry = Assert.Single(result.StaleEntries, e => e.List == TagList.Ignore);
+        Assert.True(ignoreEntry.LikelyInstallArtifact);
+        Assert.All(result.StaleEntries.Where(e => e.List != TagList.Ignore),
+            e => Assert.False(e.LikelyInstallArtifact));
+        Assert.Contains(result.Warnings, w => w.Kind == WarningKind.PossiblyInstalledCopy);
+    }
+
+    [Fact]
+    public void Unknown_Origin_Reports_Ignore_Entries_Normally()
+    {
+        var result = Analyzer.Analyze(MakeSettings(), Mo2Instance.Load(_source));
+
+        var ignoreEntry = Assert.Single(result.StaleEntries, e => e.List == TagList.Ignore);
+        Assert.False(ignoreEntry.LikelyInstallArtifact);
+        Assert.DoesNotContain(result.Warnings,
+            w => w.Kind is WarningKind.InstalledCopy or WarningKind.PossiblyInstalledCopy);
     }
 
     [Fact]

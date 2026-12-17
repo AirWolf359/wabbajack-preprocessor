@@ -17,7 +17,13 @@ public enum StaleEntryKind
 
 /// <summary>A tag-list entry the user may want to remove. <paramref name="Index"/> is the
 /// entry's position in its list at analysis time (used for precise removal).</summary>
-public sealed record StaleEntry(TagList List, int Index, string Entry, StaleEntryKind Kind);
+public sealed record StaleEntry(TagList List, int Index, string Entry, StaleEntryKind Kind)
+{
+    /// <summary>A missing Ignore entry on a folder that looks like an installed copy:
+    /// probably not stale at all in the author's real instance, so the UI must not
+    /// pre-select it for removal.</summary>
+    public bool LikelyInstallArtifact { get; init; }
+}
 
 /// <summary>A mod that is disabled (per Wabbajack's rules) in every selected profile and
 /// not yet marked AlwaysEnabled. An empty <see cref="DisabledInProfiles"/> means the mod
@@ -69,6 +75,12 @@ public enum WarningKind
     DownloadsWithoutMeta,
     /// <summary>Count download .meta files are marked unknownArchive=true.</summary>
     UnknownArchiveMetas,
+    /// <summary>Wabbajack's records show this folder is an installed copy; Count Ignore
+    /// entries were left out of Stale entries because they are meaningless here.</summary>
+    InstalledCopy,
+    /// <summary>Every Ignore entry is missing, which suggests an installed copy; those
+    /// entries are listed but not pre-selected.</summary>
+    PossiblyInstalledCopy,
 }
 
 public sealed record AnalysisWarning(WarningKind Kind, string? Subject = null, int Count = 0);
@@ -76,6 +88,9 @@ public sealed record AnalysisWarning(WarningKind Kind, string? Subject = null, i
 public sealed class AnalysisResult
 {
     public required IReadOnlyList<string> ProfilesUsed { get; init; }
+
+    /// <summary>Whether the analyzed folder is a development instance or an installed copy.</summary>
+    public Wabbajack.InstanceOrigin Origin { get; init; }
 
     /// <summary>Dead references only: missing paths and duplicates.</summary>
     public required IReadOnlyList<StaleEntry> StaleEntries { get; init; }

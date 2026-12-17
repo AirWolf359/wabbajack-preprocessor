@@ -110,4 +110,6 @@
   <data name="AboutRepoButton" xml:space="preserve"><value>GitHub-Repository</value></data>
   <data name="RestartPendingNote" xml:space="preserve"><value>Die neue Sprache wird nach einem Neustart verwendet.</value></data>
   <data name="RestartNowButton" xml:space="preserve"><value>Jetzt neu starten</value></data>
+  <data name="WarnInstalledCopyFmt" xml:space="preserve"><value>Dieser Ordner ist eine von Wabbajack installierte Modliste, nicht die Instanz, aus der sie kompiliert wird. Einträge der Ignore-Liste verweisen auf Dateien, die nie installiert werden, daher werden fehlende Ignore-Einträge nicht unter „Veraltete Einträge“ aufgeführt ({0} übersprungen). Um die Settings-Datei aufzuräumen, öffne die Kopie in dem Ordner, aus dem du kompilierst.</value></data>
+  <data name="WarnPossiblyInstalledCopy" xml:space="preserve"><value>Jeder Eintrag der Ignore-Liste verweist auf etwas, das fehlt. Das bedeutet meist, dass dieser Ordner eine von Wabbajack installierte Modliste ist und nicht die Instanz, aus der kompiliert wird. Diese Einträge werden daher aufgeführt, aber nicht markiert. Prüfe sie, bevor du etwas entfernst.</value></data>
 </root>

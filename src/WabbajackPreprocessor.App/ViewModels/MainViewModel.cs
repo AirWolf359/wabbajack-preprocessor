@@ -7,6 +7,7 @@ using WabbajackPreprocessor.App.Localization;
 using WabbajackPreprocessor.Core.Analysis;
 using WabbajackPreprocessor.Core.Mo2;
 using WabbajackPreprocessor.Core.Settings;
+using WabbajackPreprocessor.Core.Wabbajack;
 
 namespace WabbajackPreprocessor.App.ViewModels;
 
@@ -103,6 +104,12 @@ public partial class MainViewModel : ViewModelBase
     private string _profilesSummary = "";
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasOriginBanner))]
+    private string _originBanner = "";
+
+    public bool HasOriginBanner => OriginBanner.Length > 0;
+
+    [ObservableProperty]
     private string _statusMessage = L.Get("StatusInitial");
 
     [ObservableProperty]
@@ -146,6 +153,7 @@ public partial class MainViewModel : ViewModelBase
     {
         try
         {
+            OriginBanner = "";
             var path = SettingsPath.Trim().Trim('"');
             if (!File.Exists(path))
             {
@@ -167,7 +175,15 @@ public partial class MainViewModel : ViewModelBase
                 downloads = null; // let Mo2Instance fall back to ModOrganizer.ini / <source>\downloads
 
             var instance = Mo2Instance.Load(source, downloads);
-            var result = Analyzer.Analyze(_settings, instance);
+            var origin = InstanceOriginDetector.Detect(
+                Path.GetFullPath(path), source, _settings, WabbajackRecords.Load());
+            var result = Analyzer.Analyze(_settings, instance, origin);
+
+            // Shown above the tabs, not just in Warnings: on an installed copy the whole
+            // Stale entries tab means something different, and that must be unmissable.
+            var originWarning = result.Warnings.FirstOrDefault(w =>
+                w.Kind is WarningKind.InstalledCopy or WarningKind.PossiblyInstalledCopy);
+            OriginBanner = originWarning is null ? "" : "⚠ " + FormatWarning(originWarning);
 
             StaleGroups.Clear();
             foreach (var group in result.StaleEntries.GroupBy(f => f.List).OrderBy(g => g.Key))
@@ -237,6 +253,8 @@ public partial class MainViewModel : ViewModelBase
         WarningKind.DownloadsFolderMissing => L.F("WarnDownloadsFolderMissingFmt", warning.Subject),
         WarningKind.DownloadsWithoutMeta => L.F("WarnDownloadsWithoutMetaFmt", warning.Count),
         WarningKind.UnknownArchiveMetas => L.F("WarnUnknownArchiveMetasFmt", warning.Count),
+        WarningKind.InstalledCopy => L.F("WarnInstalledCopyFmt", warning.Count),
+        WarningKind.PossiblyInstalledCopy => L.Get("WarnPossiblyInstalledCopy"),
         _ => warning.Kind.ToString(),
     };
 
