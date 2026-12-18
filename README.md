@@ -60,6 +60,9 @@ are listed by name at the bottom of the tab: their config files still ship, so
 check those by hand. Files in MO2's `overwrite` folder are never scanned,
 because Wabbajack always ignores that folder.
 
+Every scan reads the mod list and install records fresh, so after updating a
+mod in MO2 you can scan again without pressing Analyze first.
+
 The tab only reports; it never edits mod files. The first scan reads every
 archive and can take a while on a big list (about 20 minutes for a
 1,700-mod list in testing); later scans reuse a cache and take seconds.
