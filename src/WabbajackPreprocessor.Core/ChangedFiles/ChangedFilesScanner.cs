@@ -125,6 +125,7 @@ public static class ChangedFilesScanner
                 .OrderBy(u => u.ModName, StringComparer.OrdinalIgnoreCase)
                 .ThenBy(u => u.BsaName, StringComparer.OrdinalIgnoreCase)
                 .ToList(),
+            UnloadedBsas = UnloadedBsaFinder.Find(settings, instance, profiles),
             Problems = problems.Values.OrderBy(p => p.Subject, StringComparer.OrdinalIgnoreCase).ToList(),
         };
     }
@@ -474,10 +475,7 @@ public static class ChangedFilesScanner
     private static string? MissingPlugin(
         string bsaName, IEnumerable<ArchiveEntryInfo> archiveEntries, HashSet<string> installedNames)
     {
-        const string texturesSuffix = " - Textures";
-        var stem = Path.GetFileNameWithoutExtension(bsaName);
-        if (stem.EndsWith(texturesSuffix, StringComparison.OrdinalIgnoreCase))
-            stem = stem[..^texturesSuffix.Length];
+        var stem = UnloadedBsaFinder.PluginStem(bsaName);
         var plugins = archiveEntries.Select(e => e.FileName)
             .Where(n => Path.GetExtension(n).ToLowerInvariant() is ".esp" or ".esm" or ".esl"
                         && stem.Equals(Path.GetFileNameWithoutExtension(n), StringComparison.OrdinalIgnoreCase))

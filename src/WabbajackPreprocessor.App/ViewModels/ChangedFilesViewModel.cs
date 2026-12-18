@@ -42,6 +42,9 @@ public partial class ChangedFilesViewModel : ObservableObject
     /// files match the download, so they aren't counted as changes.</summary>
     public ObservableCollection<UnpackedBsaItem> UnpackedBsas { get; } = [];
 
+    /// <summary>Mods whose BSA isn't loaded because its plugin is off.</summary>
+    public ObservableCollection<UnloadedBsaItem> UnloadedBsas { get; } = [];
+
     public string? SourcePath => _instance?.SourcePath;
 
     [ObservableProperty]
@@ -65,6 +68,8 @@ public partial class ChangedFilesViewModel : ObservableObject
     [ObservableProperty] private bool _hasProblems;
     [ObservableProperty] private bool _hasUnpackedBsas;
     [ObservableProperty] private string _unpackedBsasHeader = "";
+    [ObservableProperty] private bool _hasUnloadedBsas;
+    [ObservableProperty] private string _unloadedBsasHeader = "";
     [ObservableProperty] private bool _hasModsWithoutArchive;
     [ObservableProperty] private string _modsWithoutArchiveHeader = "";
 
@@ -223,6 +228,8 @@ public partial class ChangedFilesViewModel : ObservableObject
             report.ScannedAt.ToString("g", System.Globalization.CultureInfo.CurrentUICulture),
             report.ModsChecked, report.FilesChecked,
             report.Duration.ToString(@"h\:mm\:ss"), UnresolvedCount);
+        if (UnloadedBsas.Count > 0)
+            text += " " + L.F("ScanUnloadedFmt", UnloadedBsas.Count);
         if (UnpackedBsas.Count > 0)
             text += " " + L.F("ScanUnpackedFmt", UnpackedBsas.Count);
         if (report.ModsWithoutArchive.Count > 0)
@@ -235,6 +242,7 @@ public partial class ChangedFilesViewModel : ObservableObject
     private void RebuildGroups()
     {
         Groups.Clear();
+        RebuildUnloadedBsas();
         RebuildUnpackedBsas();
         RebuildModsWithoutArchive();
         if (_report is null || _settings is null || _instance is null)
@@ -264,6 +272,21 @@ public partial class ChangedFilesViewModel : ObservableObject
 
         foreach (var group in items.GroupBy(i => i.Change.ModName, StringComparer.OrdinalIgnoreCase))
             Groups.Add(new ChangedModGroup(group.Key, [.. group]));
+    }
+
+    private void RebuildUnloadedBsas()
+    {
+        UnloadedBsas.Clear();
+        if (_report is not null && _settings is not null)
+        {
+            foreach (var bsa in _report.UnloadedBsas)
+            {
+                if (!RelPaths.IsCoveredBy($"mods\\{bsa.ModName}", _settings.Ignore))
+                    UnloadedBsas.Add(new UnloadedBsaItem(bsa));
+            }
+        }
+        HasUnloadedBsas = UnloadedBsas.Count > 0;
+        UnloadedBsasHeader = L.F("UnloadedHeaderFmt", UnloadedBsas.Count);
     }
 
     private void RebuildUnpackedBsas()
@@ -334,6 +357,14 @@ public partial class ChangedFilesViewModel : ObservableObject
             _announce(L.F("ScanFailedFmt", e.Message));
         }
     }
+}
+
+public sealed class UnloadedBsaItem(UnloadedBsa bsa)
+{
+    public string ModName { get; } = bsa.ModName;
+
+    public string Detail { get; } = L.F("UnloadedDetailFmt",
+        bsa.Plugin, string.Join(", ", bsa.Profiles), string.Join(", ", bsa.BsaNames));
 }
 
 public sealed class UnpackedBsaItem(UnpackedBsa bsa)

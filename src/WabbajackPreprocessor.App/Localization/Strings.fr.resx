@@ -123,6 +123,10 @@
   <data name="ScanNotYet" xml:space="preserve"><value>Pas encore analysé. Cliquez sur « Scanner » pour comparer les mods compilés aux archives à partir desquelles ils ont été installés.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Dernière analyse {0} : {1} mods et {2} fichiers vérifiés en {3}. {4} fichiers modifiés à examiner.</value></data>
   <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} mods compilés n&apos;ont pas d&apos;archive source dans le dossier de téléchargements et n&apos;ont pas été vérifiés (liste en bas).</value></data>
+  <data name="ScanUnloadedFmt" xml:space="preserve"><value>Mods dont un BSA n'est pas chargé : {0} (liste sous les modifications).</value></data>
+  <data name="UnloadedHeaderFmt" xml:space="preserve"><value>BSA non chargés ({0})</value></data>
+  <data name="UnloadedNote" xml:space="preserve"><value>Le plugin qui charge le BSA est désactivé, donc le jeu ignore les fichiers qu'il contient. Cela peut arriver quand vous réinstallez un mod : MO2 laisse désactivé un plugin que le mod n'avait pas avant. Pour charger le BSA, activez le plugin dans MO2 dans chaque profil indiqué. Si vous l'avez désactivé volontairement, il n'y a rien à faire.</value></data>
+  <data name="UnloadedDetailFmt" xml:space="preserve"><value>{0} est désactivé dans : {1}. Non chargé : {2}.</value></data>
   <data name="ScanUnpackedFmt" xml:space="preserve"><value>BSA décompressés en fichiers libres : {0} (liste sous les modifications).</value></data>
   <data name="UnpackedHeaderFmt" xml:space="preserve"><value>BSA décompressés ({0})</value></data>
   <data name="UnpackedNote" xml:space="preserve"><value>Le BSA contenu dans l'archive de ces mods a été décompressé en fichiers libres. Les fichiers libres remplacent les mêmes fichiers de n'importe quel BSA, quel que soit l'ordre de chargement. Ils se compilent quand même, car Wabbajack les trouve dans le BSA. Si ce n'était pas voulu, réinstallez le mod, puis activez son plugin dans MO2 s'il est désactivé.</value></data>
@@ -223,6 +227,7 @@ Les fichiers du dossier overwrite de MO2 ne sont pas examinés, car Wabbajack ne
   <data name="HelpChangedDo" xml:space="preserve"><value>• Pour voir ce qui a changé dans un fichier texte, cliquez sur « [ShowDiffButton] ».
 • Si vous ne voulez pas distribuer une modification, modifiez le fichier ou réinstallez le mod, puis relancez l'analyse.
 • Si la modification est voulue, cliquez sur « [MarkIntentionalButton] ». Le fichier reste masqué jusqu'à ce qu'il change de nouveau.
+• « BSA non chargés » liste les mods dont le plugin est désactivé, si bien que le jeu ignore leur BSA. Activez le plugin dans MO2 dans chaque profil indiqué, sauf si vous l'avez désactivé volontairement.
 • « BSA décompressés » liste les mods dont le BSA a été transformé en fichiers libres, qui remplacent les mêmes fichiers de n'importe quel BSA. Pour revenir en arrière, réinstallez le mod, puis vérifiez dans MO2 que son plugin est activé.
 • Les mods sans archive ne peuvent pas être vérifiés. Ils sont listés en bas ; parcourez vous-même leurs fichiers de configuration.</value></data>
   <data name="HelpWarningsWhat" xml:space="preserve"><value>Les problèmes qui peuvent rendre les autres onglets incomplets ou arrêter la compilation.</value></data>

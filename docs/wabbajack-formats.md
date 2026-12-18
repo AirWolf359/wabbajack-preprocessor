@@ -331,6 +331,12 @@ A portable MO2 instance root contains:
 └── <modlist name>.compiler_settings  # Wabbajack's settings file (§1)
 ```
 
+`plugins.txt` comes in two forms (MO2's `CreationGamePlugins` and `GamebryoGamePlugins`,
+checked December 2026). Skyrim SE/VR and Fallout 4 list every plugin except the game's own
+masters, with `*` before active ones. Older games list active plugins only, so inactive
+ones are those found just in `loadorder.txt`. `plugins.txt` is written in the system code
+page, `loadorder.txt` in UTF-8; `#` starts a comment.
+
 ### 3.1 `ModOrganizer.ini` (keys Wabbajack reads)
 
 Qt `QSettings` INI. Relevant keys:

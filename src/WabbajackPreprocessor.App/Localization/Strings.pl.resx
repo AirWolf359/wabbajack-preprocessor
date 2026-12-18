@@ -123,6 +123,10 @@
   <data name="ScanNotYet" xml:space="preserve"><value>Jeszcze nie skanowano. Kliknij „Skanuj”, aby porównać kompilowane mody z archiwami, z których je zainstalowano.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Ostatnie skanowanie {0}: sprawdzono {1} modów i {2} plików w {3}. Zmienione pliki do przejrzenia: {4}.</value></data>
   <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>Kompilowane mody bez archiwum źródłowego w folderze pobierania, których nie sprawdzono: {0} (lista na dole).</value></data>
+  <data name="ScanUnloadedFmt" xml:space="preserve"><value>Mody z plikiem BSA, który nie jest ładowany: {0} (lista pod zmianami).</value></data>
+  <data name="UnloadedHeaderFmt" xml:space="preserve"><value>Nieładowane pliki BSA ({0})</value></data>
+  <data name="UnloadedNote" xml:space="preserve"><value>Wtyczka, która ładuje BSA, jest wyłączona, więc gra ignoruje pliki w środku. Może się tak stać po ponownej instalacji moda: MO2 pozostawia wyłączoną wtyczkę, której mod wcześniej nie miał. Aby załadować BSA, włącz wtyczkę w MO2 w każdym podanym profilu. Jeśli wyłączono ją celowo, nie trzeba nic robić.</value></data>
+  <data name="UnloadedDetailFmt" xml:space="preserve"><value>Wtyczka {0} jest wyłączona w: {1}. Nie jest ładowane: {2}.</value></data>
   <data name="ScanUnpackedFmt" xml:space="preserve"><value>Pliki BSA rozpakowane do luźnych plików: {0} (lista pod zmianami).</value></data>
   <data name="UnpackedHeaderFmt" xml:space="preserve"><value>Rozpakowane pliki BSA ({0})</value></data>
   <data name="UnpackedNote" xml:space="preserve"><value>Plik BSA z archiwum tych modów rozpakowano do luźnych plików. Luźne pliki zastępują te same pliki w każdym BSA, niezależnie od kolejności ładowania. Mimo to kompilują się, bo Wabbajack znajduje je wewnątrz BSA. Jeśli tego nie chcesz, zainstaluj mod ponownie, a potem włącz jego wtyczkę w MO2, jeśli jest wyłączona.</value></data>
@@ -223,6 +227,7 @@ Pliki z folderu overwrite w MO2 nie są skanowane, bo Wabbajack nigdy ich nie do
   <data name="HelpChangedDo" xml:space="preserve"><value>• Aby zobaczyć, co się zmieniło w pliku tekstowym, kliknij „[ShowDiffButton]”.
 • Jeśli nie chcesz dostarczać zmiany, popraw plik albo zainstaluj mod ponownie, a potem skanuj jeszcze raz.
 • Jeśli zmiana jest celowa, kliknij „[MarkIntentionalButton]”. Plik pozostanie ukryty, dopóki znów się nie zmieni.
+• „Nieładowane pliki BSA” to lista modów, których wtyczka jest wyłączona, więc gra ignoruje ich BSA. Włącz wtyczkę w MO2 w każdym podanym profilu, chyba że wyłączono ją celowo.
 • „Rozpakowane pliki BSA” to lista modów, których BSA zamieniono na luźne pliki, a te zastępują te same pliki w każdym BSA. Aby to cofnąć, zainstaluj mod ponownie, a potem sprawdź w MO2, czy jego wtyczka jest włączona.
 • Modów bez archiwum nie da się sprawdzić. Są wymienione na dole, więc przejrzyj ich pliki konfiguracyjne samodzielnie.</value></data>
   <data name="HelpWarningsWhat" xml:space="preserve"><value>Problemy, przez które inne karty mogą być niepełne albo kompilacja może się zatrzymać.</value></data>

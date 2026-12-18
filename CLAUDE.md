@@ -32,7 +32,7 @@ Windows exe.
     archives they were installed from (`ChangedFilesScanner`, SharpCompress for
     7z/zip/rar), `ScanCache` (fingerprints keyed on size + last-write time, so repeat
     scans only re-read what changed), `BsaReader` (forward-only, for spotting BSAs that
-    were unpacked into loose files), `IntentionalChanges` (marks), `TextDiff`
+    were unpacked into loose files), `UnloadedBsaFinder` (BSAs whose plugin is off), `IntentionalChanges` (marks), `TextDiff`
   - `Cleanup/` — `AppDataCleaner`, behind Tools → Remove app data. Anything new the app
     writes must go in `AppDataPaths`, the cleaner, and the README's "Files this app
     writes" table
