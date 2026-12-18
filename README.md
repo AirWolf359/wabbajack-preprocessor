@@ -63,6 +63,9 @@ because Wabbajack always ignores that folder.
 The tab only reports; it never edits mod files. The first scan reads every
 archive and can take a while on a big list (about 20 minutes for a
 1,700-mod list in testing); later scans reuse a cache and take seconds.
+A single multi-gigabyte archive can take many minutes by itself; the progress
+line shows which one is being read and how far along it is. You can cancel and
+continue later, but an archive that was only partly read may start over.
 
 ## A supplement to Wabbajack, not a replacement
 

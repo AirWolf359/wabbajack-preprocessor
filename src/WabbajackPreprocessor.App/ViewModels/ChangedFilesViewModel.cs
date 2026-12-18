@@ -53,6 +53,10 @@ public partial class ChangedFilesViewModel : ObservableObject
 
     [ObservableProperty] private double _progressValue;
     [ObservableProperty] private string _progressText = "";
+
+    /// <summary>The largest read in progress and how far it has got, so one huge archive
+    /// doesn't look like a hang.</summary>
+    [ObservableProperty] private string _progressDetail = "";
     [ObservableProperty] private string _summary = L.Get("ScanNotYet");
     [ObservableProperty] private bool _hasProblems;
     [ObservableProperty] private bool _hasModsWithoutArchive;
@@ -129,7 +133,8 @@ public partial class ChangedFilesViewModel : ObservableObject
         var progress = new Progress<ScanProgress>(p =>
         {
             ProgressValue = p.ModsTotal == 0 ? 0 : (double)p.ModsDone / p.ModsTotal;
-            ProgressText = L.F("ScanProgressFmt", p.ModsDone, p.ModsTotal, p.CurrentMod ?? "");
+            ProgressText = L.F("ScanProgressFmt", p.ModsDone, p.ModsTotal);
+            ProgressDetail = DescribeActivity(p.Active);
         });
 
         try
@@ -171,9 +176,24 @@ public partial class ChangedFilesViewModel : ObservableObject
         {
             IsScanning = false;
             ProgressText = "";
+            ProgressDetail = "";
             _cts.Dispose();
             _cts = null;
         }
+    }
+
+    private static string DescribeActivity(IReadOnlyList<ScanActivity> active)
+    {
+        if (active.Count == 0)
+            return "";
+        var a = active[0];
+        var culture = System.Globalization.CultureInfo.CurrentUICulture;
+        // Numbers first: a long archive name is what gets cut off.
+        var percent = a.BytesTotal == 0 ? 0 : Math.Min(100, 100 * a.BytesDone / a.BytesTotal);
+        var size = a.BytesTotal >= 1L << 30
+            ? (a.BytesTotal / (double)(1L << 30)).ToString("N1", culture) + " GB"
+            : (a.BytesTotal >> 20).ToString("N0", culture) + " MB";
+        return L.F("ScanReadingFmt", percent, size, a.Name);
     }
 
     [RelayCommand]

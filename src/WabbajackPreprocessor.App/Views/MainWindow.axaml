@@ -404,6 +404,8 @@
                                              AutomationProperties.Name="{Binding [ScanProgressAccessibleName], Source={x:Static loc:L.Instance}}" />
                                 <TextBlock Classes="detail" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
                                            Text="{Binding ChangedFiles.ProgressText}" />
+                                <TextBlock Classes="detail" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                                           Text="{Binding ChangedFiles.ProgressDetail}" />
                             </StackPanel>
                             <CheckBox Grid.Column="3" VerticalAlignment="Center"
                                       IsChecked="{Binding ChangedFiles.ShowIntentional}"

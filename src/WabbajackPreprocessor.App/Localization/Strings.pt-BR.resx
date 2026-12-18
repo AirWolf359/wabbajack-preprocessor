@@ -117,7 +117,8 @@
   <data name="ScanButton" xml:space="preserve"><value>Verificar</value></data>
   <data name="CancelButton" xml:space="preserve"><value>Cancelar</value></data>
   <data name="ScanPreparing" xml:space="preserve"><value>Preparando a verificação…</value></data>
-  <data name="ScanProgressFmt" xml:space="preserve"><value>Verificando mods: {0} de {1} ({2})</value></data>
+  <data name="ScanProgressFmt" xml:space="preserve"><value>Verificando mods: {0} de {1}</value></data>
+  <data name="ScanReadingFmt" xml:space="preserve"><value>Lendo {0}% de {1}: {2}</value></data>
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Progresso da verificação</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Ainda não verificado. Clique em “Verificar” para comparar os mods compilados com os arquivos compactados de onde foram instalados.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Última verificação {0}: {1} mods e {2} arquivos verificados em {3}. {4} arquivos alterados para revisar.</value></data>

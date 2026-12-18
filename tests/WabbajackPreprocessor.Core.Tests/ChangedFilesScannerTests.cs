@@ -190,6 +190,46 @@ public sealed class ChangedFilesScannerTests : IDisposable
     }
 
     [Fact]
+    public void Reading_An_Archive_Reports_Progress_Up_To_Its_Total()
+    {
+        Directory.CreateDirectory(Downloads);
+        var zip = Path.Combine(Downloads, "p.zip");
+        WriteZip(zip, new() { ["a.txt"] = "12345", ["b.txt"] = "123", ["c.txt"] = "unwanted" });
+        var solid = Path.Combine(AppContext.BaseDirectory, "Fixtures", "solid-mod.7z");
+        var solidEntries = ArchiveContents.List(solid);
+
+        // A zip opens only what was asked for; a solid archive has to pass over the rest.
+        Assert.Equal((8, 8), Read(zip, ["a.txt", "b.txt"]));
+        var all = solidEntries.Sum(e => e.Size);
+        Assert.Equal((all, all), Read(solid, [.. solidEntries.Select(e => e.Key)]));
+        Assert.Equal(all, Read(solid, [solidEntries[^1].Key]).Total);
+
+        static (long Done, long Total) Read(string path, HashSet<string> keys)
+        {
+            (long, long) last = default;
+            var reported = new Dictionary<string, string>();
+            var result = ArchiveContents.HashEntries(path, keys, default,
+                (k, h) => reported[k] = h, (done, total) => last = (done, total));
+            Assert.Equal(keys.Count, result.Count);
+            Assert.Equal(result.Count, reported.Count);
+            return last;
+        }
+    }
+
+    [Fact]
+    public void Fingerprints_Finished_Before_A_Cancel_Are_Kept()
+    {
+        Directory.CreateDirectory(Downloads);
+        var zip = Path.Combine(Downloads, "c.zip");
+        WriteZip(zip, new() { ["a.txt"] = "12345", ["b.txt"] = "123" });
+        using var cts = new CancellationTokenSource();
+        var kept = new List<string>();
+        Assert.ThrowsAny<OperationCanceledException>(() => ArchiveContents.HashEntries(zip,
+            new HashSet<string> { "a.txt", "b.txt" }, cts.Token, (k, _) => { kept.Add(k); cts.Cancel(); }));
+        Assert.Single(kept);
+    }
+
+    [Fact]
     public void Merged_Second_Archive_Is_Used_Via_InstalledFiles()
     {
         ZipMod("Merged", new() { ["Main.esp"] = "TES4 main" });

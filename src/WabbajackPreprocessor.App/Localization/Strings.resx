@@ -120,7 +120,8 @@
   <data name="ScanButton" xml:space="preserve"><value>Scan</value></data>
   <data name="CancelButton" xml:space="preserve"><value>Cancel</value></data>
   <data name="ScanPreparing" xml:space="preserve"><value>Preparing the scan…</value></data>
-  <data name="ScanProgressFmt" xml:space="preserve"><value>Checking mods: {0} of {1} ({2})</value></data>
+  <data name="ScanProgressFmt" xml:space="preserve"><value>Checking mods: {0} of {1}</value></data>
+  <data name="ScanReadingFmt" xml:space="preserve"><value>Reading {0}% of {1}: {2}</value></data>
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Scan progress</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Not scanned yet. Click Scan to compare the compiled mods with the archives they were installed from.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Last scan {0}: {1} mods and {2} files checked in {3}. {4} changed files need a look.</value></data>

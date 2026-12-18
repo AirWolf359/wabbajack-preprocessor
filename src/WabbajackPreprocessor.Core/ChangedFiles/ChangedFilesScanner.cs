@@ -22,6 +22,25 @@ public static class ChangedFilesScanner
 {
     private sealed record ArchiveData(string Path, long Size, long WriteTicks, IReadOnlyList<ArchiveEntryInfo> Entries);
 
+    /// <summary>State shared by the workers of one scan.</summary>
+    private sealed class Run
+    {
+        private readonly ConcurrentDictionary<object, ScanActivity> _active = new();
+        private readonly ConcurrentDictionary<string, object> _archiveLocks = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Held while reading an archive: mods installed from the same archive
+        /// would otherwise each decompress it, side by side.</summary>
+        public object LockFor(string archivePath) => _archiveLocks.GetOrAdd(archivePath, _ => new object());
+
+        public void SetActive(object token, string name, long done, long total) =>
+            _active[token] = new ScanActivity(name, done, total);
+
+        public void ClearActive(object token) => _active.TryRemove(token, out _);
+
+        public IReadOnlyList<ScanActivity> Active =>
+            _active.Values.OrderByDescending(a => a.BytesTotal - a.BytesDone).ToList();
+    }
+
     private sealed record Candidate(int ArchiveIndex, ArchiveEntryInfo Entry);
 
     public static ChangedFilesReport Scan(
@@ -55,9 +74,19 @@ public static class ChangedFilesScanner
         var problems = new ConcurrentDictionary<string, ScanProblem>(StringComparer.OrdinalIgnoreCase);
         var filesChecked = 0;
         var done = 0;
-        progress?.Report(new ScanProgress(ScanPhase.Comparing, 0, work.Count, null));
+        var run = new Run();
+        void Report() => progress?.Report(new ScanProgress(Volatile.Read(ref done), work.Count, run.Active));
+        Report();
 
-        Parallel.ForEach(work,
+        // Largest archives first, handed out one mod at a time. A multi-gigabyte solid
+        // archive takes minutes on one core whatever we do; starting it early lets
+        // everything else run alongside instead of leaving it, and any small mods queued
+        // on the same worker, until the end.
+        var queue = work.OrderByDescending(w => w.Archives.Sum(a => new FileInfo(a).Length)).ToList();
+        using var timer = progress is null ? null
+            : new Timer(_ => Report(), null, TimeSpan.FromSeconds(0.5), TimeSpan.FromSeconds(0.5));
+
+        Parallel.ForEach(Partitioner.Create(queue, EnumerablePartitionerOptions.NoBuffering),
             new ParallelOptions
             {
                 CancellationToken = ct,
@@ -65,11 +94,11 @@ public static class ChangedFilesScanner
             },
             item =>
             {
-                var checkedHere = ScanMod(settings, instance, cache, item.Mod, item.Archives, changes, problems, ct);
+                var checkedHere = ScanMod(settings, instance, cache, run, item.Mod, item.Archives, changes, problems, ct);
                 Interlocked.Add(ref filesChecked, checkedHere);
-                var d = Interlocked.Increment(ref done);
-                progress?.Report(new ScanProgress(ScanPhase.Comparing, d, work.Count, item.Mod.Name));
+                Interlocked.Increment(ref done);
             });
+        Report();
 
         return new ChangedFilesReport
         {
@@ -141,7 +170,7 @@ public static class ChangedFilesScanner
 
     /// <returns>The number of files compared.</returns>
     private static int ScanMod(
-        CompilerSettings settings, Mo2Instance instance, ScanCache cache, ModFolder mod, List<string> archivePaths,
+        CompilerSettings settings, Mo2Instance instance, ScanCache cache, Run run, ModFolder mod, List<string> archivePaths,
         ConcurrentBag<ChangedFile> changes, ConcurrentDictionary<string, ScanProblem> problems, CancellationToken ct)
     {
         // 1. Archive listings (headers only; cached).
@@ -241,17 +270,29 @@ public static class ChangedFilesScanner
                     if (keys.Count == 0)
                         continue;
                     var a = archives[i];
-                    var known = cache.GetEntryHashes(a.Path, a.Size, a.WriteTicks, keys);
-                    var missing = keys.Where(k => !known.ContainsKey(k)).ToHashSet(RelPaths.Comparer);
-                    if (missing.Count > 0)
+                    lock (run.LockFor(a.Path))
                     {
-                        var fresh = ArchiveContents.HashEntries(a.Path, missing, ct);
-                        cache.AddEntryHashes(a.Path, a.Size, a.WriteTicks, fresh);
-                        foreach (var (k, h) in fresh)
-                            known[k] = h;
+                        var known = cache.GetEntryHashes(a.Path, a.Size, a.WriteTicks, keys);
+                        var missing = keys.Where(k => !known.ContainsKey(k)).ToHashSet(RelPaths.Comparer);
+                        if (missing.Count > 0)
+                        {
+                            var name = Path.GetFileName(a.Path);
+                            try
+                            {
+                                var fresh = ArchiveContents.HashEntries(a.Path, missing, ct,
+                                    (k, h) => cache.AddEntryHash(a.Path, a.Size, a.WriteTicks, k, h),
+                                    (read, total) => run.SetActive(a, name, read, total));
+                                foreach (var (k, h) in fresh)
+                                    known[k] = h;
+                            }
+                            finally
+                            {
+                                run.ClearActive(a);
+                            }
+                        }
+                        foreach (var (k, h) in known)
+                            entryHashes[(i, k)] = h;
                     }
-                    foreach (var (k, h) in known)
-                        entryHashes[(i, k)] = h;
                 }
             }
             catch (Exception e) when (e is not OperationCanceledException)
@@ -261,14 +302,28 @@ public static class ChangedFilesScanner
                 return count;
             }
 
+            var bytesDone = 0L;
+            var bytesTotal = pending.Sum(p => p.Info.Length);
             foreach (var (full, rel, info, sameSize) in pending)
             {
-                var hash = FileHash(cache, full, info, ct);
+                run.SetActive(pending, mod.Name, bytesDone, bytesTotal);
+                string hash;
+                try
+                {
+                    hash = FileHash(cache, full, info, ct);
+                }
+                catch
+                {
+                    run.ClearActive(pending);
+                    throw;
+                }
+                bytesDone += info.Length;
                 var match = sameSize.Any(c =>
                     entryHashes.TryGetValue((c.ArchiveIndex, c.Entry.Key), out var h) && h == hash);
                 if (!match)
                     verdicts.Add((full, rel, info, FileChangeKind.Modified, sameSize[0]));
             }
+            run.ClearActive(pending);
         }
 
         // 4. Report what Wabbajack would actually ship.
