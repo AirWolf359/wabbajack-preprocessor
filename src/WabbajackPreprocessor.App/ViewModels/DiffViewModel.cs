@@ -40,7 +40,9 @@ public partial class DiffViewModel : ObservableObject
         SourcePath = sourcePath;
         Title = L.F("DiffTitleFmt", change.RelativePath);
         _subtitle = change.Kind == FileChangeKind.Modified && change.ArchivePath is not null
-            ? DescribeOriginal(change.ArchivePath, change.ArchiveEntryKey)
+            ? DescribeOriginal(change.ArchivePath, change.ArchiveBsaKey is null
+                ? change.ArchiveEntryKey
+                : $"{change.ArchiveBsaKey}\\{change.ArchiveEntryKey}")
             : L.Get("DiffAddedNote");
     }
 
@@ -108,8 +110,12 @@ public partial class DiffViewModel : ObservableObject
         OriginalFile? found = null;
         if (Change.Kind == FileChangeKind.Modified && Change.ArchivePath is not null && Change.ArchiveEntryKey is not null)
         {
-            found = OriginalFinder.Find(
-                Change.ArchivePath, Change.ArchiveEntryKey, Change.RelativePath, current, MaxBytes);
+            // A BSA holds each file once, so there are no variants to choose between.
+            found = Change.ArchiveBsaKey is { } bsa
+                ? new OriginalFile(Change.ArchiveEntryKey,
+                    ArchiveContents.ReadBsaFile(Change.ArchivePath, bsa, Change.ArchiveEntryKey, MaxBytes), false)
+                : OriginalFinder.Find(
+                    Change.ArchivePath, Change.ArchiveEntryKey, Change.RelativePath, current, MaxBytes);
             if (found.Content is null)
                 return ([], L.Get("DiffTooLarge"), found);
         }

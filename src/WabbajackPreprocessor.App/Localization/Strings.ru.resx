@@ -123,6 +123,13 @@
   <data name="ScanNotYet" xml:space="preserve"><value>Сканирование ещё не выполнялось. Нажмите «Сканировать», чтобы сравнить компилируемые моды с архивами, из которых они установлены.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Последнее сканирование {0}: проверено модов — {1}, файлов — {2} за {3}. Изменённых файлов для проверки: {4}.</value></data>
   <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>Компилируемых модов без исходного архива в папке загрузок (не проверены): {0} (список внизу).</value></data>
+  <data name="ScanUnpackedFmt" xml:space="preserve"><value>Архивов BSA, распакованных в отдельные файлы: {0} (список под изменениями).</value></data>
+  <data name="UnpackedHeaderFmt" xml:space="preserve"><value>Распакованные BSA ({0})</value></data>
+  <data name="UnpackedNote" xml:space="preserve"><value>BSA из архива этих модов распакован в отдельные файлы. Отдельные файлы заменяют такие же файлы в любом BSA независимо от порядка загрузки. Они всё равно компилируются, потому что Wabbajack находит их внутри BSA. Если вам это не нужно, переустановите мод, а затем включите его плагин в MO2, если он выключен.</value></data>
+  <data name="UnpackedFilesFmt" xml:space="preserve"><value>Отдельных файлов, идентичных файлам в {0}: {1}.</value></data>
+  <data name="UnpackedBsaPresent" xml:space="preserve"><value>Сам BSA тоже есть в папке мода.</value></data>
+  <data name="UnpackedBsaMissing" xml:space="preserve"><value>Самого BSA в папке мода нет.</value></data>
+  <data name="UnpackedPluginMissingFmt" xml:space="preserve"><value>Отсутствует плагин, который его загружает: {0}.</value></data>
   <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Моды без исходного архива ({0})</value></data>
   <data name="NoArchiveNote" xml:space="preserve"><value>Эти моды не с чем сравнить, поэтому изменения в них обнаружить нельзя. Их файлы конфигурации и .txt всё равно попадут в сборку, если их не игнорировать, поэтому проверьте их вручную.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Сканирование отменено.</value></data>
@@ -216,6 +223,7 @@
   <data name="HelpChangedDo" xml:space="preserve"><value>• Чтобы увидеть, что изменилось в текстовом файле, нажмите «[ShowDiffButton]».
 • Если вы не хотите распространять изменение, исправьте файл или переустановите мод, а затем просканируйте снова.
 • Если изменение сделано намеренно, нажмите «[MarkIntentionalButton]». Файл будет скрыт, пока снова не изменится.
+• «Распакованные BSA» показывает моды, чей BSA превращён в отдельные файлы, а они заменяют такие же файлы в любом BSA. Чтобы вернуть как было, переустановите мод и проверьте в MO2, что его плагин включён.
 • Моды без архива проверить нельзя. Они перечислены внизу, просмотрите их файлы конфигурации сами.</value></data>
   <data name="HelpWarningsWhat" xml:space="preserve"><value>Проблемы, из-за которых другие вкладки могут быть неполными, а компиляция может остановиться.</value></data>
   <data name="HelpWarningsDo" xml:space="preserve"><value>• Не найден профиль или папка загрузок: исправьте это в настройках компилятора Wabbajack.

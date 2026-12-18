@@ -467,6 +467,24 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+                            <StackPanel IsVisible="{Binding ChangedFiles.HasUnpackedBsas}" Margin="0,6,0,12">
+                                <TextBlock FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                                           Text="{Binding ChangedFiles.UnpackedBsasHeader}" />
+                                <TextBlock Classes="detail" TextWrapping="Wrap"
+                                           Text="{Binding [UnpackedNote], Source={x:Static loc:L.Instance}}" />
+                                <ItemsControl ItemsSource="{Binding ChangedFiles.UnpackedBsas}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:UnpackedBsaItem">
+                                            <Border Classes="row">
+                                                <StackPanel>
+                                                    <TextBlock Classes="itemTitle" Text="{Binding ModName}" />
+                                                    <TextBlock Classes="detail" TextWrapping="Wrap" Text="{Binding Detail}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
                             <StackPanel IsVisible="{Binding ChangedFiles.HasProblems}" Margin="0,6,0,0">
                                 <TextBlock FontSize="15" FontWeight="SemiBold"
                                            Text="{Binding [ProblemsHeader], Source={x:Static loc:L.Instance}}" />

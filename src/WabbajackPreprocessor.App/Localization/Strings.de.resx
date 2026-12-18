@@ -123,6 +123,13 @@
   <data name="ScanNotYet" xml:space="preserve"><value>Noch nicht gescannt. Klicke auf „Scannen“, um die kompilierten Mods mit den Archiven zu vergleichen, aus denen sie installiert wurden.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Letzter Scan {0}: {1} Mods und {2} Dateien in {3} geprüft. {4} geänderte Dateien sollten geprüft werden.</value></data>
   <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} kompilierte Mods haben kein Quellarchiv im Download-Ordner und wurden nicht geprüft (unten aufgelistet).</value></data>
+  <data name="ScanUnpackedFmt" xml:space="preserve"><value>In lose Dateien entpackte BSAs: {0} (unter den Änderungen aufgelistet).</value></data>
+  <data name="UnpackedHeaderFmt" xml:space="preserve"><value>Entpackte BSAs ({0})</value></data>
+  <data name="UnpackedNote" xml:space="preserve"><value>Die BSA aus dem Archiv dieser Mods wurde in lose Dateien entpackt. Lose Dateien überschreiben dieselben Dateien in jeder BSA, unabhängig von der Ladereihenfolge. Sie lassen sich trotzdem kompilieren, weil Wabbajack sie in der BSA findet. Wenn du das nicht willst, installiere den Mod neu und aktiviere danach sein Plugin in MO2, falls es ausgeschaltet ist.</value></data>
+  <data name="UnpackedFilesFmt" xml:space="preserve"><value>Lose Dateien, die mit {0} identisch sind: {1}.</value></data>
+  <data name="UnpackedBsaPresent" xml:space="preserve"><value>Die BSA liegt ebenfalls im Mod-Ordner.</value></data>
+  <data name="UnpackedBsaMissing" xml:space="preserve"><value>Die BSA liegt nicht im Mod-Ordner.</value></data>
+  <data name="UnpackedPluginMissingFmt" xml:space="preserve"><value>Das Plugin, das sie lädt, fehlt: {0}.</value></data>
   <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Mods ohne Quellarchiv ({0})</value></data>
   <data name="NoArchiveNote" xml:space="preserve"><value>Für diese Mods gibt es kein Archiv zum Vergleichen, daher lassen sich Änderungen nicht erkennen. Ihre Konfigurations- und .txt-Dateien werden trotzdem ausgeliefert, sofern sie nicht ignoriert werden. Bitte von Hand prüfen.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Scan abgebrochen.</value></data>
@@ -216,6 +223,7 @@ Dateien im Overwrite-Ordner von MO2 werden nicht gescannt, weil Wabbajack sie ni
   <data name="HelpChangedDo" xml:space="preserve"><value>• Um zu sehen, was sich in einer Textdatei geändert hat, klicke auf „[ShowDiffButton]“.
 • Wenn du eine Änderung nicht ausliefern willst, bearbeite die Datei oder installiere den Mod neu und scanne dann erneut.
 • Wenn die Änderung Absicht ist, klicke auf „[MarkIntentionalButton]“. Die Datei bleibt ausgeblendet, bis sie sich wieder ändert.
+• „Entpackte BSAs“ zeigt Mods, deren BSA in lose Dateien umgewandelt wurde. Diese überschreiben dieselben Dateien in jeder BSA. Um das rückgängig zu machen, installiere den Mod neu und prüfe dann in MO2, ob sein Plugin aktiviert ist.
 • Mods ohne Archiv können nicht geprüft werden. Sie stehen ganz unten; sieh ihre Konfigurationsdateien selbst durch.</value></data>
   <data name="HelpWarningsWhat" xml:space="preserve"><value>Probleme, durch die die anderen Tabs unvollständig sein können oder die Kompilierung abbrechen kann.</value></data>
   <data name="HelpWarningsDo" xml:space="preserve"><value>• Profil oder Download-Ordner nicht gefunden: Korrigiere die Angabe in den Compiler-Einstellungen von Wabbajack.

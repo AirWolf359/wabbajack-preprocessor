@@ -204,6 +204,88 @@ public static class ArchiveContents
         return result;
     }
 
+    /// <summary>Fingerprints the files named in <paramref name="paths"/> inside each BSA
+    /// named in <paramref name="bsaKeys"/>, as (BSA, path) pairs. Files a BSA doesn't hold
+    /// are left out, as is everything in a BSA that can't be parsed.</summary>
+    public static Dictionary<(string Bsa, string Path), string> HashBsaFiles(
+        string archivePath, IReadOnlySet<string> bsaKeys, IReadOnlySet<string> paths, CancellationToken ct,
+        Action<long, long>? onProgress = null)
+    {
+        var result = new Dictionary<(string, string), string>();
+        VisitBsas(archivePath, bsaKeys, paths, ct, (bsa, path, content) =>
+        {
+            using var stream = new MemoryStream(content);
+            result[(bsa, path)] = ContentHash.Compute(stream, ct);
+        }, onProgress);
+        return result;
+    }
+
+    /// <summary>Reads one file out of a BSA inside the archive, for showing differences.
+    /// Null when missing or larger than <paramref name="maxBytes"/>.</summary>
+    public static byte[]? ReadBsaFile(
+        string archivePath, string bsaKey, string path, long maxBytes, CancellationToken ct = default)
+    {
+        byte[]? result = null;
+        VisitBsas(archivePath, new HashSet<string>(RelPaths.Comparer) { bsaKey },
+            new HashSet<string>(RelPaths.Comparer) { path }, ct, (_, _, content) => result = content);
+        return result?.Length > maxBytes ? null : result;
+    }
+
+    private static void VisitBsas(
+        string archivePath, IReadOnlySet<string> bsaKeys, IReadOnlySet<string> paths, CancellationToken ct,
+        Action<string, string, byte[]> visit, Action<long, long>? onProgress = null)
+    {
+        using var archive = ArchiveFactory.OpenArchive(archivePath);
+        var solid = archive.IsSolid;
+        var files = archive.Entries.Where(e => !e.IsDirectory && !string.IsNullOrEmpty(e.Key)).ToList();
+        var wanted = files.Select(e => RelPaths.Normalize(e.Key!)).Where(bsaKeys.Contains).ToHashSet(RelPaths.Comparer);
+        var total = files.Where(e => solid || wanted.Contains(RelPaths.Normalize(e.Key!))).Sum(e => e.Size);
+        var done = 0L;
+
+        void VisitBsa(string key, Stream stream)
+        {
+            try
+            {
+                BsaReader.Visit(stream, paths, ct, (path, content) => visit(key, path, content));
+            }
+            catch (InvalidDataException)
+            {
+                // not a BSA we can read: its files just stay unexplained
+            }
+        }
+
+        if (!solid)
+        {
+            foreach (var entry in files)
+            {
+                ct.ThrowIfCancellationRequested();
+                var key = RelPaths.Normalize(entry.Key!);
+                if (!wanted.Remove(key))
+                    continue;
+                using (var stream = entry.OpenEntryStream())
+                    VisitBsa(key, stream);
+                onProgress?.Invoke(done += entry.Size, total);
+            }
+            return;
+        }
+
+        using var reader = archive.ExtractAllEntries();
+        while (wanted.Count > 0 && reader.MoveToNextEntry())
+        {
+            ct.ThrowIfCancellationRequested();
+            if (reader.Entry.IsDirectory || string.IsNullOrEmpty(reader.Entry.Key))
+                continue;
+            var key = RelPaths.Normalize(reader.Entry.Key);
+            if (wanted.Remove(key))
+            {
+                using var stream = reader.OpenEntryStream();
+                VisitBsa(key, stream);
+                stream.CopyTo(Stream.Null); // the next entry starts where this one ends
+            }
+            onProgress?.Invoke(done += reader.Entry.Size, total);
+        }
+    }
+
     private static byte[] ReadAll(Stream stream, long size, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();

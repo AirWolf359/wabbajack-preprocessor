@@ -123,6 +123,13 @@
   <data name="ScanNotYet" xml:space="preserve"><value>Aún sin analizar. Haz clic en «Escanear» para comparar los mods compilados con los archivos comprimidos desde los que se instalaron.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Último análisis {0}: {1} mods y {2} archivos comprobados en {3}. {4} archivos cambiados para revisar.</value></data>
   <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} mods compilados no tienen archivo comprimido de origen en la carpeta de descargas y no se comprobaron (se enumeran al final).</value></data>
+  <data name="ScanUnpackedFmt" xml:space="preserve"><value>BSA desempaquetados en archivos sueltos: {0} (se enumeran debajo de los cambios).</value></data>
+  <data name="UnpackedHeaderFmt" xml:space="preserve"><value>BSA desempaquetados ({0})</value></data>
+  <data name="UnpackedNote" xml:space="preserve"><value>El BSA de la descarga de estos mods se desempaquetó en archivos sueltos. Los archivos sueltos tienen prioridad sobre los mismos archivos de cualquier BSA, sea cual sea el orden de carga. Aun así se compilan, porque Wabbajack los encuentra dentro del BSA. Si no querías esto, reinstala el mod y luego activa su plugin en MO2 si está desactivado.</value></data>
+  <data name="UnpackedFilesFmt" xml:space="preserve"><value>Archivos sueltos idénticos a los de {0}: {1}.</value></data>
+  <data name="UnpackedBsaPresent" xml:space="preserve"><value>El BSA también está en la carpeta del mod.</value></data>
+  <data name="UnpackedBsaMissing" xml:space="preserve"><value>El BSA no está en la carpeta del mod.</value></data>
+  <data name="UnpackedPluginMissingFmt" xml:space="preserve"><value>Falta el plugin que lo carga: {0}.</value></data>
   <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Mods sin archivo comprimido de origen ({0})</value></data>
   <data name="NoArchiveNote" xml:space="preserve"><value>No hay ningún archivo comprimido con el que comparar estos mods, así que no se pueden detectar cambios en ellos. Sus archivos de configuración y .txt se distribuyen igualmente salvo que se ignoren; revísalos a mano.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Análisis cancelado.</value></data>
@@ -216,6 +223,7 @@ Los archivos de la carpeta overwrite de MO2 no se comprueban, porque Wabbajack n
   <data name="HelpChangedDo" xml:space="preserve"><value>• Para ver qué cambió en un archivo de texto, haz clic en «[ShowDiffButton]».
 • Si no quieres distribuir un cambio, edita el archivo o reinstala el mod y vuelve a escanear.
 • Si hiciste el cambio a propósito, haz clic en «[MarkIntentionalButton]». El archivo queda oculto hasta que vuelva a cambiar.
+• «BSA desempaquetados» muestra los mods cuyo BSA se convirtió en archivos sueltos, que tienen prioridad sobre los mismos archivos de cualquier BSA. Para volver atrás, reinstala el mod y comprueba en MO2 que su plugin esté activado.
 • Los mods sin archivo comprimido no se pueden comprobar. Aparecen al final; revisa tú mismo sus archivos de configuración.</value></data>
   <data name="HelpWarningsWhat" xml:space="preserve"><value>Problemas que pueden hacer que las demás pestañas estén incompletas o que la compilación se detenga.</value></data>
   <data name="HelpWarningsDo" xml:space="preserve"><value>• Perfil o carpeta de descargas no encontrados: corrígelo en los ajustes del compilador de Wabbajack.

@@ -57,6 +57,15 @@ it, or fail to find it), and you can:
 - **Open folder** to fix the file by hand (or reinstall the mod);
 - **Mark as intentional**, which hides the finding until the file changes again.
 
+The tab also lists **unpacked BSAs**: mods whose loose files are identical to
+ones inside a `.bsa` in their archive, because someone extracted it (and often
+deleted the near-empty plugin that loads it). Loose files override the same
+files in any BSA whatever the load order, so this can be worth knowing when you
+build on someone else's list. They aren't counted as changes, since Wabbajack
+looks inside BSAs and matches them to the download. A file that was unpacked
+and then edited is listed as modified, like any other. Fallout 4's `.ba2`
+archives aren't read.
+
 Mods with no source archive in the downloads folder can't be compared, so they
 are listed by name at the bottom of the tab: their config files still ship, so
 check those by hand. Files in MO2's `overwrite` folder are never scanned,

@@ -123,6 +123,13 @@
   <data name="ScanNotYet" xml:space="preserve"><value>尚未扫描。点击“扫描”，将编译模组与其安装来源压缩包进行比较。</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>上次扫描 {0}：在 {3} 内检查了 {1} 个模组、{2} 个文件。有 {4} 个已更改的文件需要查看。</value></data>
   <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>有 {0} 个编译模组在下载文件夹中没有来源压缩包，未被检查（列于底部）。</value></data>
+  <data name="ScanUnpackedFmt" xml:space="preserve"><value>已解包为松散文件的 BSA：{0} 个（列于更改下方）。</value></data>
+  <data name="UnpackedHeaderFmt" xml:space="preserve"><value>已解包的 BSA（{0}）</value></data>
+  <data name="UnpackedNote" xml:space="preserve"><value>这些模组压缩包中的 BSA 已被解包为松散文件。无论加载顺序如何，松散文件都会覆盖任何 BSA 中的相同文件。它们仍可正常编译，因为 Wabbajack 能在 BSA 中找到它们。如果这不是你想要的，请重新安装该模组，然后在 MO2 中启用其插件（如果未启用）。</value></data>
+  <data name="UnpackedFilesFmt" xml:space="preserve"><value>与 {0} 中内容相同的松散文件：{1} 个。</value></data>
+  <data name="UnpackedBsaPresent" xml:space="preserve"><value>该 BSA 也在模组文件夹中。</value></data>
+  <data name="UnpackedBsaMissing" xml:space="preserve"><value>该 BSA 不在模组文件夹中。</value></data>
+  <data name="UnpackedPluginMissingFmt" xml:space="preserve"><value>缺少加载它的插件：{0}。</value></data>
   <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>没有来源压缩包的模组（{0}）</value></data>
   <data name="NoArchiveNote" xml:space="preserve"><value>这些模组没有可供比较的压缩包，因此无法检测其中的更改。除非被忽略，它们的配置文件和 .txt 文件仍会随列表发布，请手动检查。</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>扫描已取消。</value></data>
@@ -216,6 +223,7 @@ MO2 的 overwrite 文件夹中的文件不会被扫描，因为 Wabbajack 从不
   <data name="HelpChangedDo" xml:space="preserve"><value>• 要查看文本文件的更改内容，请点击“[ShowDiffButton]”。
 • 如果不想分发某项更改，请编辑该文件或重新安装模组，然后再次扫描。
 • 如果更改是有意为之，请点击“[MarkIntentionalButton]”。该文件会保持隐藏，直到再次发生更改。
+• “已解包的 BSA”列出 BSA 被解包为松散文件的模组，这些文件会覆盖任何 BSA 中的相同文件。要恢复原状，请重新安装该模组，然后在 MO2 中确认其插件已启用。
 • 没有压缩包的模组无法检查。它们列在底部，请自行查看其配置文件。</value></data>
   <data name="HelpWarningsWhat" xml:space="preserve"><value>可能导致其他选项卡不完整或使编译中止的问题。</value></data>
   <data name="HelpWarningsDo" xml:space="preserve"><value>• 找不到配置文件或下载文件夹：请在 Wabbajack 的编译器设置中更正。

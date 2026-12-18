@@ -123,6 +123,13 @@
   <data name="ScanNotYet" xml:space="preserve"><value>Ainda não verificado. Clique em “Verificar” para comparar os mods compilados com os arquivos compactados de onde foram instalados.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Última verificação {0}: {1} mods e {2} arquivos verificados em {3}. {4} arquivos alterados para revisar.</value></data>
   <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} mods compilados não têm arquivo compactado de origem na pasta de downloads e não foram verificados (listados no final).</value></data>
+  <data name="ScanUnpackedFmt" xml:space="preserve"><value>BSAs extraídos para arquivos soltos: {0} (listados abaixo das alterações).</value></data>
+  <data name="UnpackedHeaderFmt" xml:space="preserve"><value>BSAs extraídos ({0})</value></data>
+  <data name="UnpackedNote" xml:space="preserve"><value>O BSA do download destes mods foi extraído para arquivos soltos. Arquivos soltos substituem os mesmos arquivos de qualquer BSA, seja qual for a ordem de carregamento. Eles ainda são compilados, porque o Wabbajack os encontra dentro do BSA. Se você não queria isso, reinstale o mod e depois ative o plugin dele no MO2, se estiver desativado.</value></data>
+  <data name="UnpackedFilesFmt" xml:space="preserve"><value>Arquivos soltos idênticos aos de {0}: {1}.</value></data>
+  <data name="UnpackedBsaPresent" xml:space="preserve"><value>O BSA também está na pasta do mod.</value></data>
+  <data name="UnpackedBsaMissing" xml:space="preserve"><value>O BSA não está na pasta do mod.</value></data>
+  <data name="UnpackedPluginMissingFmt" xml:space="preserve"><value>Falta o plugin que o carrega: {0}.</value></data>
   <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Mods sem arquivo compactado de origem ({0})</value></data>
   <data name="NoArchiveNote" xml:space="preserve"><value>Não há arquivo compactado para comparar com estes mods, então não é possível detectar alterações neles. Os arquivos de configuração e .txt deles ainda são distribuídos, a menos que sejam ignorados; verifique-os manualmente.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Verificação cancelada.</value></data>
@@ -216,6 +223,7 @@ Os arquivos da pasta overwrite do MO2 não são verificados, porque o Wabbajack 
   <data name="HelpChangedDo" xml:space="preserve"><value>• Para ver o que mudou em um arquivo de texto, clique em “[ShowDiffButton]”.
 • Se não quiser distribuir uma alteração, edite o arquivo ou reinstale o mod e verifique de novo.
 • Se a alteração foi proposital, clique em “[MarkIntentionalButton]”. O arquivo fica oculto até mudar novamente.
+• “BSAs extraídos” lista os mods cujo BSA virou arquivos soltos, que substituem os mesmos arquivos de qualquer BSA. Para voltar atrás, reinstale o mod e confira no MO2 se o plugin dele está ativado.
 • Mods sem arquivo compactado não podem ser verificados. Eles aparecem no final; confira você mesmo os arquivos de configuração deles.</value></data>
   <data name="HelpWarningsWhat" xml:space="preserve"><value>Problemas que podem deixar as outras abas incompletas ou interromper a compilação.</value></data>
   <data name="HelpWarningsDo" xml:space="preserve"><value>• Perfil ou pasta de downloads não encontrados: corrija nas configurações do compilador do Wabbajack.
