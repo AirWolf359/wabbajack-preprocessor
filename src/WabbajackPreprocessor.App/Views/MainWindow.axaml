@@ -9,7 +9,7 @@
         x:Name="Root"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Width="950" Height="650"
+        Width="1100" Height="680"
         MinWidth="860" MinHeight="480"
         Title="{Binding [WindowTitle], Source={x:Static loc:L.Instance}}">
 
@@ -51,6 +51,41 @@
                 <ItemsPanelTemplate>
                     <StackPanel Orientation="Horizontal" Spacing="4" />
                 </ItemsPanelTemplate>
+            </Setter>
+            <!-- Fluent's own TabControl template (Avalonia 12, Controls/TabControl.xaml),
+                 unchanged except that the tab strip sits in a horizontal ScrollViewer:
+                 when the tabs (more of them, or longer translations) outgrow the window
+                 they scroll instead of being cut off. Both named content hosts are kept,
+                 because TabControl fills them from code. -->
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Background="{TemplateBinding Background}"
+                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalAlignment}">
+                        <DockPanel>
+                            <ScrollViewer DockPanel.Dock="{TemplateBinding TabStripPlacement}"
+                                          HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Disabled">
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+                            <Panel ClipToBounds="True">
+                                <ContentPresenter Name="PART_SelectedContentHost2"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                  IsVisible="False" />
+                                <ContentPresenter Name="PART_SelectedContentHost"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Panel>
+                        </DockPanel>
+                    </Border>
+                </ControlTemplate>
             </Setter>
         </Style>
         <!-- Fluent's template maps TabControl.Padding to the content host's MARGIN,
@@ -335,6 +370,109 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem AutomationProperties.Name="{Binding ChangedFiles.TabAccessibleName}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{Binding [TabChangedPlain], Source={x:Static loc:L.Instance}}" />
+                        <Border Classes="countBadge" Classes.active="{Binding ChangedFiles.HasReport}">
+                            <TextBlock Text="{Binding ChangedFiles.UnresolvedCount}" />
+                        </Border>
+                    </StackPanel>
+                </TabItem.Header>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,4,0,6">
+                        <TextBlock Classes="detail"
+                                   Text="{Binding [DescChanged], Source={x:Static loc:L.Instance}}" />
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                            <Button Grid.Column="0" Classes="accent"
+                                    Command="{Binding ChangedFiles.ScanCommand}"
+                                    Content="{Binding [ScanButton], Source={x:Static loc:L.Instance}}" />
+                            <Button Grid.Column="1" Margin="6,0,0,0"
+                                    IsVisible="{Binding ChangedFiles.IsScanning}"
+                                    Command="{Binding ChangedFiles.CancelScanCommand}"
+                                    Content="{Binding [CancelButton], Source={x:Static loc:L.Instance}}" />
+                            <StackPanel Grid.Column="2" Margin="12,0" VerticalAlignment="Center" Spacing="2"
+                                        IsVisible="{Binding ChangedFiles.IsScanning}">
+                                <ProgressBar Minimum="0" Maximum="1" Value="{Binding ChangedFiles.ProgressValue}"
+                                             AutomationProperties.Name="{Binding [ScanProgressAccessibleName], Source={x:Static loc:L.Instance}}" />
+                                <TextBlock Classes="detail" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                                           Text="{Binding ChangedFiles.ProgressText}" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="3" VerticalAlignment="Center"
+                                      IsChecked="{Binding ChangedFiles.ShowIntentional}"
+                                      Content="{Binding [ShowIntentionalLabel], Source={x:Static loc:L.Instance}}" />
+                        </Grid>
+                        <TextBlock TextWrapping="Wrap" FontSize="12" Text="{Binding ChangedFiles.Summary}" />
+                    </StackPanel>
+                    <ScrollViewer>
+                        <StackPanel>
+                            <ItemsControl ItemsSource="{Binding ChangedFiles.Groups}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ChangedModGroup">
+                                        <StackPanel Margin="0,0,0,12">
+                                            <Border BorderThickness="0,0,0,2"
+                                                    BorderBrush="{DynamicResource SystemAccentColor}"
+                                                    Padding="0,0,0,4" Margin="0,6,0,0">
+                                                <TextBlock FontSize="15" FontWeight="SemiBold" Text="{Binding Header}" />
+                                            </Border>
+                                            <ItemsControl ItemsSource="{Binding Items}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:ChangedFileItem">
+                                                        <Border Classes="row">
+                                                            <Grid ColumnDefinitions="*,Auto">
+                                                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                                                    <Grid ColumnDefinitions="Auto,*">
+                                                                        <Border Grid.Column="0" Classes="countBadge active"
+                                                                                VerticalAlignment="Top" Margin="0,1,8,0">
+                                                                            <TextBlock Text="{Binding KindText}" />
+                                                                        </Border>
+                                                                        <TextBlock Grid.Column="1" Classes="itemTitle"
+                                                                                   Text="{Binding Path}" />
+                                                                    </Grid>
+                                                                    <TextBlock Classes="detail" Text="{Binding FateText}" />
+                                                                    <TextBlock FontSize="12" IsVisible="{Binding IsIntentional}"
+                                                                               Text="{Binding [IntentionalBadge], Source={x:Static loc:L.Instance}}" />
+                                                                </StackPanel>
+                                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6"
+                                                                            VerticalAlignment="Top">
+                                                                    <Button Command="{Binding ShowDiffCommand}"
+                                                                            AutomationProperties.Name="{Binding ShowDiffAccessibleName}"
+                                                                            Content="{Binding [ShowDiffButton], Source={x:Static loc:L.Instance}}" />
+                                                                    <Button Command="{Binding OpenFolderCommand}"
+                                                                            AutomationProperties.Name="{Binding OpenFolderAccessibleName}"
+                                                                            Content="{Binding [OpenFolderButton], Source={x:Static loc:L.Instance}}" />
+                                                                    <Button Command="{Binding ToggleIntentionalCommand}"
+                                                                            AutomationProperties.Name="{Binding IntentionalAccessibleName}"
+                                                                            Content="{Binding IntentionalButtonText}" />
+                                                                </StackPanel>
+                                                            </Grid>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel IsVisible="{Binding ChangedFiles.HasProblems}" Margin="0,6,0,0">
+                                <TextBlock FontSize="15" FontWeight="SemiBold"
+                                           Text="{Binding [ProblemsHeader], Source={x:Static loc:L.Instance}}" />
+                                <ItemsControl ItemsSource="{Binding ChangedFiles.Problems}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Border Classes="row">
+                                                <TextBlock TextWrapping="Wrap" Text="{Binding}" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
                     </ScrollViewer>
                 </DockPanel>
             </TabItem>

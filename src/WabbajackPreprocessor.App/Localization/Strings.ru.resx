@@ -112,4 +112,46 @@
   <data name="RestartNowButton" xml:space="preserve"><value>Перезапустить сейчас</value></data>
   <data name="WarnInstalledCopyFmt" xml:space="preserve"><value>Эта папка — модлист, установленный Wabbajack, а не экземпляр, из которого он компилируется. Записи списка Ignore указывают на файлы, которые никогда не устанавливаются, поэтому отсутствующие записи Ignore не показаны среди устаревших записей (пропущено: {0}). Чтобы очистить файл настроек, откройте копию в папке, из которой вы компилируете.</value></data>
   <data name="WarnPossiblyInstalledCopy" xml:space="preserve"><value>Все записи списка Ignore указывают на отсутствующие элементы. Обычно это значит, что эта папка — модлист, установленный Wabbajack, а не экземпляр, из которого он компилируется, поэтому эти записи показаны, но не отмечены. Проверьте их, прежде чем удалять.</value></data>
+  <data name="TabChangedPlain" xml:space="preserve"><value>Изменённые файлы</value></data>
+  <data name="DescChanged" xml:space="preserve"><value>Файлы компилируемых модов, которые отличаются от архива, из которого был установлен мод, или отсутствуют в нём. Обычно это файлы конфигурации, которые мод перезаписал при изменении настройки, — и Wabbajack передаёт их всем пользователям. Первое сканирование читает каждый архив и может занять много времени; последующие перепроверяют только изменившееся. Эта вкладка только сообщает: чтобы отменить изменение, исправьте файл вручную или переустановите мод.</value></data>
+  <data name="ScanButton" xml:space="preserve"><value>Сканировать</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ScanPreparing" xml:space="preserve"><value>Подготовка сканирования…</value></data>
+  <data name="ScanProgressFmt" xml:space="preserve"><value>Проверка модов: {0} из {1} ({2})</value></data>
+  <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Ход сканирования</value></data>
+  <data name="ScanNotYet" xml:space="preserve"><value>Сканирование ещё не выполнялось. Нажмите «Сканировать», чтобы сравнить компилируемые моды с архивами, из которых они установлены.</value></data>
+  <data name="ScanSummaryFmt" xml:space="preserve"><value>Последнее сканирование {0}: проверено модов — {1}, файлов — {2} за {3}. Изменённых файлов для проверки: {4}.</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>Компилируемых модов без определимого исходного архива (не проверены): {0} (см. вкладку «Без загрузки»).</value></data>
+  <data name="ScanCancelled" xml:space="preserve"><value>Сканирование отменено.</value></data>
+  <data name="ScanFailedFmt" xml:space="preserve"><value>Сканирование не удалось: {0}</value></data>
+  <data name="StatusScanDoneFmt" xml:space="preserve"><value>Сканирование изменённых файлов завершено. Файлов для проверки: {0}.</value></data>
+  <data name="ShowIntentionalLabel" xml:space="preserve"><value>Показывать изменения, отмеченные как намеренные</value></data>
+  <data name="KindModified" xml:space="preserve"><value>Изменён</value></data>
+  <data name="KindAdded" xml:space="preserve"><value>Добавлен</value></data>
+  <data name="FateShipsAsPatch" xml:space="preserve"><value>Попадёт к пользователям: Wabbajack сохраняет отличия от оригинала.</value></data>
+  <data name="FateShipsAsIs" xml:space="preserve"><value>Попадёт к пользователям: Wabbajack встраивает весь файл в модлист.</value></data>
+  <data name="FateNeedsMatchOrTag" xml:space="preserve"><value>Нет в архиве этого мода. Wabbajack передаст его, только если он совпадёт с файлом из другой загрузки; иначе компиляция остановится с ошибкой отсутствующего файла.</value></data>
+  <data name="IntentionalBadge" xml:space="preserve"><value>Отмечено как намеренное</value></data>
+  <data name="MarkIntentionalButton" xml:space="preserve"><value>Отметить как намеренное</value></data>
+  <data name="UnmarkIntentionalButton" xml:space="preserve"><value>Снять отметку</value></data>
+  <data name="MarkIntentionalAccessibleFmt" xml:space="preserve"><value>Отметить {0} как намеренное</value></data>
+  <data name="UnmarkIntentionalAccessibleFmt" xml:space="preserve"><value>Снять отметку «намеренное» с {0}</value></data>
+  <data name="ShowDiffButton" xml:space="preserve"><value>Показать различия</value></data>
+  <data name="ShowDiffAccessibleFmt" xml:space="preserve"><value>Показать различия для {0}</value></data>
+  <data name="OpenFolderButton" xml:space="preserve"><value>Открыть папку</value></data>
+  <data name="OpenFolderAccessibleFmt" xml:space="preserve"><value>Открыть папку, содержащую {0}</value></data>
+  <data name="ProblemsHeader" xml:space="preserve"><value>Не проверено</value></data>
+  <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>Не удалось прочитать {0} ({1}). Моды, установленные из него, не проверены.</value></data>
+  <data name="DiffTitleFmt" xml:space="preserve"><value>Различия: {0}</value></data>
+  <data name="DiffOriginalFmt" xml:space="preserve"><value>Сравнение с оригиналом {0} в {1}</value></data>
+  <data name="DiffAddedNote" xml:space="preserve"><value>Этого файла нет в архиве мода, поэтому всё его содержимое показано как добавленное.</value></data>
+  <data name="DiffLoading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="DiffTooLarge" xml:space="preserve"><value>Этот файл слишком велик для сравнения здесь.</value></data>
+  <data name="DiffBinary" xml:space="preserve"><value>Это не текстовый файл, поэтому различия показать нельзя.</value></data>
+  <data name="DiffLineEndingsOnly" xml:space="preserve"><value>Текст одинаковый; различаются только окончания строк или кодировка.</value></data>
+  <data name="DiffError" xml:space="preserve"><value>Не удалось загрузить файлы для сравнения: {0}</value></data>
+  <data name="DiffLineRemovedFmt" xml:space="preserve"><value>Удалено, строка {0}: {1}</value></data>
+  <data name="DiffLineAddedFmt" xml:space="preserve"><value>Добавлено, строка {0}: {1}</value></data>
+  <data name="DiffLineSameFmt" xml:space="preserve"><value>Строка {0}: {1}</value></data>
+  <data name="DiffGapAccessible" xml:space="preserve"><value>Неизменённые строки пропущены</value></data>
 </root>

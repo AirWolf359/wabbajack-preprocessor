@@ -112,4 +112,46 @@
   <data name="RestartNowButton" xml:space="preserve"><value>Jetzt neu starten</value></data>
   <data name="WarnInstalledCopyFmt" xml:space="preserve"><value>Dieser Ordner ist eine von Wabbajack installierte Modliste, nicht die Instanz, aus der sie kompiliert wird. Einträge der Ignore-Liste verweisen auf Dateien, die nie installiert werden, daher werden fehlende Ignore-Einträge nicht unter „Veraltete Einträge“ aufgeführt ({0} übersprungen). Um die Settings-Datei aufzuräumen, öffne die Kopie in dem Ordner, aus dem du kompilierst.</value></data>
   <data name="WarnPossiblyInstalledCopy" xml:space="preserve"><value>Jeder Eintrag der Ignore-Liste verweist auf etwas, das fehlt. Das bedeutet meist, dass dieser Ordner eine von Wabbajack installierte Modliste ist und nicht die Instanz, aus der kompiliert wird. Diese Einträge werden daher aufgeführt, aber nicht markiert. Prüfe sie, bevor du etwas entfernst.</value></data>
+  <data name="TabChangedPlain" xml:space="preserve"><value>Geänderte Dateien</value></data>
+  <data name="DescChanged" xml:space="preserve"><value>Dateien in kompilierten Mods, die vom Archiv, aus dem der Mod installiert wurde, abweichen oder darin fehlen. Meist sind das Konfigurationsdateien, die ein Mod beim Ändern einer Einstellung neu geschrieben hat – und Wabbajack liefert sie an alle Nutzer aus. Der erste Scan liest jedes Archiv und kann lange dauern; spätere Scans prüfen nur noch, was sich geändert hat. Dieser Tab meldet nur: Um eine Änderung rückgängig zu machen, bearbeite die Datei von Hand oder installiere den Mod neu.</value></data>
+  <data name="ScanButton" xml:space="preserve"><value>Scannen</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="ScanPreparing" xml:space="preserve"><value>Scan wird vorbereitet…</value></data>
+  <data name="ScanProgressFmt" xml:space="preserve"><value>Mods werden geprüft: {0} von {1} ({2})</value></data>
+  <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Scan-Fortschritt</value></data>
+  <data name="ScanNotYet" xml:space="preserve"><value>Noch nicht gescannt. Klicke auf „Scannen“, um die kompilierten Mods mit den Archiven zu vergleichen, aus denen sie installiert wurden.</value></data>
+  <data name="ScanSummaryFmt" xml:space="preserve"><value>Letzter Scan {0}: {1} Mods und {2} Dateien in {3} geprüft. {4} geänderte Dateien sollten geprüft werden.</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} kompilierte Mods haben kein eindeutiges Quellarchiv und wurden nicht geprüft (siehe Tab „Kein Download“).</value></data>
+  <data name="ScanCancelled" xml:space="preserve"><value>Scan abgebrochen.</value></data>
+  <data name="ScanFailedFmt" xml:space="preserve"><value>Scan fehlgeschlagen: {0}</value></data>
+  <data name="StatusScanDoneFmt" xml:space="preserve"><value>Scan der geänderten Dateien abgeschlossen: {0} geänderte Dateien sollten geprüft werden.</value></data>
+  <data name="ShowIntentionalLabel" xml:space="preserve"><value>Als beabsichtigt markierte Änderungen anzeigen</value></data>
+  <data name="KindModified" xml:space="preserve"><value>Geändert</value></data>
+  <data name="KindAdded" xml:space="preserve"><value>Hinzugefügt</value></data>
+  <data name="FateShipsAsPatch" xml:space="preserve"><value>Wird ausgeliefert: Wabbajack speichert die Abweichung vom Original.</value></data>
+  <data name="FateShipsAsIs" xml:space="preserve"><value>Wird ausgeliefert: Wabbajack bettet die ganze Datei in die Modliste ein.</value></data>
+  <data name="FateNeedsMatchOrTag" xml:space="preserve"><value>Nicht im Archiv dieses Mods. Wabbajack liefert sie nur aus, wenn sie einer Datei in einem anderen Download entspricht; andernfalls bricht die Kompilierung mit einem Fehler wegen einer fehlenden Datei ab.</value></data>
+  <data name="IntentionalBadge" xml:space="preserve"><value>Als beabsichtigt markiert</value></data>
+  <data name="MarkIntentionalButton" xml:space="preserve"><value>Als beabsichtigt markieren</value></data>
+  <data name="UnmarkIntentionalButton" xml:space="preserve"><value>Markierung entfernen</value></data>
+  <data name="MarkIntentionalAccessibleFmt" xml:space="preserve"><value>{0} als beabsichtigt markieren</value></data>
+  <data name="UnmarkIntentionalAccessibleFmt" xml:space="preserve"><value>Markierung „beabsichtigt“ von {0} entfernen</value></data>
+  <data name="ShowDiffButton" xml:space="preserve"><value>Unterschiede anzeigen</value></data>
+  <data name="ShowDiffAccessibleFmt" xml:space="preserve"><value>Unterschiede für {0} anzeigen</value></data>
+  <data name="OpenFolderButton" xml:space="preserve"><value>Ordner öffnen</value></data>
+  <data name="OpenFolderAccessibleFmt" xml:space="preserve"><value>Ordner mit {0} öffnen</value></data>
+  <data name="ProblemsHeader" xml:space="preserve"><value>Nicht geprüft</value></data>
+  <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>{0} konnte nicht gelesen werden ({1}). Die daraus installierten Mods wurden nicht geprüft.</value></data>
+  <data name="DiffTitleFmt" xml:space="preserve"><value>Unterschiede: {0}</value></data>
+  <data name="DiffOriginalFmt" xml:space="preserve"><value>Verglichen mit dem Original {0} in {1}</value></data>
+  <data name="DiffAddedNote" xml:space="preserve"><value>Diese Datei ist nicht im Archiv des Mods, daher wird ihr gesamter Inhalt als hinzugefügt angezeigt.</value></data>
+  <data name="DiffLoading" xml:space="preserve"><value>Wird geladen…</value></data>
+  <data name="DiffTooLarge" xml:space="preserve"><value>Diese Datei ist zu groß, um sie hier zu vergleichen.</value></data>
+  <data name="DiffBinary" xml:space="preserve"><value>Dies ist keine Textdatei, daher können die Unterschiede nicht angezeigt werden.</value></data>
+  <data name="DiffLineEndingsOnly" xml:space="preserve"><value>Der Text ist identisch; nur die Zeilenenden oder die Textkodierung unterscheiden sich.</value></data>
+  <data name="DiffError" xml:space="preserve"><value>Die zu vergleichenden Dateien konnten nicht geladen werden: {0}</value></data>
+  <data name="DiffLineRemovedFmt" xml:space="preserve"><value>Entfernt, Zeile {0}: {1}</value></data>
+  <data name="DiffLineAddedFmt" xml:space="preserve"><value>Hinzugefügt, Zeile {0}: {1}</value></data>
+  <data name="DiffLineSameFmt" xml:space="preserve"><value>Zeile {0}: {1}</value></data>
+  <data name="DiffGapAccessible" xml:space="preserve"><value>Unveränderte Zeilen ausgelassen</value></data>
 </root>

@@ -20,7 +20,17 @@ public partial class MainWindow : Window
             await Launcher.LaunchUriAsync(new Uri(AboutWindow.RepoUrl)));
         InitializeComponent();
         DataContextChanged += OnDataContextChangedHookCounts;
+
+        // The tab strip scrolls when the tabs outgrow the window; keep the selected
+        // tab in view when the selection changes or the window shrinks.
+        Tabs.SelectionChanged += (_, _) => BringSelectedTabIntoView();
+        Tabs.SizeChanged += (_, _) => BringSelectedTabIntoView();
     }
+
+    private void BringSelectedTabIntoView() =>
+        Avalonia.Threading.Dispatcher.UIThread.Post(
+            () => (Tabs.ContainerFromIndex(Tabs.SelectedIndex) as Control)?.BringIntoView(),
+            Avalonia.Threading.DispatcherPriority.Background);
 
     // A header content size change does not re-measure the tab strip on its own, so a
     // badge outgrowing its reserved width would overflow under the neighboring tab.
@@ -41,6 +51,20 @@ public partial class MainWindow : Window
                 Avalonia.Threading.Dispatcher.UIThread.Post(RemeasureTabs,
                     Avalonia.Threading.DispatcherPriority.Background);
             }
+        };
+        vm.ChangedFiles.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName is nameof(ChangedFilesViewModel.UnresolvedCount)
+                or nameof(ChangedFilesViewModel.HasReport))
+            {
+                Avalonia.Threading.Dispatcher.UIThread.Post(RemeasureTabs,
+                    Avalonia.Threading.DispatcherPriority.Background);
+            }
+        };
+        vm.ChangedFiles.DiffRequested += item =>
+        {
+            if (vm.ChangedFiles.SourcePath is { } source)
+                new DiffWindow { DataContext = new DiffViewModel(item.Change, source) }.Show(this);
         };
     }
 

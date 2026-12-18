@@ -112,4 +112,46 @@
   <data name="RestartNowButton" xml:space="preserve"><value>Uruchom ponownie teraz</value></data>
   <data name="WarnInstalledCopyFmt" xml:space="preserve"><value>Ten folder to modlista zainstalowana przez Wabbajack, a nie instancja, z której jest kompilowana. Wpisy z listy Ignore wskazują pliki, które nigdy nie są instalowane, dlatego brakujące wpisy Ignore nie są pokazywane w nieaktualnych wpisach (pominięto: {0}). Aby uporządkować plik ustawień, otwórz kopię z folderu, z którego kompilujesz.</value></data>
   <data name="WarnPossiblyInstalledCopy" xml:space="preserve"><value>Każdy wpis z listy Ignore wskazuje na coś, czego brakuje. Zwykle oznacza to, że ten folder jest modlistą zainstalowaną przez Wabbajack, a nie instancją, z której jest kompilowana, dlatego te wpisy są pokazane, ale nie zaznaczone. Sprawdź je przed usunięciem.</value></data>
+  <data name="TabChangedPlain" xml:space="preserve"><value>Zmienione pliki</value></data>
+  <data name="DescChanged" xml:space="preserve"><value>Pliki w kompilowanych modach, które różnią się od archiwum, z którego zainstalowano mod, lub których w nim brakuje. Zwykle są to pliki konfiguracyjne, które mod nadpisał po zmianie ustawienia — a Wabbajack dostarcza je wszystkim użytkownikom. Pierwsze skanowanie odczytuje każde archiwum i może długo trwać; kolejne sprawdzają tylko to, co się zmieniło. Ta karta tylko raportuje: aby cofnąć zmianę, popraw plik ręcznie lub zainstaluj mod ponownie.</value></data>
+  <data name="ScanButton" xml:space="preserve"><value>Skanuj</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="ScanPreparing" xml:space="preserve"><value>Przygotowywanie skanowania…</value></data>
+  <data name="ScanProgressFmt" xml:space="preserve"><value>Sprawdzanie modów: {0} z {1} ({2})</value></data>
+  <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Postęp skanowania</value></data>
+  <data name="ScanNotYet" xml:space="preserve"><value>Jeszcze nie skanowano. Kliknij „Skanuj”, aby porównać kompilowane mody z archiwami, z których je zainstalowano.</value></data>
+  <data name="ScanSummaryFmt" xml:space="preserve"><value>Ostatnie skanowanie {0}: sprawdzono {1} modów i {2} plików w {3}. Zmienione pliki do przejrzenia: {4}.</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>Kompilowane mody bez rozpoznawalnego archiwum źródłowego, których nie sprawdzono: {0} (zobacz kartę „Brak pobrania”).</value></data>
+  <data name="ScanCancelled" xml:space="preserve"><value>Skanowanie anulowane.</value></data>
+  <data name="ScanFailedFmt" xml:space="preserve"><value>Skanowanie nie powiodło się: {0}</value></data>
+  <data name="StatusScanDoneFmt" xml:space="preserve"><value>Skanowanie zmienionych plików zakończone. Pliki do przejrzenia: {0}.</value></data>
+  <data name="ShowIntentionalLabel" xml:space="preserve"><value>Pokaż zmiany oznaczone jako zamierzone</value></data>
+  <data name="KindModified" xml:space="preserve"><value>Zmieniony</value></data>
+  <data name="KindAdded" xml:space="preserve"><value>Dodany</value></data>
+  <data name="FateShipsAsPatch" xml:space="preserve"><value>Trafia do użytkowników: Wabbajack zapisuje różnicę względem oryginału.</value></data>
+  <data name="FateShipsAsIs" xml:space="preserve"><value>Trafia do użytkowników: Wabbajack osadza cały plik w modliście.</value></data>
+  <data name="FateNeedsMatchOrTag" xml:space="preserve"><value>Brak w archiwum tego moda. Wabbajack dostarczy go tylko wtedy, gdy pasuje do pliku z innego pobrania; w przeciwnym razie kompilacja zatrzyma się z błędem brakującego pliku.</value></data>
+  <data name="IntentionalBadge" xml:space="preserve"><value>Oznaczono jako zamierzone</value></data>
+  <data name="MarkIntentionalButton" xml:space="preserve"><value>Oznacz jako zamierzone</value></data>
+  <data name="UnmarkIntentionalButton" xml:space="preserve"><value>Usuń oznaczenie</value></data>
+  <data name="MarkIntentionalAccessibleFmt" xml:space="preserve"><value>Oznacz {0} jako zamierzone</value></data>
+  <data name="UnmarkIntentionalAccessibleFmt" xml:space="preserve"><value>Usuń oznaczenie „zamierzone” z {0}</value></data>
+  <data name="ShowDiffButton" xml:space="preserve"><value>Pokaż różnice</value></data>
+  <data name="ShowDiffAccessibleFmt" xml:space="preserve"><value>Pokaż różnice dla {0}</value></data>
+  <data name="OpenFolderButton" xml:space="preserve"><value>Otwórz folder</value></data>
+  <data name="OpenFolderAccessibleFmt" xml:space="preserve"><value>Otwórz folder zawierający {0}</value></data>
+  <data name="ProblemsHeader" xml:space="preserve"><value>Niesprawdzone</value></data>
+  <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>Nie udało się odczytać {0} ({1}). Mody zainstalowane z tego archiwum nie zostały sprawdzone.</value></data>
+  <data name="DiffTitleFmt" xml:space="preserve"><value>Różnice: {0}</value></data>
+  <data name="DiffOriginalFmt" xml:space="preserve"><value>Porównano z oryginałem {0} w {1}</value></data>
+  <data name="DiffAddedNote" xml:space="preserve"><value>Tego pliku nie ma w archiwum moda, więc cała jego zawartość jest pokazana jako dodana.</value></data>
+  <data name="DiffLoading" xml:space="preserve"><value>Wczytywanie…</value></data>
+  <data name="DiffTooLarge" xml:space="preserve"><value>Ten plik jest zbyt duży, aby go tu porównać.</value></data>
+  <data name="DiffBinary" xml:space="preserve"><value>To nie jest plik tekstowy, więc nie można pokazać różnic.</value></data>
+  <data name="DiffLineEndingsOnly" xml:space="preserve"><value>Tekst jest identyczny; różnią się tylko znaki końca wiersza lub kodowanie.</value></data>
+  <data name="DiffError" xml:space="preserve"><value>Nie udało się wczytać plików do porównania: {0}</value></data>
+  <data name="DiffLineRemovedFmt" xml:space="preserve"><value>Usunięto, wiersz {0}: {1}</value></data>
+  <data name="DiffLineAddedFmt" xml:space="preserve"><value>Dodano, wiersz {0}: {1}</value></data>
+  <data name="DiffLineSameFmt" xml:space="preserve"><value>Wiersz {0}: {1}</value></data>
+  <data name="DiffGapAccessible" xml:space="preserve"><value>Pominięto niezmienione wiersze</value></data>
 </root>

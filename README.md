@@ -38,7 +38,26 @@ cleanup tabs, each holding exactly one kind of decision:
   which files drive that.
 
 A warnings tab also flags missing profiles, downloads missing their `.meta`
-sidecar, and `.meta` files marked `unknownArchive=true`.
+sidecar, and `.meta` files marked `unknownArchive=true`. If you open a modlist
+that was *installed* by Wabbajack rather than the instance you compile from, a
+banner says so, since its `Ignore` entries would otherwise all look stale.
+
+### Changed files
+
+A separate, manually started **Scan** compares every compiled mod with the
+archives it was installed from, and lists files that were **modified** or
+**added** since. The usual culprit is a mod rewriting its own config file
+when you change a setting: Wabbajack ships that changed file to every user,
+silently. Each finding says what Wabbajack will do with it (patch it, embed
+it, or fail to find it), and you can:
+
+- **Show differences** for text files, line by line against the original;
+- **Open folder** to fix the file by hand (or reinstall the mod);
+- **Mark as intentional**, which hides the finding until the file changes again.
+
+The tab only reports; it never edits mod files. The first scan reads every
+archive and can take a while on a big list (about 20 minutes for a
+1,700-mod list in testing); later scans reuse a cache and take seconds.
 
 ## A supplement to Wabbajack, not a replacement
 
@@ -83,6 +102,20 @@ via PR or issue are very welcome (`src/WabbajackPreprocessor.App/Localization/`)
 Wabbajack's own tag names (Include, No match include, Ignore, Always enabled)
 deliberately stay in English in every language, since they mirror Wabbajack's
 English-only UI.
+
+## Files this app writes
+
+| Location | What | Safe to delete? |
+|---|---|---|
+| Next to your settings file: `<name>.compiler_settings.<timestamp>.bak` | A backup made every time you click **Apply changes** (the settings file itself is only changed then) | Yes, once you no longer need the backup |
+| `%APPDATA%\WabbajackPreprocessor\preferences.json` | Theme and language | Yes (settings reset to defaults) |
+| `%APPDATA%\WabbajackPreprocessor\intentional-changes.json` | Changed files you marked as intentional | Yes (the marks are forgotten) |
+| `%LOCALAPPDATA%\WabbajackPreprocessor\changed-files-cache.bin` | Scan cache: file fingerprints that make repeat scans fast; tens of MB on big lists | Yes (the next scan is slow again) |
+
+To remove every trace of the app, delete the two `WabbajackPreprocessor`
+folders above and any `.bak` files you don't want. The app also *reads*
+Wabbajack's own records in `%LOCALAPPDATA%\Wabbajack\saved_settings` (to spot
+installed copies) but never writes there.
 
 ## Accessibility
 

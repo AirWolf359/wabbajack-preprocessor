@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WabbajackPreprocessor.App.ViewModels"
+        xmlns:loc="using:WabbajackPreprocessor.App.Localization"
+        x:Class="WabbajackPreprocessor.App.Views.DiffWindow"
+        x:DataType="vm:DiffViewModel"
+        Title="{Binding Title}"
+        Width="900" Height="600" MinWidth="500" MinHeight="300"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/avalonia-logo.ico">
+
+    <Window.Styles>
+        <Style Selector="ListBoxItem" x:DataType="vm:DiffRow">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+        </Style>
+        <Style Selector="TextBlock.mono">
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Courier New, monospace" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style Selector="TextBlock.lineNo">
+            <Setter Property="Opacity" Value="0.55" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,8">
+            <TextBlock FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Title}" />
+            <TextBlock FontSize="12" Opacity="0.7" TextWrapping="Wrap" Text="{Binding Subtitle}" />
+        </StackPanel>
+
+        <Button DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,8,0,0"
+                IsDefault="True" IsCancel="True" Click="OnCloseClicked"
+                Content="{Binding [CloseButton], Source={x:Static loc:L.Instance}}" />
+
+        <Panel>
+            <TextBlock IsVisible="{Binding !HasRows}" TextWrapping="Wrap" VerticalAlignment="Top"
+                       AutomationProperties.LiveSetting="Polite"
+                       Text="{Binding Message}" />
+            <ListBox IsVisible="{Binding HasRows}" ItemsSource="{Binding Rows}"
+                     AutomationProperties.Name="{Binding Title}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DiffRow">
+                        <Border AutomationProperties.Name="{Binding AccessibleName}"
+                                Classes.removed="{Binding IsRemoved}" Classes.added="{Binding IsAdded}"
+                                Padding="4,1">
+                            <Border.Styles>
+                                <Style Selector="Border.removed">
+                                    <Setter Property="Background" Value="#38E04848" />
+                                </Style>
+                                <Style Selector="Border.added">
+                                    <Setter Property="Background" Value="#3840B860" />
+                                </Style>
+                            </Border.Styles>
+                            <Grid ColumnDefinitions="44,44,18,*">
+                                <TextBlock Grid.Column="0" Classes="mono lineNo" Text="{Binding OldNumber}" />
+                                <TextBlock Grid.Column="1" Classes="mono lineNo" Text="{Binding NewNumber}" />
+                                <TextBlock Grid.Column="2" Classes="mono" FontWeight="Bold" Text="{Binding Prefix}" />
+                                <TextBlock Grid.Column="3" Classes="mono" TextWrapping="NoWrap" Text="{Binding Text}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Panel>
+    </DockPanel>
+</Window>
