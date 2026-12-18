@@ -472,6 +472,21 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                             </StackPanel>
+                            <StackPanel IsVisible="{Binding ChangedFiles.HasModsWithoutArchive}" Margin="0,12,0,0">
+                                <TextBlock FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                                           Text="{Binding ChangedFiles.ModsWithoutArchiveHeader}" />
+                                <TextBlock Classes="detail" TextWrapping="Wrap"
+                                           Text="{Binding [NoArchiveNote], Source={x:Static loc:L.Instance}}" />
+                                <ItemsControl ItemsSource="{Binding ChangedFiles.ModsWithoutArchive}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Border Classes="row">
+                                                <TextBlock TextWrapping="Wrap" Text="{Binding}" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
                         </StackPanel>
                     </ScrollViewer>
                 </DockPanel>

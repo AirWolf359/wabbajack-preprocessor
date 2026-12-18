@@ -55,6 +55,11 @@ it, or fail to find it), and you can:
 - **Open folder** to fix the file by hand (or reinstall the mod);
 - **Mark as intentional**, which hides the finding until the file changes again.
 
+Mods with no source archive in the downloads folder can't be compared, so they
+are listed by name at the bottom of the tab: their config files still ship, so
+check those by hand. Files in MO2's `overwrite` folder are never scanned,
+because Wabbajack always ignores that folder.
+
 The tab only reports; it never edits mod files. The first scan reads every
 archive and can take a while on a big list (about 20 minutes for a
 1,700-mod list in testing); later scans reuse a cache and take seconds.

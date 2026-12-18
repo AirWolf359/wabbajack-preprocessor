@@ -121,7 +121,9 @@
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Progresso da verificação</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Ainda não verificado. Clique em “Verificar” para comparar os mods compilados com os arquivos compactados de onde foram instalados.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Última verificação {0}: {1} mods e {2} arquivos verificados em {3}. {4} arquivos alterados para revisar.</value></data>
-  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} mods compilados não têm arquivo compactado de origem identificável e não foram verificados (veja a aba “Sem download”).</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} mods compilados não têm arquivo compactado de origem na pasta de downloads e não foram verificados (listados no final).</value></data>
+  <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Mods sem arquivo compactado de origem ({0})</value></data>
+  <data name="NoArchiveNote" xml:space="preserve"><value>Não há arquivo compactado para comparar com estes mods, então não é possível detectar alterações neles. Os arquivos de configuração e .txt deles ainda são distribuídos, a menos que sejam ignorados; verifique-os manualmente.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Verificação cancelada.</value></data>
   <data name="ScanFailedFmt" xml:space="preserve"><value>A verificação falhou: {0}</value></data>
   <data name="StatusScanDoneFmt" xml:space="preserve"><value>Verificação de arquivos alterados concluída: {0} arquivos alterados para revisar.</value></data>

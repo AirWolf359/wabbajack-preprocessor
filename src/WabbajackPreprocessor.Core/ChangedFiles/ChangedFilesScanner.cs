@@ -39,14 +39,14 @@ public static class ChangedFilesScanner
             .ToLookup(d => d.ModId!.Trim());
 
         var work = new List<(ModFolder Mod, List<string> Archives)>();
-        var withoutArchive = 0;
+        var withoutArchive = new List<string>();
         foreach (var mod in instance.Mods)
         {
             if (!profiles.IsCompiled(mod, settings))
                 continue;
             var archives = ResolveArchives(mod, instance, byIds, byModId);
             if (archives.Count == 0)
-                withoutArchive++;
+                withoutArchive.Add(mod.Name);
             else
                 work.Add((mod, archives));
         }
@@ -76,7 +76,7 @@ public static class ChangedFilesScanner
             ScannedAt = started,
             Duration = stopwatch.Elapsed,
             ModsChecked = work.Count,
-            ModsWithoutArchive = withoutArchive,
+            ModsWithoutArchive = withoutArchive.OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList(),
             FilesChecked = filesChecked,
             Changes = changes
                 .OrderBy(c => c.ModName, StringComparer.OrdinalIgnoreCase)

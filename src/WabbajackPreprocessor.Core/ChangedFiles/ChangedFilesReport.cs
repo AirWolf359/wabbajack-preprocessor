@@ -62,9 +62,9 @@ public sealed class ChangedFilesReport
     /// <summary>Compiled mods whose files were compared against their archives.</summary>
     public required int ModsChecked { get; init; }
 
-    /// <summary>Compiled mods skipped because no exact source archive could be
-    /// identified (they appear on the No download tab instead).</summary>
-    public required int ModsWithoutArchive { get; init; }
+    /// <summary>Names of compiled mods skipped because no exact source archive could be
+    /// found, sorted. Their config files still ship, so the author should check them.</summary>
+    public required IReadOnlyList<string> ModsWithoutArchive { get; init; }
 
     public required int FilesChecked { get; init; }
     public required IReadOnlyList<ChangedFile> Changes { get; init; }

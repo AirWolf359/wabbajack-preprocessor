@@ -141,7 +141,7 @@ public sealed class ChangedFilesScannerTests : IDisposable
 
         Assert.Empty(report.Problems);
         Assert.Equal(3, report.ModsChecked);        // Clean, Fomod, Settings (Disabled isn't compiled)
-        Assert.Equal(1, report.ModsWithoutArchive); // Hand Made has no archive
+        Assert.Equal(["Hand Made"], report.ModsWithoutArchive);
 
         var sizeIni = Find(report, "Settings", "SKSE\\Plugins\\size.ini");
         Assert.Equal((FileChangeKind.Modified, ShippingFate.ShipsAsPatch), (sizeIni.Kind, sizeIni.Fate));
@@ -226,7 +226,7 @@ public sealed class ChangedFilesScannerTests : IDisposable
         var report = ChangedFilesScanner.Scan(Settings(), Load(), new ScanCache());
 
         Assert.Empty(report.Changes);
-        Assert.Equal(1, report.ModsWithoutArchive); // Hand Tagged
+        Assert.Equal(["Hand Tagged"], report.ModsWithoutArchive);
     }
 
     [Fact]
