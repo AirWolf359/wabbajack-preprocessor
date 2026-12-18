@@ -1,0 +1,305 @@
+using System.Collections.ObjectModel;
+using System.Diagnostics;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using WabbajackPreprocessor.App.Localization;
+using WabbajackPreprocessor.Core;
+using WabbajackPreprocessor.Core.ChangedFiles;
+using WabbajackPreprocessor.Core.Mo2;
+using WabbajackPreprocessor.Core.Settings;
+
+namespace WabbajackPreprocessor.App.ViewModels;
+
+/// <summary>
+/// The Changed files tab: a manually started, cancellable scan comparing compiled mods
+/// with the archives they were installed from. Report only: nothing here edits mod
+/// files or the compiler settings.
+/// </summary>
+public partial class ChangedFilesViewModel : ObservableObject
+{
+    private readonly Action<string> _announce;
+    private CompilerSettings? _settings;
+    private Mo2Instance? _instance;
+    private ChangedFilesReport? _report;
+    private CancellationTokenSource? _cts;
+    private ScanCache? _cache;
+    private IntentionalChanges? _marks;
+
+    /// <param name="announce">Sets the main status line, which screen readers announce.</param>
+    public ChangedFilesViewModel(Action<string> announce) => _announce = announce;
+
+    /// <summary>Raised when a row asks to show its differences; the view opens the window.</summary>
+    public event Action<ChangedFileItem>? DiffRequested;
+
+    public ObservableCollection<ChangedModGroup> Groups { get; } = [];
+    public ObservableCollection<string> Problems { get; } = [];
+
+    public string? SourcePath => _instance?.SourcePath;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(ScanCommand))]
+    [NotifyPropertyChangedFor(nameof(IsIdle))]
+    private bool _isScanning;
+
+    public bool IsIdle => !IsScanning;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(ScanCommand))]
+    private bool _hasContext;
+
+    [ObservableProperty] private double _progressValue;
+    [ObservableProperty] private string _progressText = "";
+    [ObservableProperty] private string _summary = L.Get("ScanNotYet");
+    [ObservableProperty] private bool _hasProblems;
+
+    /// <summary>Changed files not marked intentional: the tab badge.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TabAccessibleName))]
+    private int _unresolvedCount;
+
+    /// <summary>A scan has completed for the current instance (shows the badge).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TabAccessibleName))]
+    private bool _hasReport;
+
+    public string TabAccessibleName => HasReport
+        ? L.F("TabCountFmt", L.Get("TabChangedPlain"), UnresolvedCount)
+        : L.Get("TabChangedPlain");
+
+    [ObservableProperty] private bool _showIntentional;
+
+    partial void OnShowIntentionalChanged(bool value) => RebuildGroups();
+
+    /// <summary>Called after each Analyze. A different instance invalidates the report;
+    /// the same instance keeps it, but re-judges fates against the (possibly edited)
+    /// tag lists, since an Include or Ignore change alters what ships.</summary>
+    public void SetContext(CompilerSettings settings, Mo2Instance instance)
+    {
+        var sameInstance = _instance is not null
+            && IntentionalChanges.InstanceKey(_instance.SourcePath) == IntentionalChanges.InstanceKey(instance.SourcePath);
+        _settings = settings;
+        _instance = instance;
+        HasContext = true;
+        if (!sameInstance)
+        {
+            _report = null;
+            HasReport = false;
+            Problems.Clear();
+            HasProblems = false;
+            Summary = L.Get("ScanNotYet");
+        }
+        RebuildGroups();
+    }
+
+    private bool CanScan() => HasContext && !IsScanning;
+
+    [RelayCommand(CanExecute = nameof(CanScan))]
+    private async Task ScanAsync()
+    {
+        if (_settings is null || _instance is null)
+            return;
+        IsScanning = true;
+        ProgressValue = 0;
+        ProgressText = L.Get("ScanPreparing");
+        _cts = new CancellationTokenSource();
+        var settings = _settings;
+        var instance = _instance;
+        var token = _cts.Token;
+
+        var progress = new Progress<ScanProgress>(p =>
+        {
+            ProgressValue = p.ModsTotal == 0 ? 0 : (double)p.ModsDone / p.ModsTotal;
+            ProgressText = L.F("ScanProgressFmt", p.ModsDone, p.ModsTotal, p.CurrentMod ?? "");
+        });
+
+        try
+        {
+            var report = await Task.Run(() =>
+            {
+                _cache ??= ScanCache.Load();
+                _marks ??= IntentionalChanges.Load();
+                try
+                {
+                    return ChangedFilesScanner.Scan(settings, instance, _cache, progress, token);
+                }
+                finally
+                {
+                    // Even a cancelled scan's fingerprints make the next one faster.
+                    TrySaveCache();
+                }
+            }, token);
+
+            _report = report;
+            HasReport = true;
+            Problems.Clear();
+            foreach (var problem in report.Problems)
+                Problems.Add(L.F("ProblemArchiveUnreadableFmt", problem.Subject, problem.Detail ?? ""));
+            HasProblems = Problems.Count > 0;
+            RebuildGroups();
+            Summary = BuildSummary(report);
+            _announce(L.F("StatusScanDoneFmt", UnresolvedCount));
+        }
+        catch (OperationCanceledException)
+        {
+            _announce(L.Get("ScanCancelled"));
+        }
+        catch (Exception e)
+        {
+            _announce(L.F("ScanFailedFmt", e.Message));
+        }
+        finally
+        {
+            IsScanning = false;
+            ProgressText = "";
+            _cts.Dispose();
+            _cts = null;
+        }
+    }
+
+    [RelayCommand]
+    private void CancelScan() => _cts?.Cancel();
+
+    private void TrySaveCache()
+    {
+        try
+        {
+            _cache?.Save();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // a cache that can't be saved only costs speed next time
+        }
+    }
+
+    private string BuildSummary(ChangedFilesReport report)
+    {
+        var text = L.F("ScanSummaryFmt",
+            report.ScannedAt.ToString("g", System.Globalization.CultureInfo.CurrentUICulture),
+            report.ModsChecked, report.FilesChecked,
+            report.Duration.ToString(@"h\:mm\:ss"), UnresolvedCount);
+        if (report.ModsWithoutArchive > 0)
+            text += " " + L.F("ScanSkippedNoArchiveFmt", report.ModsWithoutArchive);
+        return text;
+    }
+
+    /// <summary>Rebuilds the grouped rows from the report: re-judging each file's fate
+    /// against the current tag lists and applying intentional marks and the filter.</summary>
+    private void RebuildGroups()
+    {
+        Groups.Clear();
+        if (_report is null || _settings is null || _instance is null)
+        {
+            UnresolvedCount = 0;
+            return;
+        }
+
+        var unresolved = 0;
+        var items = new List<ChangedFileItem>();
+        foreach (var change in _report.Changes)
+        {
+            if (RelPaths.IsCoveredBy(change.SourceRelativePath, _settings.Ignore))
+                continue; // now ignored, so it no longer ships
+            var fate = ChangedFilesScanner.Fate(change.SourceRelativePath, change.Kind, _settings);
+            if (fate is null)
+                continue;
+            var current = change with { Fate = fate.Value };
+            var intentional = _marks?.IsIntentional(_instance.SourcePath, current) == true;
+            if (!intentional)
+                unresolved++;
+            if (intentional && !ShowIntentional)
+                continue;
+            items.Add(new ChangedFileItem(current, intentional, this));
+        }
+        UnresolvedCount = unresolved;
+
+        foreach (var group in items.GroupBy(i => i.Change.ModName, StringComparer.OrdinalIgnoreCase))
+            Groups.Add(new ChangedModGroup(group.Key, [.. group]));
+    }
+
+    internal void ToggleIntentional(ChangedFileItem item)
+    {
+        if (_instance is null || _report is null)
+            return;
+        _marks ??= IntentionalChanges.Load();
+        if (item.IsIntentional)
+            _marks.Unmark(_instance.SourcePath, item.Change);
+        else
+            _marks.Mark(_instance.SourcePath, item.Change);
+        try
+        {
+            _marks.Save();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            _announce(L.F("ScanFailedFmt", e.Message));
+        }
+        RebuildGroups();
+        if (_report is not null)
+            Summary = BuildSummary(_report);
+    }
+
+    internal void RequestDiff(ChangedFileItem item) => DiffRequested?.Invoke(item);
+
+    internal void OpenFolder(ChangedFileItem item)
+    {
+        if (_instance is null)
+            return;
+        var full = Path.Combine(_instance.SourcePath, item.Change.SourceRelativePath);
+        try
+        {
+            Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { "/select,", full } });
+        }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            _announce(L.F("ScanFailedFmt", e.Message));
+        }
+    }
+}
+
+public sealed class ChangedModGroup(string modName, IReadOnlyList<ChangedFileItem> items)
+{
+    public IReadOnlyList<ChangedFileItem> Items { get; } = items;
+    public string Header { get; } = L.F("TabCountFmt", modName, items.Count);
+}
+
+public sealed class ChangedFileItem
+{
+    private readonly ChangedFilesViewModel _owner;
+
+    public ChangedFileItem(ChangedFile change, bool isIntentional, ChangedFilesViewModel owner)
+    {
+        Change = change;
+        IsIntentional = isIntentional;
+        _owner = owner;
+        ToggleIntentionalCommand = new RelayCommand(() => _owner.ToggleIntentional(this));
+        ShowDiffCommand = new RelayCommand(() => _owner.RequestDiff(this));
+        OpenFolderCommand = new RelayCommand(() => _owner.OpenFolder(this));
+    }
+
+    public ChangedFile Change { get; }
+    public bool IsIntentional { get; }
+
+    public string Path => Change.RelativePath;
+
+    public string KindText => Change.Kind == FileChangeKind.Modified ? L.Get("KindModified") : L.Get("KindAdded");
+
+    public string FateText => Change.Fate switch
+    {
+        ShippingFate.ShipsAsPatch => L.Get("FateShipsAsPatch"),
+        ShippingFate.ShipsAsIs => L.Get("FateShipsAsIs"),
+        _ => L.Get("FateNeedsMatchOrTag"),
+    };
+
+    public string IntentionalButtonText => IsIntentional ? L.Get("UnmarkIntentionalButton") : L.Get("MarkIntentionalButton");
+
+    public string IntentionalAccessibleName => IsIntentional
+        ? L.F("UnmarkIntentionalAccessibleFmt", Path)
+        : L.F("MarkIntentionalAccessibleFmt", Path);
+
+    public string ShowDiffAccessibleName => L.F("ShowDiffAccessibleFmt", Path);
+    public string OpenFolderAccessibleName => L.F("OpenFolderAccessibleFmt", Path);
+
+    public RelayCommand ToggleIntentionalCommand { get; }
+    public RelayCommand ShowDiffCommand { get; }
+    public RelayCommand OpenFolderCommand { get; }
+}

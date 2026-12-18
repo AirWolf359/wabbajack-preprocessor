@@ -140,6 +140,14 @@ public partial class MainViewModel : ViewModelBase
     [NotifyCanExecuteChangedFor(nameof(ApplyCommand))]
     private bool _hasAnalysis;
 
+    public MainViewModel()
+    {
+        ChangedFiles = new ChangedFilesViewModel(message => StatusMessage = message);
+    }
+
+    /// <summary>The Changed files tab (a separate, manually started scan).</summary>
+    public ChangedFilesViewModel ChangedFiles { get; }
+
     public ObservableCollection<StaleGroup> StaleGroups { get; } = [];
     public ObservableCollection<StaleEntryItem> RedundantItems { get; } = [];
     public ObservableCollection<DisabledModItem> DisabledItems { get; } = [];
@@ -233,6 +241,7 @@ public partial class MainViewModel : ViewModelBase
             ProfilesSummary = L.F("ProfilesSummaryFmt", Describe(_settings.Profile), additional);
 
             HasAnalysis = true;
+            ChangedFiles.SetContext(_settings, instance);
             var total = staleCount + RedundantItems.Count + DisabledItems.Count + DownloadItems.Count;
             StatusMessage = total == 0
                 ? L.Get("StatusNothingToClean")
