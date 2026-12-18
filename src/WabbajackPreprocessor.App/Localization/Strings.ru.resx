@@ -156,4 +156,25 @@
   <data name="DiffLineAddedFmt" xml:space="preserve"><value>Добавлено, строка {0}: {1}</value></data>
   <data name="DiffLineSameFmt" xml:space="preserve"><value>Строка {0}: {1}</value></data>
   <data name="DiffGapAccessible" xml:space="preserve"><value>Неизменённые строки пропущены</value></data>
+  <data name="MenuRemoveData" xml:space="preserve"><value>_Удалить данные приложения…</value></data>
+  <data name="RemoveDataTitle" xml:space="preserve"><value>Удалить данные приложения</value></data>
+  <data name="RemoveDataIntro" xml:space="preserve"><value>Это файлы, которые приложение сохранило на вашем компьютере. Выбранные элементы удаляются безвозвратно, минуя корзину. Файлы настроек компилятора, моды и сам Wabbajack не затрагиваются.</value></data>
+  <data name="RemoveDataBackupsNote" xml:space="preserve"><value>Показаны резервные копии открытого файла настроек и тех, из которых компилировал Wabbajack. Копии других файлов настроек лежат в той же папке, что и сам файл.</value></data>
+  <data name="RemoveDataButton" xml:space="preserve"><value>Удалить выбранное</value></data>
+  <data name="RemoveDataNothing" xml:space="preserve"><value>У приложения нет сохранённых файлов на этом компьютере.</value></data>
+  <data name="RemoveDataResultFmt" xml:space="preserve"><value>Удалено элементов: {0}.</value></data>
+  <data name="RemoveDataInUseFmt" xml:space="preserve"><value>Папка ещё используется запущенным приложением. Удалите её вручную после его закрытия: {0}</value></data>
+  <data name="RemoveDataFailedFmt" xml:space="preserve"><value>Не удалось удалить {0}: {1}</value></data>
+  <data name="RemoveDataNextSteps" xml:space="preserve"><value>Чтобы полностью удалить приложение, закройте его сейчас и удалите его файл .exe. Если продолжить работу, некоторые из этих файлов могут появиться снова.</value></data>
+  <data name="CloseAppButton" xml:space="preserve"><value>Закрыть приложение</value></data>
+  <data name="RemoveKindPreferences" xml:space="preserve"><value>Параметры</value></data>
+  <data name="RemoveEffectPreferences" xml:space="preserve"><value>Тема и язык вернутся к значениям по умолчанию.</value></data>
+  <data name="RemoveKindIntentionalMarks" xml:space="preserve"><value>Изменения, отмеченные как намеренные</value></data>
+  <data name="RemoveEffectIntentionalMarks" xml:space="preserve"><value>Отметки будут забыты, и эти файлы снова появятся в отчёте.</value></data>
+  <data name="RemoveKindScanCache" xml:space="preserve"><value>Кэш сканирования</value></data>
+  <data name="RemoveEffectScanCache" xml:space="preserve"><value>Следующее сканирование изменённых файлов заново прочитает все архивы, что может занять много времени.</value></data>
+  <data name="RemoveKindRuntimeFiles" xml:space="preserve"><value>Распакованные файлы программы</value></data>
+  <data name="RemoveEffectRuntimeFiles" xml:space="preserve"><value>Создаются при каждом запуске приложения и не нужны, когда оно закрыто.</value></data>
+  <data name="RemoveKindSettingsBackup" xml:space="preserve"><value>Резервная копия файла настроек</value></data>
+  <data name="RemoveEffectSettingsBackup" xml:space="preserve"><value>Создана при нажатии «Применить изменения». Сохраните её, если может понадобиться вернуться к этой версии.</value></data>
 </root>

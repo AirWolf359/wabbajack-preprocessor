@@ -152,6 +152,8 @@
             <MenuItem Header="{Binding [MenuTools], Source={x:Static loc:L.Instance}}">
                 <MenuItem Header="{Binding [MenuSettingsItem], Source={x:Static loc:L.Instance}}"
                           Command="{Binding #Root.OpenSettingsCommand}" />
+                <MenuItem Header="{Binding [MenuRemoveData], Source={x:Static loc:L.Instance}}"
+                          Command="{Binding #Root.OpenRemoveDataCommand}" />
             </MenuItem>
             <MenuItem Header="{Binding [MenuHelp], Source={x:Static loc:L.Instance}}">
                 <MenuItem Header="{Binding [MenuGitHub], Source={x:Static loc:L.Instance}}"

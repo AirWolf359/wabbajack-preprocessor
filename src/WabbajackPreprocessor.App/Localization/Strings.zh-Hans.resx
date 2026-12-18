@@ -156,4 +156,25 @@
   <data name="DiffLineAddedFmt" xml:space="preserve"><value>已新增，第 {0} 行：{1}</value></data>
   <data name="DiffLineSameFmt" xml:space="preserve"><value>第 {0} 行：{1}</value></data>
   <data name="DiffGapAccessible" xml:space="preserve"><value>已省略未更改的行</value></data>
+  <data name="MenuRemoveData" xml:space="preserve"><value>删除应用数据(_R)…</value></data>
+  <data name="RemoveDataTitle" xml:space="preserve"><value>删除应用数据</value></data>
+  <data name="RemoveDataIntro" xml:space="preserve"><value>以下是本应用保存在您电脑上的文件。所选项目将被永久删除，不会移入回收站。您的编译器设置文件、模组和 Wabbajack 本身不受影响。</value></data>
+  <data name="RemoveDataBackupsNote" xml:space="preserve"><value>此处列出当前打开的设置文件以及 Wabbajack 曾用于编译的设置文件的备份。其他设置文件的备份与该文件位于同一文件夹。</value></data>
+  <data name="RemoveDataButton" xml:space="preserve"><value>删除所选</value></data>
+  <data name="RemoveDataNothing" xml:space="preserve"><value>本应用在此电脑上没有保存任何文件。</value></data>
+  <data name="RemoveDataResultFmt" xml:space="preserve"><value>已删除 {0} 项。</value></data>
+  <data name="RemoveDataInUseFmt" xml:space="preserve"><value>正在运行的应用仍在使用此文件夹。请在关闭应用后自行删除：{0}</value></data>
+  <data name="RemoveDataFailedFmt" xml:space="preserve"><value>无法删除 {0}：{1}</value></data>
+  <data name="RemoveDataNextSteps" xml:space="preserve"><value>要彻底移除本应用，请立即关闭它并删除其 .exe 文件。继续使用本应用可能会重新生成其中一些文件。</value></data>
+  <data name="CloseAppButton" xml:space="preserve"><value>关闭应用</value></data>
+  <data name="RemoveKindPreferences" xml:space="preserve"><value>偏好设置</value></data>
+  <data name="RemoveEffectPreferences" xml:space="preserve"><value>主题和语言将恢复为默认值。</value></data>
+  <data name="RemoveKindIntentionalMarks" xml:space="preserve"><value>标记为有意的更改</value></data>
+  <data name="RemoveEffectIntentionalMarks" xml:space="preserve"><value>标记将被清除，这些文件会再次被报告。</value></data>
+  <data name="RemoveKindScanCache" xml:space="preserve"><value>扫描缓存</value></data>
+  <data name="RemoveEffectScanCache" xml:space="preserve"><value>下次扫描已更改文件时将重新读取所有压缩包，可能需要很长时间。</value></data>
+  <data name="RemoveKindRuntimeFiles" xml:space="preserve"><value>解压的程序文件</value></data>
+  <data name="RemoveEffectRuntimeFiles" xml:space="preserve"><value>每次启动应用时生成，应用关闭后不再需要。</value></data>
+  <data name="RemoveKindSettingsBackup" xml:space="preserve"><value>设置文件备份</value></data>
+  <data name="RemoveEffectSettingsBackup" xml:space="preserve"><value>在您点击“应用更改”时创建。如果可能需要恢复到该版本，请保留。</value></data>
 </root>

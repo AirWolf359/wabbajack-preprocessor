@@ -11,8 +11,7 @@ namespace WabbajackPreprocessor.Core.ChangedFiles;
 public sealed class IntentionalChanges
 {
     public static string DefaultPath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "WabbajackPreprocessor", "intentional-changes.json");
+        AppDataPaths.RoamingDir, AppDataPaths.IntentionalChangesFileName);
 
     private readonly string _path;
 

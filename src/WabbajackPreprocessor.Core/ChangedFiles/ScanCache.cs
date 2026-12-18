@@ -17,8 +17,7 @@ public sealed class ScanCache
     public static readonly TimeSpan Retention = TimeSpan.FromDays(60);
 
     public static string DefaultPath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "WabbajackPreprocessor", "changed-files-cache.bin");
+        AppDataPaths.LocalDir, AppDataPaths.ScanCacheFileName);
 
     private sealed class FileRecord
     {

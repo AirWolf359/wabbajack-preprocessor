@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WabbajackPreprocessor.App.ViewModels"
+        xmlns:loc="using:WabbajackPreprocessor.App.Localization"
+        x:Class="WabbajackPreprocessor.App.Views.RemoveDataWindow"
+        x:DataType="vm:RemoveDataViewModel"
+        Title="{Binding [RemoveDataTitle], Source={x:Static loc:L.Instance}}"
+        Width="720" Height="640" MinWidth="480" MinHeight="460"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/avalonia-logo.ico">
+
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,10">
+            <TextBlock FontSize="16" FontWeight="SemiBold"
+                       Text="{Binding [RemoveDataTitle], Source={x:Static loc:L.Instance}}" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="{Binding [RemoveDataIntro], Source={x:Static loc:L.Instance}}" />
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,10,0,0">
+            <TextBlock FontSize="12" Opacity="0.7" TextWrapping="Wrap"
+                       Text="{Binding [RemoveDataBackupsNote], Source={x:Static loc:L.Instance}}" />
+            <TextBlock TextWrapping="Wrap" FontWeight="SemiBold"
+                       AutomationProperties.LiveSetting="Polite"
+                       Text="{Binding Message}" />
+            <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasRemoved}"
+                       Text="{Binding [RemoveDataNextSteps], Source={x:Static loc:L.Instance}}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button Command="{Binding RemoveCommand}"
+                        Content="{Binding [RemoveDataButton], Source={x:Static loc:L.Instance}}" />
+                <Button x:Name="CloseAppButton" IsVisible="{Binding HasRemoved}" Click="OnCloseAppClicked"
+                        Content="{Binding [CloseAppButton], Source={x:Static loc:L.Instance}}" />
+                <Button x:Name="CloseWindowButton" IsCancel="True" Click="OnCloseClicked"
+                        Content="{Binding [CloseButton], Source={x:Static loc:L.Instance}}" />
+            </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Items}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AppFileItem">
+                        <CheckBox IsChecked="{Binding IsSelected}" Margin="0,0,12,6"
+                                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                  AutomationProperties.Name="{Binding AccessibleName}">
+                            <StackPanel Spacing="2">
+                                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Title}" />
+                                <TextBlock FontSize="12" TextWrapping="Wrap" Text="{Binding PathAndSize}" />
+                                <TextBlock FontSize="12" Opacity="0.7" TextWrapping="Wrap" Text="{Binding Effect}" />
+                            </StackPanel>
+                        </CheckBox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

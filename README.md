@@ -116,9 +116,22 @@ English-only UI.
 | `%APPDATA%\WabbajackPreprocessor\preferences.json` | Theme and language | Yes (settings reset to defaults) |
 | `%APPDATA%\WabbajackPreprocessor\intentional-changes.json` | Changed files you marked as intentional | Yes (the marks are forgotten) |
 | `%LOCALAPPDATA%\WabbajackPreprocessor\changed-files-cache.bin` | Scan cache: file fingerprints that make repeat scans fast; tens of MB on big lists | Yes (the next scan is slow again) |
+| `%TEMP%\.net\WabbajackPreprocessor.App\` | Native libraries .NET unpacks from the single-file exe when it starts, one subfolder per version you've run (named after the exe, if you renamed it) | Yes, while the app is closed (recreated on the next start) |
 
-To remove every trace of the app, delete the two `WabbajackPreprocessor`
-folders above and any `.bak` files you don't want. The app also *reads*
+**To remove the app**, choose **Tools → Remove app data…**. It lists
+everything above that it finds on your computer and permanently deletes what
+you leave ticked. Then close the app and delete its `.exe`. Two things need a
+hand:
+
+- The running app is still using its own `%TEMP%` folder, so delete that one
+  after closing it; the window shows you the path.
+- `.bak` backups start unticked. They are found next to the settings file you
+  have open and those Wabbajack has compiled from; look for any others next to
+  the settings file they belong to.
+
+The app has no installer and writes nothing to the registry itself. Windows
+may keep its own traces of any program you run (such as Prefetch or
+recent-file entries), which the app doesn't touch. The app also *reads*
 Wabbajack's own records in `%LOCALAPPDATA%\Wabbajack\saved_settings` (to spot
 installed copies) but never writes there.
 

@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using WabbajackPreprocessor.App.Localization;
 using WabbajackPreprocessor.Core;
 using WabbajackPreprocessor.Core.ChangedFiles;
+using WabbajackPreprocessor.Core.Cleanup;
 using WabbajackPreprocessor.Core.Mo2;
 using WabbajackPreprocessor.Core.Settings;
 
@@ -94,6 +95,20 @@ public partial class ChangedFilesViewModel : ObservableObject
             Summary = L.Get("ScanNotYet");
         }
         RebuildGroups();
+    }
+
+    /// <summary>Drops the in-memory copy of stored data that was just deleted, so a later
+    /// save doesn't write it back.</summary>
+    internal void ForgetStored(AppFileKind kind)
+    {
+        if (kind == AppFileKind.ScanCache)
+            _cache = null;
+        if (kind != AppFileKind.IntentionalMarks)
+            return;
+        _marks = null;
+        RebuildGroups();
+        if (_report is not null)
+            Summary = BuildSummary(_report);
     }
 
     private bool CanScan() => HasContext && !IsScanning;
