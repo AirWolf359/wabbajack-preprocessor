@@ -13,9 +13,11 @@ namespace WabbajackPreprocessor.Core.ChangedFiles;
 /// a setting changes, and Wabbajack then ships the author's personal settings.
 ///
 /// Matching is by file name, because installers (FOMOD) move files: an archive's
-/// <c>00 Core\meshes\x.nif</c> installs as <c>meshes\x.nif</c>. When several archive
-/// entries share the name, those whose path ends with the installed path are
-/// preferred. Unchanged can only be proven by content: installed files carry their
+/// <c>00 Core\meshes\x.nif</c> installs as <c>meshes\x.nif</c>. An archive often holds
+/// several variants of a file for the user to pick from, and nothing records which was
+/// picked, so a file is unchanged if it equals any of them. Installers can also rename
+/// files, so one with no same-named, same-sized entry is compared with every entry of
+/// its size. Unchanged can only be proven by content: installed files carry their
 /// install time, not the archive's timestamps, so equal size alone proves nothing.
 /// </summary>
 public static class ChangedFilesScanner
@@ -207,10 +209,13 @@ public static class ChangedFilesScanner
                 list.Add(new Candidate(i, entry));
             }
         }
+        var bySize = archives.SelectMany((a, i) => a.Entries.Select(e => new Candidate(i, e)))
+            .ToLookup(c => c.Entry.Size);
 
         // 2. Classify each file as cheaply as possible.
         var modDir = Path.Combine(instance.SourcePath, "mods", mod.Name);
-        var pending = new List<(string Full, string Rel, FileInfo Info, List<Candidate> SameSize)>();
+        var pending = new List<(string Full, string Rel, FileInfo Info, FileChangeKind KindIfDifferent,
+            Candidate? Original, List<Candidate> SameSize)>();
         var verdicts = new List<(string Full, string Rel, FileInfo Info, FileChangeKind Kind, Candidate? Original)>();
         var count = 0;
 
@@ -239,20 +244,24 @@ public static class ChangedFilesScanner
 
             var info = new FileInfo(full);
             var nameInArchive = ArchiveName(info.Name);
-            if (!byName.TryGetValue(nameInArchive, out var candidates))
-            {
-                verdicts.Add((full, rel, info, FileChangeKind.Added, null));
-                continue;
-            }
             var relInArchive = rel[..^info.Name.Length] + nameInArchive;
-            var bySuffix = candidates.Where(c => EndsWithSegments(c.Entry.Key, relInArchive)).ToList();
-            if (bySuffix.Count > 0)
-                candidates = bySuffix;
-            var sameSize = candidates.Where(c => c.Entry.Size == info.Length).ToList();
+
+            // The likeliest original, shown if the file turns out to differ: the entry
+            // sharing most of the installed path, then the one closest in size.
+            byName.TryGetValue(nameInArchive, out var sameName);
+            var original = sameName?
+                .OrderByDescending(c => SharedTrailingSegments(c.Entry.Key, relInArchive))
+                .ThenBy(c => Math.Abs(c.Entry.Size - info.Length))
+                .First();
+            var kind = original is null ? FileChangeKind.Added : FileChangeKind.Modified;
+
+            var sameSize = sameName?.Where(c => c.Entry.Size == info.Length).ToList() ?? [];
             if (sameSize.Count == 0)
-                verdicts.Add((full, rel, info, FileChangeKind.Modified, candidates[0]));
+                sameSize = bySize[info.Length].ToList();
+            if (sameSize.Count == 0)
+                verdicts.Add((full, rel, info, kind, original));
             else
-                pending.Add((full, rel, info, sameSize));
+                pending.Add((full, rel, info, kind, original, sameSize));
         }
 
         // 3. Same size: compare fingerprints, decompressing only what the cache lacks.
@@ -304,7 +313,7 @@ public static class ChangedFilesScanner
 
             var bytesDone = 0L;
             var bytesTotal = pending.Sum(p => p.Info.Length);
-            foreach (var (full, rel, info, sameSize) in pending)
+            foreach (var (full, rel, info, kind, original, sameSize) in pending)
             {
                 run.SetActive(pending, mod.Name, bytesDone, bytesTotal);
                 string hash;
@@ -321,7 +330,7 @@ public static class ChangedFilesScanner
                 var match = sameSize.Any(c =>
                     entryHashes.TryGetValue((c.ArchiveIndex, c.Entry.Key), out var h) && h == hash);
                 if (!match)
-                    verdicts.Add((full, rel, info, FileChangeKind.Modified, sameSize[0]));
+                    verdicts.Add((full, rel, info, kind, original));
             }
             run.ClearActive(pending);
         }
@@ -370,20 +379,15 @@ public static class ChangedFilesScanner
         return hash;
     }
 
-    /// <summary>True when <paramref name="key"/>'s last segments equal all of
-    /// <paramref name="rel"/>'s (case-insensitive): <c>00 Core\meshes\x.nif</c> ends with
-    /// <c>meshes\x.nif</c>.</summary>
-    internal static bool EndsWithSegments(string key, string rel)
+    /// <summary>How many path segments two paths have in common, counted from the end:
+    /// <c>00 Core\meshes\x.nif</c> and <c>meshes\x.nif</c> share two.</summary>
+    private static int SharedTrailingSegments(string a, string b)
     {
-        var k = RelPaths.Split(key);
-        var r = RelPaths.Split(rel);
-        if (r.Length > k.Length)
-            return false;
-        for (var i = 1; i <= r.Length; i++)
-        {
-            if (!RelPaths.Comparer.Equals(k[^i], r[^i]))
-                return false;
-        }
-        return true;
+        var x = RelPaths.Split(a);
+        var y = RelPaths.Split(b);
+        var n = 0;
+        while (n < x.Length && n < y.Length && RelPaths.Comparer.Equals(x[^(n + 1)], y[^(n + 1)]))
+            n++;
+        return n;
     }
 }

@@ -230,6 +230,31 @@ public sealed class ChangedFilesScannerTests : IDisposable
     }
 
     [Fact]
+    public void A_File_Matching_Any_Variant_In_The_Archive_Is_Unchanged()
+    {
+        // The installer offers variants. The one picked isn't the one whose archive path
+        // equals the installed path, and one option is installed under a new name.
+        ZipMod("Variants", new()
+        {
+            ["meshes/sun.nif"] = "NIF default",
+            ["meshes - patch/sun.nif"] = "NIF patched",
+            ["meshes/lamp.nif"] = "NIF lamp A",
+            ["meshes - patch/lamp.nif"] = "NIF lamp B",          // same size as A
+            ["options/plugin_hard.esp"] = "TES4 hard mode",
+            ["a/SKSE/v.ini"] = "Value=1",
+            ["b/SKSE/Plugins/v.ini"] = "Value=2",
+        }, _ => null);
+        Write("Variants", "meshes/sun.nif", "NIF patched");
+        Write("Variants", "meshes/lamp.nif", "NIF lamp B");
+        Write("Variants", "plugin.esp", "TES4 hard mode");
+        Write("Variants", "SKSE/Plugins/v.ini", "Value=3");               // matches neither
+
+        var change = Assert.Single(ChangedFilesScanner.Scan(Settings(), Load(), new ScanCache()).Changes);
+        Assert.Equal(("SKSE\\Plugins\\v.ini", FileChangeKind.Modified), (change.RelativePath, change.Kind));
+        Assert.Equal("b\\SKSE\\Plugins\\v.ini", change.ArchiveEntryKey); // closest path
+    }
+
+    [Fact]
     public void Merged_Second_Archive_Is_Used_Via_InstalledFiles()
     {
         ZipMod("Merged", new() { ["Main.esp"] = "TES4 main" });
