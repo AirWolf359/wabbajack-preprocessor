@@ -41,9 +41,24 @@ public sealed record ChangedFile(
     public string? ArchivePath { get; init; }
     public string? ArchiveEntryKey { get; init; }
 
+    /// <summary>Set when the original is inside a BSA in the archive: the BSA's entry path.
+    /// <see cref="ArchiveEntryKey"/> is then the path inside that BSA.</summary>
+    public string? ArchiveBsaKey { get; init; }
+
     /// <summary>Path relative to the instance root, e.g. <c>mods\X\SKSE\Plugins\x.ini</c>.</summary>
     public string SourceRelativePath => $"mods\\{ModName}\\{RelativePath}";
 }
+
+/// <summary>A mod holding loose files identical to ones in a BSA in its archive: someone
+/// unpacked the BSA. Loose files beat those in any BSA, whatever the load order. Not a
+/// changed file: Wabbajack looks inside BSAs, so it matches them to the download.</summary>
+/// <param name="BsaName">File name of the BSA in the mod's archive.</param>
+/// <param name="FileCount">Loose files identical to the BSA's copy.</param>
+/// <param name="BsaInMod">The BSA itself is (also) in the mod folder.</param>
+/// <param name="MissingPlugin">The plugin that loads the BSA, when the archive has it and
+/// the mod folder doesn't.</param>
+public sealed record UnpackedBsa(
+    string ModName, string BsaName, int FileCount, bool BsaInMod, string? MissingPlugin);
 
 public enum ScanProblemKind
 {
@@ -68,6 +83,7 @@ public sealed class ChangedFilesReport
 
     public required int FilesChecked { get; init; }
     public required IReadOnlyList<ChangedFile> Changes { get; init; }
+    public required IReadOnlyList<UnpackedBsa> UnpackedBsas { get; init; }
     public required IReadOnlyList<ScanProblem> Problems { get; init; }
 }
 

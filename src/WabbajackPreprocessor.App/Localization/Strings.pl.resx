@@ -123,6 +123,13 @@
   <data name="ScanNotYet" xml:space="preserve"><value>Jeszcze nie skanowano. Kliknij „Skanuj”, aby porównać kompilowane mody z archiwami, z których je zainstalowano.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Ostatnie skanowanie {0}: sprawdzono {1} modów i {2} plików w {3}. Zmienione pliki do przejrzenia: {4}.</value></data>
   <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>Kompilowane mody bez archiwum źródłowego w folderze pobierania, których nie sprawdzono: {0} (lista na dole).</value></data>
+  <data name="ScanUnpackedFmt" xml:space="preserve"><value>Pliki BSA rozpakowane do luźnych plików: {0} (lista pod zmianami).</value></data>
+  <data name="UnpackedHeaderFmt" xml:space="preserve"><value>Rozpakowane pliki BSA ({0})</value></data>
+  <data name="UnpackedNote" xml:space="preserve"><value>Plik BSA z archiwum tych modów rozpakowano do luźnych plików. Luźne pliki zastępują te same pliki w każdym BSA, niezależnie od kolejności ładowania. Mimo to kompilują się, bo Wabbajack znajduje je wewnątrz BSA. Jeśli tego nie chcesz, zainstaluj mod ponownie, a potem włącz jego wtyczkę w MO2, jeśli jest wyłączona.</value></data>
+  <data name="UnpackedFilesFmt" xml:space="preserve"><value>Luźne pliki identyczne z tymi w {0}: {1}.</value></data>
+  <data name="UnpackedBsaPresent" xml:space="preserve"><value>Plik BSA też jest w folderze moda.</value></data>
+  <data name="UnpackedBsaMissing" xml:space="preserve"><value>Pliku BSA nie ma w folderze moda.</value></data>
+  <data name="UnpackedPluginMissingFmt" xml:space="preserve"><value>Brakuje wtyczki, która go ładuje: {0}.</value></data>
   <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Mody bez archiwum źródłowego ({0})</value></data>
   <data name="NoArchiveNote" xml:space="preserve"><value>Nie ma archiwum, z którym można porównać te mody, więc nie da się wykryć w nich zmian. Ich pliki konfiguracyjne i .txt i tak trafią do listy, o ile nie są ignorowane, dlatego sprawdź je ręcznie.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Skanowanie anulowane.</value></data>
@@ -216,6 +223,7 @@ Pliki z folderu overwrite w MO2 nie są skanowane, bo Wabbajack nigdy ich nie do
   <data name="HelpChangedDo" xml:space="preserve"><value>• Aby zobaczyć, co się zmieniło w pliku tekstowym, kliknij „[ShowDiffButton]”.
 • Jeśli nie chcesz dostarczać zmiany, popraw plik albo zainstaluj mod ponownie, a potem skanuj jeszcze raz.
 • Jeśli zmiana jest celowa, kliknij „[MarkIntentionalButton]”. Plik pozostanie ukryty, dopóki znów się nie zmieni.
+• „Rozpakowane pliki BSA” to lista modów, których BSA zamieniono na luźne pliki, a te zastępują te same pliki w każdym BSA. Aby to cofnąć, zainstaluj mod ponownie, a potem sprawdź w MO2, czy jego wtyczka jest włączona.
 • Modów bez archiwum nie da się sprawdzić. Są wymienione na dole, więc przejrzyj ich pliki konfiguracyjne samodzielnie.</value></data>
   <data name="HelpWarningsWhat" xml:space="preserve"><value>Problemy, przez które inne karty mogą być niepełne albo kompilacja może się zatrzymać.</value></data>
   <data name="HelpWarningsDo" xml:space="preserve"><value>• Nie znaleziono profilu lub folderu pobranych plików: popraw to w ustawieniach kompilatora Wabbajacka.

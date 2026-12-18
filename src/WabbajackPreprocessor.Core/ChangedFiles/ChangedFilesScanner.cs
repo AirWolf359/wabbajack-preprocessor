@@ -19,6 +19,9 @@ namespace WabbajackPreprocessor.Core.ChangedFiles;
 /// files, so one with no same-named, same-sized entry is compared with every entry of
 /// its size. Unchanged can only be proven by content: installed files carry their
 /// install time, not the archive's timestamps, so equal size alone proves nothing.
+///
+/// Files that still look changed are then looked up in the BSAs inside the archive, in
+/// case someone unpacked one into loose files.
 /// </summary>
 public static class ChangedFilesScanner
 {
@@ -77,6 +80,7 @@ public static class ChangedFilesScanner
         }
 
         var changes = new ConcurrentBag<ChangedFile>();
+        var unpacked = new ConcurrentBag<UnpackedBsa>();
         var problems = new ConcurrentDictionary<string, ScanProblem>(StringComparer.OrdinalIgnoreCase);
         var filesChecked = 0;
         var done = 0;
@@ -100,7 +104,7 @@ public static class ChangedFilesScanner
             },
             item =>
             {
-                var checkedHere = ScanMod(settings, instance, cache, run, item.Mod, item.Archives, changes, problems, ct);
+                var checkedHere = ScanMod(settings, instance, cache, run, item.Mod, item.Archives, changes, unpacked, problems, ct);
                 Interlocked.Add(ref filesChecked, checkedHere);
                 Interlocked.Increment(ref done);
             });
@@ -116,6 +120,10 @@ public static class ChangedFilesScanner
             Changes = changes
                 .OrderBy(c => c.ModName, StringComparer.OrdinalIgnoreCase)
                 .ThenBy(c => c.RelativePath, StringComparer.OrdinalIgnoreCase)
+                .ToList(),
+            UnpackedBsas = unpacked
+                .OrderBy(u => u.ModName, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(u => u.BsaName, StringComparer.OrdinalIgnoreCase)
                 .ToList(),
             Problems = problems.Values.OrderBy(p => p.Subject, StringComparer.OrdinalIgnoreCase).ToList(),
         };
@@ -177,7 +185,8 @@ public static class ChangedFilesScanner
     /// <returns>The number of files compared.</returns>
     private static int ScanMod(
         CompilerSettings settings, Mo2Instance instance, ScanCache cache, Run run, ModFolder mod, List<string> archivePaths,
-        ConcurrentBag<ChangedFile> changes, ConcurrentDictionary<string, ScanProblem> problems, CancellationToken ct)
+        ConcurrentBag<ChangedFile> changes, ConcurrentBag<UnpackedBsa> unpacked,
+        ConcurrentDictionary<string, ScanProblem> problems, CancellationToken ct)
     {
         // 1. Archive listings (headers only; cached).
         var archives = new List<ArchiveData>();
@@ -339,19 +348,141 @@ public static class ChangedFilesScanner
             run.ClearActive(pending);
         }
 
-        // 4. Report what Wabbajack would actually ship.
-        foreach (var (full, rel, info, kind, original) in verdicts)
+        // 4. Keep what Wabbajack would actually ship; what it drops cannot leak.
+        var shipped = verdicts.Where(v => Fate($"mods\\{mod.Name}\\{v.Rel}", v.Kind, settings) is not null).ToList();
+
+        // 5. Look for those in the archive's BSAs: the mod may hold an unpacked one.
+        var inBsas = new Dictionary<string, List<BsaMatch>>(RelPaths.Comparer);
+        try
         {
-            var fate = Fate($"mods\\{mod.Name}\\{rel}", kind, settings);
-            if (fate is null)
-                continue; // Wabbajack drops it, so it cannot leak
-            changes.Add(new ChangedFile(mod.Name, rel, kind, fate.Value, info.Length, FileHash(cache, full, info, ct))
+            inBsas = FindInBsas(cache, run, archives, shipped.Select(v => PathInArchive(v.Rel)), ct);
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            // Everything else about the mod is known, so report it as it stands.
+            var name = archives.Count == 1 ? Path.GetFileName(archives[0].Path) : mod.Name;
+            problems.TryAdd(mod.Name, new ScanProblem(ScanProblemKind.ArchiveUnreadable, name, e.Message));
+        }
+
+        var unpackedFrom = new Dictionary<(int Archive, string Bsa), int>();
+        foreach (var (full, rel, info, kind, original) in shipped)
+        {
+            var hash = FileHash(cache, full, info, ct);
+            var bsaCopies = inBsas.GetValueOrDefault(PathInArchive(rel)) ?? [];
+            if (bsaCopies.Find(m => m.Hash == hash) is { } same)
             {
-                ArchivePath = original is null ? null : archives[original.ArchiveIndex].Path,
-                ArchiveEntryKey = original?.Entry.Key,
+                var key = (same.ArchiveIndex, same.BsaKey);
+                unpackedFrom[key] = unpackedFrom.GetValueOrDefault(key) + 1;
+                continue;
+            }
+
+            // Unpacked and then edited. Wabbajack patches against originals in BSAs too.
+            var bsaOriginal = original is null ? bsaCopies.FirstOrDefault() : null;
+            var actualKind = bsaOriginal is null ? kind : FileChangeKind.Modified;
+            if (Fate($"mods\\{mod.Name}\\{rel}", actualKind, settings) is not { } fate)
+                continue;
+            changes.Add(new ChangedFile(mod.Name, rel, actualKind, fate, info.Length, hash)
+            {
+                ArchivePath = (original?.ArchiveIndex ?? bsaOriginal?.ArchiveIndex) is { } i ? archives[i].Path : null,
+                ArchiveEntryKey = original?.Entry.Key ?? (bsaOriginal is null ? null : PathInArchive(rel)),
+                ArchiveBsaKey = bsaOriginal?.BsaKey,
             });
         }
+
+        var installedNames = files.Select(f => Path.GetFileName(f)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // Versions of a mod share a Nexus ID, so one BSA can turn up in several archives.
+        foreach (var group in unpackedFrom.GroupBy(u => Path.GetFileName(u.Key.Bsa), StringComparer.OrdinalIgnoreCase))
+        {
+            unpacked.Add(new UnpackedBsa(mod.Name, group.Key, group.Sum(u => u.Value), installedNames.Contains(group.Key),
+                MissingPlugin(group.Key, group.SelectMany(u => archives[u.Key.Archive].Entries), installedNames)));
+        }
         return count;
+    }
+
+    private sealed record BsaMatch(int ArchiveIndex, string BsaKey, string Hash);
+
+    /// <summary>A mod file's path as its archive has it: without MO2's hidden suffix.</summary>
+    private static string PathInArchive(string rel)
+    {
+        var name = Path.GetFileName(rel);
+        return rel[..^name.Length] + ArchiveName(name);
+    }
+
+    /// <summary>Which of <paramref name="paths"/> exist in a BSA in the mod's archives.
+    /// A BSA holds paths relative to the Data folder, exactly as they unpack.</summary>
+    private static Dictionary<string, List<BsaMatch>> FindInBsas(
+        ScanCache cache, Run run, List<ArchiveData> archives, IEnumerable<string> paths, CancellationToken ct)
+    {
+        var wanted = paths.ToHashSet(RelPaths.Comparer);
+        var result = new Dictionary<string, List<BsaMatch>>(RelPaths.Comparer);
+        if (wanted.Count == 0)
+            return result;
+
+        for (var i = 0; i < archives.Count; i++)
+        {
+            var a = archives[i];
+            var bsas = a.Entries.Select(e => e.Key)
+                .Where(k => k.EndsWith(".bsa", StringComparison.OrdinalIgnoreCase)).ToList();
+            if (bsas.Count == 0)
+                continue;
+            lock (run.LockFor(a.Path))
+            {
+                // Cached among the archive's own entries, as "x.bsa|path" ('|' can't occur in
+                // a path). An empty fingerprint records that the BSA has no such file.
+                static string CacheKey(string bsa, string path) => $"{bsa}|{path}";
+                var known = cache.GetEntryHashes(a.Path, a.Size, a.WriteTicks,
+                    bsas.SelectMany(b => wanted.Select(p => CacheKey(b, p))));
+                var unread = bsas.Where(b => wanted.Any(p => !known.ContainsKey(CacheKey(b, p))))
+                    .ToHashSet(RelPaths.Comparer);
+                if (unread.Count > 0)
+                {
+                    try
+                    {
+                        var name = Path.GetFileName(a.Path);
+                        var found = ArchiveContents.HashBsaFiles(a.Path, unread, wanted, ct,
+                                (read, total) => run.SetActive(a, name, read, total))
+                            .ToDictionary(f => CacheKey(f.Key.Bsa, f.Key.Path), f => f.Value, RelPaths.Comparer);
+                        foreach (var key in unread.SelectMany(b => wanted.Select(p => CacheKey(b, p))))
+                        {
+                            known[key] = found.GetValueOrDefault(key, "");
+                            cache.AddEntryHash(a.Path, a.Size, a.WriteTicks, key, known[key]);
+                        }
+                    }
+                    finally
+                    {
+                        run.ClearActive(a);
+                    }
+                }
+                foreach (var bsa in bsas)
+                {
+                    foreach (var path in wanted)
+                    {
+                        if (known[CacheKey(bsa, path)] is not { Length: > 0 } hash)
+                            continue;
+                        if (!result.TryGetValue(path, out var matches))
+                            result[path] = matches = [];
+                        matches.Add(new BsaMatch(i, bsa, hash));
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    /// <summary>The plugin the game needs to load a BSA (<c>X.esp</c> for <c>X.bsa</c> and
+    /// <c>X - Textures.bsa</c>), if the archive has it but the mod folder doesn't.</summary>
+    private static string? MissingPlugin(
+        string bsaName, IEnumerable<ArchiveEntryInfo> archiveEntries, HashSet<string> installedNames)
+    {
+        const string texturesSuffix = " - Textures";
+        var stem = Path.GetFileNameWithoutExtension(bsaName);
+        if (stem.EndsWith(texturesSuffix, StringComparison.OrdinalIgnoreCase))
+            stem = stem[..^texturesSuffix.Length];
+        var plugins = archiveEntries.Select(e => e.FileName)
+            .Where(n => Path.GetExtension(n).ToLowerInvariant() is ".esp" or ".esm" or ".esl"
+                        && stem.Equals(Path.GetFileNameWithoutExtension(n), StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        return plugins.Exists(installedNames.Contains) ? null : plugins.FirstOrDefault();
     }
 
     /// <summary>Wabbajack's handling of a changed file, or null if it drops the file.

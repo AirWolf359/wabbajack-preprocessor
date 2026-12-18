@@ -38,6 +38,10 @@ public partial class ChangedFilesViewModel : ObservableObject
     /// <summary>Compiled mods the scan had no archive to compare with, by name.</summary>
     public ObservableCollection<string> ModsWithoutArchive { get; } = [];
 
+    /// <summary>Mods whose BSA was unpacked into loose files. Information only: these
+    /// files match the download, so they aren't counted as changes.</summary>
+    public ObservableCollection<UnpackedBsaItem> UnpackedBsas { get; } = [];
+
     public string? SourcePath => _instance?.SourcePath;
 
     [ObservableProperty]
@@ -59,6 +63,8 @@ public partial class ChangedFilesViewModel : ObservableObject
     [ObservableProperty] private string _progressDetail = "";
     [ObservableProperty] private string _summary = L.Get("ScanNotYet");
     [ObservableProperty] private bool _hasProblems;
+    [ObservableProperty] private bool _hasUnpackedBsas;
+    [ObservableProperty] private string _unpackedBsasHeader = "";
     [ObservableProperty] private bool _hasModsWithoutArchive;
     [ObservableProperty] private string _modsWithoutArchiveHeader = "";
 
@@ -217,6 +223,8 @@ public partial class ChangedFilesViewModel : ObservableObject
             report.ScannedAt.ToString("g", System.Globalization.CultureInfo.CurrentUICulture),
             report.ModsChecked, report.FilesChecked,
             report.Duration.ToString(@"h\:mm\:ss"), UnresolvedCount);
+        if (UnpackedBsas.Count > 0)
+            text += " " + L.F("ScanUnpackedFmt", UnpackedBsas.Count);
         if (report.ModsWithoutArchive.Count > 0)
             text += " " + L.F("ScanSkippedNoArchiveFmt", report.ModsWithoutArchive.Count);
         return text;
@@ -227,6 +235,7 @@ public partial class ChangedFilesViewModel : ObservableObject
     private void RebuildGroups()
     {
         Groups.Clear();
+        RebuildUnpackedBsas();
         RebuildModsWithoutArchive();
         if (_report is null || _settings is null || _instance is null)
         {
@@ -255,6 +264,21 @@ public partial class ChangedFilesViewModel : ObservableObject
 
         foreach (var group in items.GroupBy(i => i.Change.ModName, StringComparer.OrdinalIgnoreCase))
             Groups.Add(new ChangedModGroup(group.Key, [.. group]));
+    }
+
+    private void RebuildUnpackedBsas()
+    {
+        UnpackedBsas.Clear();
+        if (_report is not null && _settings is not null)
+        {
+            foreach (var bsa in _report.UnpackedBsas)
+            {
+                if (!RelPaths.IsCoveredBy($"mods\\{bsa.ModName}", _settings.Ignore))
+                    UnpackedBsas.Add(new UnpackedBsaItem(bsa));
+            }
+        }
+        HasUnpackedBsas = UnpackedBsas.Count > 0;
+        UnpackedBsasHeader = L.F("UnpackedHeaderFmt", UnpackedBsas.Count);
     }
 
     private void RebuildModsWithoutArchive()
@@ -310,6 +334,18 @@ public partial class ChangedFilesViewModel : ObservableObject
             _announce(L.F("ScanFailedFmt", e.Message));
         }
     }
+}
+
+public sealed class UnpackedBsaItem(UnpackedBsa bsa)
+{
+    public string ModName { get; } = bsa.ModName;
+
+    public string Detail { get; } = string.Join(" ", new[]
+    {
+        L.F("UnpackedFilesFmt", bsa.BsaName, bsa.FileCount),
+        L.Get(bsa.BsaInMod ? "UnpackedBsaPresent" : "UnpackedBsaMissing"),
+        bsa.MissingPlugin is null ? "" : L.F("UnpackedPluginMissingFmt", bsa.MissingPlugin),
+    }.Where(s => s.Length > 0));
 }
 
 public sealed class ChangedModGroup(string modName, IReadOnlyList<ChangedFileItem> items)
