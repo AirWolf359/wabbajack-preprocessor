@@ -151,31 +151,57 @@ public static class ArchiveContents
     /// entry is missing or larger than <paramref name="maxBytes"/>.</summary>
     public static byte[]? ReadEntry(string archivePath, string key, long maxBytes, CancellationToken ct = default)
     {
-        using var archive = ArchiveFactory.OpenArchive(archivePath);
         var target = RelPaths.Normalize(key);
+        return ReadEntries(archivePath, new HashSet<string>(RelPaths.Comparer) { target }, maxBytes, ct)
+            .GetValueOrDefault(target);
+    }
+
+    /// <summary>Reads several entries' bytes in one pass, leaving out any that are missing
+    /// or larger than <paramref name="maxBytes"/>.</summary>
+    public static Dictionary<string, byte[]> ReadEntries(
+        string archivePath, IReadOnlySet<string> keys, long maxBytes, CancellationToken ct = default)
+    {
+        var result = new Dictionary<string, byte[]>(RelPaths.Comparer);
+        using var archive = ArchiveFactory.OpenArchive(archivePath);
+        // Known up front, so a solid archive needn't be decompressed past the last one.
+        var wanted = archive.Entries
+            .Where(e => !e.IsDirectory && !string.IsNullOrEmpty(e.Key) && e.Size <= maxBytes)
+            .Select(e => RelPaths.Normalize(e.Key!))
+            .Where(keys.Contains)
+            .ToHashSet(RelPaths.Comparer);
+        if (wanted.Count == 0)
+            return result;
+
         if (!archive.IsSolid)
         {
-            var entry = archive.Entries.FirstOrDefault(e =>
-                !e.IsDirectory && !string.IsNullOrEmpty(e.Key) && RelPaths.AreEqual(e.Key!, target));
-            if (entry is null || entry.Size > maxBytes)
-                return null;
-            using var stream = entry.OpenEntryStream();
-            return ReadAll(stream, entry.Size, ct);
+            foreach (var entry in archive.Entries)
+            {
+                ct.ThrowIfCancellationRequested();
+                if (entry.IsDirectory || string.IsNullOrEmpty(entry.Key) || entry.Size > maxBytes)
+                    continue;
+                var key = RelPaths.Normalize(entry.Key);
+                if (!wanted.Remove(key))
+                    continue;
+                using var stream = entry.OpenEntryStream();
+                result[key] = ReadAll(stream, entry.Size, ct);
+            }
+            return result;
         }
 
         using var reader = archive.ExtractAllEntries();
-        while (reader.MoveToNextEntry())
+        while (wanted.Count > 0 && reader.MoveToNextEntry())
         {
             ct.ThrowIfCancellationRequested();
             var entry = reader.Entry;
-            if (entry.IsDirectory || string.IsNullOrEmpty(entry.Key) || !RelPaths.AreEqual(entry.Key, target))
+            if (entry.IsDirectory || string.IsNullOrEmpty(entry.Key) || entry.Size > maxBytes)
                 continue;
-            if (entry.Size > maxBytes)
-                return null;
+            var key = RelPaths.Normalize(entry.Key);
+            if (!wanted.Remove(key))
+                continue;
             using var stream = reader.OpenEntryStream();
-            return ReadAll(stream, entry.Size, ct);
+            result[key] = ReadAll(stream, entry.Size, ct);
         }
-        return null;
+        return result;
     }
 
     private static byte[] ReadAll(Stream stream, long size, CancellationToken ct)

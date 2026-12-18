@@ -147,6 +147,7 @@
   <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>Nie udało się odczytać {0} ({1}). Mody zainstalowane z tego archiwum nie zostały sprawdzone.</value></data>
   <data name="DiffTitleFmt" xml:space="preserve"><value>Różnice: {0}</value></data>
   <data name="DiffOriginalFmt" xml:space="preserve"><value>Porównano z oryginałem {0} w {1}</value></data>
+  <data name="DiffVariantNote" xml:space="preserve"><value>Archiwum zawiera więcej niż jedną wersję tego pliku i nigdzie nie zapisano, która została zainstalowana. Porównano z wersją najbardziej podobną do Twojego pliku.</value></data>
   <data name="DiffAddedNote" xml:space="preserve"><value>Tego pliku nie ma w archiwum moda, więc cała jego zawartość jest pokazana jako dodana.</value></data>
   <data name="DiffLoading" xml:space="preserve"><value>Wczytywanie…</value></data>
   <data name="DiffTooLarge" xml:space="preserve"><value>Ten plik jest zbyt duży, aby go tu porównać.</value></data>

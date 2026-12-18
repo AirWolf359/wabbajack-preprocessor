@@ -39,17 +39,30 @@ public partial class DiffViewModel : ObservableObject
         Change = change;
         SourcePath = sourcePath;
         Title = L.F("DiffTitleFmt", change.RelativePath);
-        Subtitle = change.Kind == FileChangeKind.Modified && change.ArchivePath is not null
-            ? L.F("DiffOriginalFmt", change.ArchiveEntryKey, Path.GetFileName(change.ArchivePath))
+        _subtitle = change.Kind == FileChangeKind.Modified && change.ArchivePath is not null
+            ? DescribeOriginal(change.ArchivePath, change.ArchiveEntryKey)
             : L.Get("DiffAddedNote");
     }
 
     public ChangedFile Change { get; }
     public string SourcePath { get; }
     public string Title { get; }
-    public string Subtitle { get; }
+
+    private static string DescribeOriginal(string archivePath, string? entryKey) =>
+        L.F("DiffOriginalFmt", entryKey, Path.GetFileName(archivePath));
 
     public ObservableCollection<DiffRow> Rows { get; } = [];
+
+    /// <summary>Which original is shown. May change once loaded, when another version in
+    /// the archive turns out to be more similar than the one matched by name.</summary>
+    [ObservableProperty] private string _subtitle;
+
+    /// <summary>Says the original was picked from several; empty when it wasn't.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasVariantNote))]
+    private string _variantNote = "";
+
+    public bool HasVariantNote => VariantNote.Length > 0;
 
     [ObservableProperty] private bool _isLoading = true;
 
@@ -63,7 +76,12 @@ public partial class DiffViewModel : ObservableObject
     {
         try
         {
-            var (rows, message) = await Task.Run(Build);
+            var (rows, message, original) = await Task.Run(Build);
+            if (original is { HadAlternatives: true })
+            {
+                Subtitle = DescribeOriginal(Change.ArchivePath!, original.EntryKey);
+                VariantNote = L.Get("DiffVariantNote");
+            }
             foreach (var row in rows)
                 Rows.Add(row);
             HasRows = Rows.Count > 0;
@@ -79,28 +97,30 @@ public partial class DiffViewModel : ObservableObject
         }
     }
 
-    private (List<DiffRow> Rows, string? Message) Build()
+    private (List<DiffRow> Rows, string? Message, OriginalFile? Original) Build()
     {
         var full = Path.Combine(SourcePath, Change.SourceRelativePath);
         var info = new FileInfo(full);
         if (!info.Exists || info.Length > MaxBytes)
-            return ([], L.Get("DiffTooLarge"));
+            return ([], L.Get("DiffTooLarge"), null);
         var current = File.ReadAllBytes(full);
 
-        byte[]? original = null;
+        OriginalFile? found = null;
         if (Change.Kind == FileChangeKind.Modified && Change.ArchivePath is not null && Change.ArchiveEntryKey is not null)
         {
-            original = ArchiveContents.ReadEntry(Change.ArchivePath, Change.ArchiveEntryKey, MaxBytes);
-            if (original is null)
-                return ([], L.Get("DiffTooLarge"));
+            found = OriginalFinder.Find(
+                Change.ArchivePath, Change.ArchiveEntryKey, Change.RelativePath, current, MaxBytes);
+            if (found.Content is null)
+                return ([], L.Get("DiffTooLarge"), found);
         }
+        var original = found?.Content;
 
         if (!TextDiff.LooksLikeText(current) || (original is not null && !TextDiff.LooksLikeText(original)))
-            return ([], L.Get("DiffBinary"));
+            return ([], L.Get("DiffBinary"), found);
 
         var diff = TextDiff.Compute(original is null ? "" : TextDiff.Decode(original), TextDiff.Decode(current));
         if (diff.All(l => l.Op == DiffOp.Same))
-            return ([], L.Get("DiffLineEndingsOnly"));
+            return ([], L.Get("DiffLineEndingsOnly"), found);
 
         var rows = new List<DiffRow>();
         var hunks = TextDiff.Hunks(diff, context: 3);
@@ -119,6 +139,6 @@ public partial class DiffViewModel : ObservableObject
                 rows.Add(new DiffRow(kind, line.Text, line.OldLine, line.NewLine));
             }
         }
-        return (rows, null);
+        return (rows, null, found);
     }
 }

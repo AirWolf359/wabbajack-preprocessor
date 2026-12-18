@@ -147,6 +147,7 @@
   <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>No se pudo leer {0} ({1}). Los mods instalados desde él no se comprobaron.</value></data>
   <data name="DiffTitleFmt" xml:space="preserve"><value>Diferencias: {0}</value></data>
   <data name="DiffOriginalFmt" xml:space="preserve"><value>Comparado con el original {0} en {1}</value></data>
+  <data name="DiffVariantNote" xml:space="preserve"><value>El archivo comprimido contiene más de una versión de este archivo y no queda registrado cuál se instaló. Se compara con la versión más parecida a tu archivo.</value></data>
   <data name="DiffAddedNote" xml:space="preserve"><value>Este archivo no está en el archivo comprimido del mod, así que todo su contenido se muestra como añadido.</value></data>
   <data name="DiffLoading" xml:space="preserve"><value>Cargando…</value></data>
   <data name="DiffTooLarge" xml:space="preserve"><value>Este archivo es demasiado grande para compararlo aquí.</value></data>

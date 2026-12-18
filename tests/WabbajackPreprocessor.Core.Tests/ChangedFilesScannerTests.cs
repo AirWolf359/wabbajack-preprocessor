@@ -435,4 +435,62 @@ public sealed class ChangedFilesScannerTests : IDisposable
         Assert.Empty(report.ModsWithoutArchive);
         Assert.Equal(3, report.FilesChecked);
     }
+
+    // --- choosing the original to show ---
+
+    private OriginalFile FindOriginal(string mod, string rel)
+    {
+        var change = Find(ChangedFilesScanner.Scan(Settings(), Load(), new ScanCache()), mod, rel);
+        return OriginalFinder.Find(change.ArchivePath!, change.ArchiveEntryKey!, rel,
+            File.ReadAllBytes(Path.Combine(Mods, mod, rel)), 1 << 20);
+    }
+
+    [Fact]
+    public void Differences_Are_Shown_Against_The_Most_Similar_Renamed_Option()
+    {
+        ZipMod("Options", new()
+        {
+            ["00 Data/P/X.ini"] = "# high\na=5\nb=5\nc=5\nd=5",
+            ["00 Data/P/X enemy only.ini"] = "# enemy\na=0\nb=0\nc=5\nd=5",
+            ["00 Data/P/X low.ini"] = "# low\na=1\nb=1\nc=1\nd=1",
+        }, e => e.EndsWith("X.ini") ? "P/X.ini" : null);
+        Write("Options", "P/X.ini", "# enemy\na=0\nb=0\nc=5\nd=100");
+
+        var original = FindOriginal("Options", "P\\X.ini");
+
+        Assert.Equal("00 Data\\P\\X enemy only.ini", original.EntryKey);
+        Assert.True(original.HadAlternatives);
+    }
+
+    [Fact]
+    public void Differences_Are_Shown_Against_The_Most_Similar_Option_Folder()
+    {
+        ZipMod("Folders", new()
+        {
+            ["01 High/P/X.ini"] = "# high\na=5\nb=5",
+            ["02 Low/P/X.ini"] = "# low\na=1\nb=1",
+        }, e => e.StartsWith("02") ? "P/X.ini" : null);
+        Write("Folders", "P/X.ini", "# low\na=1\nb=7");
+
+        var original = FindOriginal("Folders", "P\\X.ini");
+
+        Assert.Equal("02 Low\\P\\X.ini", original.EntryKey);
+        Assert.True(original.HadAlternatives);
+    }
+
+    [Fact]
+    public void A_Heavily_Edited_File_Is_Not_Paired_With_An_Unrelated_Neighbor()
+    {
+        ZipMod("Plain", new()
+        {
+            ["P/X.ini"] = "[X]\na=1\nb=2\nc=3\nd=4\ne=5\nf=6",
+            ["P/Y.ini"] = "z=1\nother=2\nthing=3",
+        });
+        Write("Plain", "P/X.ini", "z=1\nq=9\nr=9\ns=9");
+
+        var original = FindOriginal("Plain", "P\\X.ini");
+
+        Assert.Equal("P\\X.ini", original.EntryKey);
+        Assert.False(original.HadAlternatives);
+    }
 }

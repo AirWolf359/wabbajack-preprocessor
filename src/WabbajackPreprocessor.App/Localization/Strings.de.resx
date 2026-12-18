@@ -147,6 +147,7 @@
   <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>{0} konnte nicht gelesen werden ({1}). Die daraus installierten Mods wurden nicht geprüft.</value></data>
   <data name="DiffTitleFmt" xml:space="preserve"><value>Unterschiede: {0}</value></data>
   <data name="DiffOriginalFmt" xml:space="preserve"><value>Verglichen mit dem Original {0} in {1}</value></data>
+  <data name="DiffVariantNote" xml:space="preserve"><value>Das Archiv enthält mehrere Versionen dieser Datei, und es ist nirgends festgehalten, welche installiert wurde. Verglichen wird mit der Version, die Ihrer Datei am ähnlichsten ist.</value></data>
   <data name="DiffAddedNote" xml:space="preserve"><value>Diese Datei ist nicht im Archiv des Mods, daher wird ihr gesamter Inhalt als hinzugefügt angezeigt.</value></data>
   <data name="DiffLoading" xml:space="preserve"><value>Wird geladen…</value></data>
   <data name="DiffTooLarge" xml:space="preserve"><value>Diese Datei ist zu groß, um sie hier zu vergleichen.</value></data>

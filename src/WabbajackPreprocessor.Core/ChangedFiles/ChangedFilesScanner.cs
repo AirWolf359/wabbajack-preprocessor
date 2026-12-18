@@ -254,7 +254,7 @@ public static class ChangedFilesScanner
             // sharing most of the installed path, then the one closest in size.
             byName.TryGetValue(nameInArchive, out var sameName);
             var original = sameName?
-                .OrderByDescending(c => SharedTrailingSegments(c.Entry.Key, relInArchive))
+                .OrderByDescending(c => RelPaths.SharedTrailingSegments(c.Entry.Key, relInArchive))
                 .ThenBy(c => Math.Abs(c.Entry.Size - info.Length))
                 .First();
             var kind = original is null ? FileChangeKind.Added : FileChangeKind.Modified;
@@ -381,17 +381,5 @@ public static class ChangedFilesScanner
         var hash = ContentHash.ComputeFile(full, ct);
         cache.SetFileHash(full, info.Length, ticks, hash);
         return hash;
-    }
-
-    /// <summary>How many path segments two paths have in common, counted from the end:
-    /// <c>00 Core\meshes\x.nif</c> and <c>meshes\x.nif</c> share two.</summary>
-    private static int SharedTrailingSegments(string a, string b)
-    {
-        var x = RelPaths.Split(a);
-        var y = RelPaths.Split(b);
-        var n = 0;
-        while (n < x.Length && n < y.Length && RelPaths.Comparer.Equals(x[^(n + 1)], y[^(n + 1)]))
-            n++;
-        return n;
     }
 }
