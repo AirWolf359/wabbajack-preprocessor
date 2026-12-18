@@ -66,6 +66,12 @@ looks inside BSAs and matches them to the download. A file that was unpacked
 and then edited is listed as modified, like any other. Fallout 4's `.ba2`
 archives aren't read.
 
+**BSAs that aren't loaded** are listed too: mods with a `.bsa` or `.ba2` whose
+plugin is switched off in a profile you compile, so the game ignores the files
+in it. Reinstalling a mod can cause this, because MO2 leaves a plugin off if
+the mod didn't have it before. BSAs with no plugin of their own aren't listed,
+since something else is meant to load them.
+
 Mods with no source archive in the downloads folder can't be compared, so they
 are listed by name at the bottom of the tab: their config files still ship, so
 check those by hand. Files in MO2's `overwrite` folder are never scanned,

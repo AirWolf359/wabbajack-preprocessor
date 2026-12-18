@@ -126,6 +126,10 @@
   <data name="ScanNotYet" xml:space="preserve"><value>Not scanned yet. Click Scan to compare the compiled mods with the archives they were installed from.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Last scan {0}: {1} mods and {2} files checked in {3}. {4} changed files need a look.</value></data>
   <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} compiled mods have no source archive in the downloads folder and were not checked (listed at the bottom).</value></data>
+  <data name="ScanUnloadedFmt" xml:space="preserve"><value>Mods with a BSA that isn't loaded: {0} (listed below the changes).</value></data>
+  <data name="UnloadedHeaderFmt" xml:space="preserve"><value>BSAs that aren't loaded ({0})</value></data>
+  <data name="UnloadedNote" xml:space="preserve"><value>The plugin that loads the BSA is off, so the game ignores the files in it. This can happen when you reinstall a mod: MO2 leaves a plugin off if the mod didn't have it before. To load the BSA, enable the plugin in MO2 in each profile listed. If you turned it off on purpose, there is nothing to do.</value></data>
+  <data name="UnloadedDetailFmt" xml:space="preserve"><value>{0} is off in: {1}. Not loaded: {2}.</value></data>
   <data name="ScanUnpackedFmt" xml:space="preserve"><value>BSAs unpacked into loose files: {0} (listed below the changes).</value></data>
   <data name="UnpackedHeaderFmt" xml:space="preserve"><value>Unpacked BSAs ({0})</value></data>
   <data name="UnpackedNote" xml:space="preserve"><value>The BSA in these mods' archives was unpacked into loose files. Loose files override the same files in any BSA, whatever the load order. They still compile, because Wabbajack finds them inside the BSA. If you didn't want this, reinstall the mod, then enable its plugin in MO2 if it is off.</value></data>
@@ -226,6 +230,7 @@ Files in MO2's overwrite folder aren't scanned, because Wabbajack never ships th
   <data name="HelpChangedDo" xml:space="preserve"><value>• To see what changed in a text file, click “[ShowDiffButton]”.
 • If you don't want to ship a change, edit the file or reinstall the mod, then scan again.
 • If you made the change on purpose, click “[MarkIntentionalButton]”. The file stays hidden until it changes again.
+• “BSAs that aren't loaded” lists mods whose plugin is off, so the game ignores their BSA. Enable the plugin in MO2 in each profile listed, unless you turned it off on purpose.
 • “Unpacked BSAs” lists mods whose BSA was turned into loose files, which override the same files in any BSA. To go back, reinstall the mod, then check in MO2 that its plugin is enabled.
 • Mods without an archive can't be checked. They're listed at the bottom, so look through their config files yourself.</value></data>
   <data name="HelpWarningsWhat" xml:space="preserve"><value>Problems that can make the other tabs incomplete or stop compilation.</value></data>

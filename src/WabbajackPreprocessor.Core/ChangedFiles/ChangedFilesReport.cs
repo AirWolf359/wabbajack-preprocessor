@@ -84,6 +84,7 @@ public sealed class ChangedFilesReport
     public required int FilesChecked { get; init; }
     public required IReadOnlyList<ChangedFile> Changes { get; init; }
     public required IReadOnlyList<UnpackedBsa> UnpackedBsas { get; init; }
+    public required IReadOnlyList<UnloadedBsa> UnloadedBsas { get; init; }
     public required IReadOnlyList<ScanProblem> Problems { get; init; }
 }
 
