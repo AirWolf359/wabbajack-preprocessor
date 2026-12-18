@@ -212,17 +212,35 @@ wins**. Relevant ordering (abridged, in order):
    into the `.wabbajack` (`InlineFile`). Note this runs *after* `DirectMatch`, so a file
    that hash-matches an archive is stored as a cheap archive reference; `Include` is the
    fallback for those that don't.
-10. Patch building (`DeconstructBSAs`, `MatchSimilarTextures` if enabled, `IncludePatches`,
-    `IncludeDummyESPs`), misc built-in ignores/includes (`.html`, `.bin`, `.pyc`, `.log`
-    ignored; `categories.dat`, `nexuscatmap.dat`, `splash.png` included; all config-file
-    extensions via `IncludeAllConfigs`).
+10. Patch building and misc built-in rules. The exact order matters, because it decides
+    what a file that **failed** `DirectMatch` turns into (verified against `MakeStack` on
+    `main`, December 2026):
+    1. `IgnoreExtension(.pyc)`, `IgnoreExtension(.log)` — so a changed `.log` or `.pyc`
+       is dropped, never patched (unless an `Include` tag, one step earlier, claimed it).
+    2. `PatchStockGameFiles`, `DeconstructBSAs`, `MatchSimilarTextures` (only with
+       `UseTextureRecompression`).
+    3. **`IncludePatches`** — a file whose *name* exists in an indexed archive is stored as
+       a binary patch against that original. So a modified file with a same-named original
+       **always ships in its modified form**, whatever its extension (including `.bin`
+       and `.html`, whose ignores come later).
+    4. `IncludeDummyESPs`, then `IgnoreExtension(.html)`,
+       `IgnoreFilename(HavokBehaviorPostProcess.exe)`, `IncludeRegex(splash\.png)`,
+       `IgnoreFilename(portable.txt)`, `IgnoreExtension(.bin)`, `IgnoreFilename(.refcache)`,
+       `IncludeRegex(categories\.dat$)`, `IncludeRegex(nexuscatmap\.dat$)`.
+    5. **`IncludeAllConfigs`** — inlines any remaining file with a config extension
+       (`.json .ini .yml .yaml .xml .compiler_settings .mo2_compiler_settings`; note: not
+       `.toml`).
+
+    The preprocessor's Changed files scan encodes these rules in
+    `WabbajackRules` / `ChangedFilesScanner.Fate`.
 11. **`IncludeTaggedFiles(Settings.NoMatchInclude)`** — placed near the *end* of the stack:
     anything inside a `NoMatchInclude` entry that survived this far (i.e. matched nothing)
     is inlined. This is what "include if no match" means mechanically — same step type as
     `Include`, just a lower priority position.
-12. `IncludeRegex(".*\\.txt")`, a few final ignores, then `DropAll` — any remaining file
-    becomes a `NoMatch` error; **one or more `NoMatch` results abort the compile**
-    (`ACompiler.CheckForNoMatchExit`).
+12. `IncludeRegex(".*\\.txt")`, `IgnorePathContains(\Edit Scripts\Export\)`,
+    `IgnoreExtension(.CACHE)`, `IncludeRegex(modlist-image\.png)`, then `DropAll` — any
+    remaining file becomes a `NoMatch` error; **one or more `NoMatch` results abort the
+    compile** (`ACompiler.CheckForNoMatchExit`).
 
 Semantics summary:
 

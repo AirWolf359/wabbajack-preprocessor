@@ -1,0 +1,76 @@
+namespace WabbajackPreprocessor.Core.ChangedFiles;
+
+public enum FileChangeKind
+{
+    /// <summary>A file with the same name exists in the mod's archive, with different contents.</summary>
+    Modified,
+    /// <summary>No file with this name exists in the mod's archive.</summary>
+    Added,
+}
+
+/// <summary>What Wabbajack will do with a changed file when compiling
+/// (docs/wabbajack-formats.md §2.1). Files Wabbajack drops are left out of the report.</summary>
+public enum ShippingFate
+{
+    /// <summary>Stored as a binary patch against the archive's original; the changed
+    /// version reaches every user (IncludePatches).</summary>
+    ShipsAsPatch,
+    /// <summary>Embedded whole in the modlist: a config or .txt file, or covered by an
+    /// Include / NoMatchInclude tag. The changed version reaches every user.</summary>
+    ShipsAsIs,
+    /// <summary>Not in any of the mod's archives and nothing claims it: Wabbajack ships it
+    /// only if it happens to match a file in another download; otherwise compilation
+    /// stops with a missing-file error.</summary>
+    NeedsMatchOrTag,
+}
+
+/// <summary>A file in a compiled mod that is missing from, or differs from, the mod's
+/// own download archive(s).</summary>
+/// <param name="RelativePath">Path inside the mod folder, backslash-separated.</param>
+/// <param name="Hash">Fingerprint of the file as it is now (for intentional-change marks).</param>
+public sealed record ChangedFile(
+    string ModName,
+    string RelativePath,
+    FileChangeKind Kind,
+    ShippingFate Fate,
+    long Size,
+    string Hash)
+{
+    /// <summary>For <see cref="FileChangeKind.Modified"/>: the archive holding the
+    /// original, and the original's entry path inside it (for showing differences).</summary>
+    public string? ArchivePath { get; init; }
+    public string? ArchiveEntryKey { get; init; }
+
+    /// <summary>Path relative to the instance root, e.g. <c>mods\X\SKSE\Plugins\x.ini</c>.</summary>
+    public string SourceRelativePath => $"mods\\{ModName}\\{RelativePath}";
+}
+
+public enum ScanProblemKind
+{
+    /// <summary>An archive could not be opened or read (Subject = archive file name,
+    /// Detail = error message); the mods installed from it were not checked.</summary>
+    ArchiveUnreadable,
+}
+
+public sealed record ScanProblem(ScanProblemKind Kind, string Subject, string? Detail = null);
+
+public sealed class ChangedFilesReport
+{
+    public required DateTimeOffset ScannedAt { get; init; }
+    public required TimeSpan Duration { get; init; }
+
+    /// <summary>Compiled mods whose files were compared against their archives.</summary>
+    public required int ModsChecked { get; init; }
+
+    /// <summary>Compiled mods skipped because no exact source archive could be
+    /// identified (they appear on the No download tab instead).</summary>
+    public required int ModsWithoutArchive { get; init; }
+
+    public required int FilesChecked { get; init; }
+    public required IReadOnlyList<ChangedFile> Changes { get; init; }
+    public required IReadOnlyList<ScanProblem> Problems { get; init; }
+}
+
+public enum ScanPhase { ReadingArchives, Comparing }
+
+public sealed record ScanProgress(ScanPhase Phase, int ModsDone, int ModsTotal, string? CurrentMod);
