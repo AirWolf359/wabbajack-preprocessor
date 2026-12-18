@@ -156,4 +156,25 @@
   <data name="DiffLineAddedFmt" xml:space="preserve"><value>Adicionada, linha {0}: {1}</value></data>
   <data name="DiffLineSameFmt" xml:space="preserve"><value>Linha {0}: {1}</value></data>
   <data name="DiffGapAccessible" xml:space="preserve"><value>Linhas inalteradas omitidas</value></data>
+  <data name="MenuRemoveData" xml:space="preserve"><value>_Remover dados do aplicativo…</value></data>
+  <data name="RemoveDataTitle" xml:space="preserve"><value>Remover dados do aplicativo</value></data>
+  <data name="RemoveDataIntro" xml:space="preserve"><value>Estes são os arquivos que este aplicativo salvou no seu computador. Os itens selecionados são excluídos permanentemente, sem ir para a Lixeira. Seus arquivos de configurações do compilador, seus mods e o próprio Wabbajack não são alterados.</value></data>
+  <data name="RemoveDataBackupsNote" xml:space="preserve"><value>São listados os backups do arquivo de configurações aberto e daqueles com os quais o Wabbajack compilou. Os backups de outros arquivos de configurações ficam na mesma pasta de cada arquivo.</value></data>
+  <data name="RemoveDataButton" xml:space="preserve"><value>Excluir selecionados</value></data>
+  <data name="RemoveDataNothing" xml:space="preserve"><value>Este aplicativo não tem arquivos salvos neste computador.</value></data>
+  <data name="RemoveDataResultFmt" xml:space="preserve"><value>Itens excluídos: {0}.</value></data>
+  <data name="RemoveDataInUseFmt" xml:space="preserve"><value>Ainda em uso pelo aplicativo aberto. Exclua esta pasta você mesmo depois de fechar o aplicativo: {0}</value></data>
+  <data name="RemoveDataFailedFmt" xml:space="preserve"><value>Não foi possível excluir {0}: {1}</value></data>
+  <data name="RemoveDataNextSteps" xml:space="preserve"><value>Para remover o aplicativo por completo, feche-o agora e exclua o arquivo .exe. Continuar usando o aplicativo pode criar alguns desses arquivos novamente.</value></data>
+  <data name="CloseAppButton" xml:space="preserve"><value>Fechar o aplicativo</value></data>
+  <data name="RemoveKindPreferences" xml:space="preserve"><value>Preferências</value></data>
+  <data name="RemoveEffectPreferences" xml:space="preserve"><value>O tema e o idioma voltam ao padrão.</value></data>
+  <data name="RemoveKindIntentionalMarks" xml:space="preserve"><value>Alterações marcadas como intencionais</value></data>
+  <data name="RemoveEffectIntentionalMarks" xml:space="preserve"><value>As marcações são esquecidas, então esses arquivos voltam a ser exibidos.</value></data>
+  <data name="RemoveKindScanCache" xml:space="preserve"><value>Cache da verificação</value></data>
+  <data name="RemoveEffectScanCache" xml:space="preserve"><value>A próxima verificação de arquivos alterados lê todos os arquivos compactados de novo, o que pode demorar bastante.</value></data>
+  <data name="RemoveKindRuntimeFiles" xml:space="preserve"><value>Arquivos de programa descompactados</value></data>
+  <data name="RemoveEffectRuntimeFiles" xml:space="preserve"><value>Criados sempre que o aplicativo é iniciado e desnecessários enquanto ele está fechado.</value></data>
+  <data name="RemoveKindSettingsBackup" xml:space="preserve"><value>Backup do arquivo de configurações</value></data>
+  <data name="RemoveEffectSettingsBackup" xml:space="preserve"><value>Criado quando você clicou em “Aplicar alterações”. Guarde-o se talvez queira voltar a essa versão.</value></data>
 </root>

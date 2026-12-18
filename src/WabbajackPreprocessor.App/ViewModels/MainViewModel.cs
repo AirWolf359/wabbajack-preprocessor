@@ -154,6 +154,10 @@ public partial class MainViewModel : ViewModelBase
     public ObservableCollection<MissingDownloadItem> DownloadItems { get; } = [];
     public ObservableCollection<string> Warnings { get; } = [];
 
+    /// <summary>For the Remove app data window; backups sit next to the open settings file.</summary>
+    public RemoveDataViewModel CreateRemoveDataViewModel() =>
+        new(_loadedSettingsPath, ChangedFiles.ForgetStored);
+
     private bool CanAnalyze() => !string.IsNullOrWhiteSpace(SettingsPath);
 
     [RelayCommand(CanExecute = nameof(CanAnalyze))]

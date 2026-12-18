@@ -14,6 +14,12 @@ public partial class MainWindow : Window
         ExitCommand = new RelayCommand(Close);
         OpenSettingsCommand = new AsyncRelayCommand(() =>
             new SettingsWindow { DataContext = DataContext }.ShowDialog(this));
+        // Unavailable during a scan, which would write its cache back when it finishes.
+        OpenRemoveDataCommand = new AsyncRelayCommand(
+            () => DataContext is MainViewModel vm
+                ? new RemoveDataWindow { DataContext = vm.CreateRemoveDataViewModel() }.ShowDialog(this)
+                : Task.CompletedTask,
+            () => DataContext is MainViewModel { ChangedFiles.IsIdle: true });
         OpenAboutCommand = new AsyncRelayCommand(() =>
             new AboutWindow().ShowDialog(this));
         OpenRepoCommand = new AsyncRelayCommand(async () =>
@@ -39,6 +45,7 @@ public partial class MainWindow : Window
     {
         if (DataContext is not MainViewModel vm)
             return;
+        OpenRemoveDataCommand.NotifyCanExecuteChanged();
         vm.PropertyChanged += (_, args) =>
         {
             if (args.PropertyName is nameof(MainViewModel.StaleCount)
@@ -54,6 +61,8 @@ public partial class MainWindow : Window
         };
         vm.ChangedFiles.PropertyChanged += (_, args) =>
         {
+            if (args.PropertyName is nameof(ChangedFilesViewModel.IsIdle))
+                OpenRemoveDataCommand.NotifyCanExecuteChanged();
             if (args.PropertyName is nameof(ChangedFilesViewModel.UnresolvedCount)
                 or nameof(ChangedFilesViewModel.HasReport))
             {
@@ -78,6 +87,7 @@ public partial class MainWindow : Window
     public IAsyncRelayCommand BrowseCommand { get; }
     public IRelayCommand ExitCommand { get; }
     public IAsyncRelayCommand OpenSettingsCommand { get; }
+    public IAsyncRelayCommand OpenRemoveDataCommand { get; }
     public IAsyncRelayCommand OpenAboutCommand { get; }
     public IAsyncRelayCommand OpenRepoCommand { get; }
 

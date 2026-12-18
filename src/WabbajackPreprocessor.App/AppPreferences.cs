@@ -1,4 +1,5 @@
 using System.Text.Json;
+using WabbajackPreprocessor.Core;
 
 namespace WabbajackPreprocessor.App;
 
@@ -15,9 +16,8 @@ public class AppPreferences
     /// <summary>UI culture name (e.g. "de"); null follows the OS language.</summary>
     public string? Language { get; set; }
 
-    private static readonly string FilePath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "WabbajackPreprocessor", "preferences.json");
+    private static readonly string FilePath =
+        Path.Combine(AppDataPaths.RoamingDir, AppDataPaths.PreferencesFileName);
 
     public static AppPreferences Instance { get; } = Load();
 

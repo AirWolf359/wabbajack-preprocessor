@@ -159,4 +159,25 @@
   <data name="DiffLineAddedFmt" xml:space="preserve"><value>Added, line {0}: {1}</value></data>
   <data name="DiffLineSameFmt" xml:space="preserve"><value>Line {0}: {1}</value></data>
   <data name="DiffGapAccessible" xml:space="preserve"><value>Unchanged lines skipped</value></data>
+  <data name="MenuRemoveData" xml:space="preserve"><value>_Remove app data…</value></data>
+  <data name="RemoveDataTitle" xml:space="preserve"><value>Remove app data</value></data>
+  <data name="RemoveDataIntro" xml:space="preserve"><value>These are the files this app has saved on your computer. Selected items are deleted permanently, not moved to the Recycle Bin. Your compiler settings files, your mods and Wabbajack itself are not touched.</value></data>
+  <data name="RemoveDataBackupsNote" xml:space="preserve"><value>Backups are listed for the settings file you have open and for those Wabbajack has compiled from. Backups of other settings files are in the same folder as each file.</value></data>
+  <data name="RemoveDataButton" xml:space="preserve"><value>Delete selected</value></data>
+  <data name="RemoveDataNothing" xml:space="preserve"><value>This app has no saved files on this computer.</value></data>
+  <data name="RemoveDataResultFmt" xml:space="preserve"><value>Items deleted: {0}.</value></data>
+  <data name="RemoveDataInUseFmt" xml:space="preserve"><value>Still in use by the running app. Delete this folder yourself after closing the app: {0}</value></data>
+  <data name="RemoveDataFailedFmt" xml:space="preserve"><value>Couldn&apos;t delete {0}: {1}</value></data>
+  <data name="RemoveDataNextSteps" xml:space="preserve"><value>To remove the app completely, close it now and delete its .exe file. Continuing to use the app can create some of these files again.</value></data>
+  <data name="CloseAppButton" xml:space="preserve"><value>Close the app</value></data>
+  <data name="RemoveKindPreferences" xml:space="preserve"><value>Preferences</value></data>
+  <data name="RemoveEffectPreferences" xml:space="preserve"><value>The theme and language go back to their defaults.</value></data>
+  <data name="RemoveKindIntentionalMarks" xml:space="preserve"><value>Changes marked as intentional</value></data>
+  <data name="RemoveEffectIntentionalMarks" xml:space="preserve"><value>The marks are forgotten, so those files are reported again.</value></data>
+  <data name="RemoveKindScanCache" xml:space="preserve"><value>Scan cache</value></data>
+  <data name="RemoveEffectScanCache" xml:space="preserve"><value>The next Changed files scan reads every archive again, which can take a long time.</value></data>
+  <data name="RemoveKindRuntimeFiles" xml:space="preserve"><value>Unpacked program files</value></data>
+  <data name="RemoveEffectRuntimeFiles" xml:space="preserve"><value>Created each time the app starts, and not needed while it is closed.</value></data>
+  <data name="RemoveKindSettingsBackup" xml:space="preserve"><value>Settings file backup</value></data>
+  <data name="RemoveEffectSettingsBackup" xml:space="preserve"><value>Made when you clicked Apply changes. Keep it if you might want to go back to that version.</value></data>
 </root>

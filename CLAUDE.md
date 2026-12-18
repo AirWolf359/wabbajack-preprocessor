@@ -32,6 +32,9 @@ Windows exe.
     archives they were installed from (`ChangedFilesScanner`, SharpCompress for
     7z/zip/rar), `ScanCache` (fingerprints keyed on size + last-write time, so repeat
     scans only re-read what changed), `IntentionalChanges` (marks), `TextDiff`
+  - `Cleanup/` — `AppDataCleaner`, behind Tools → Remove app data. Anything new the app
+    writes must go in `AppDataPaths`, the cleaner, and the README's "Files this app
+    writes" table
   - `RelPaths` — Wabbajack-style relative path helpers
 - `src/WabbajackPreprocessor.App` — Avalonia MVVM GUI (CommunityToolkit.Mvvm).
   `MainViewModel` orchestrates; row types live in `ViewModels/FindingItems.cs`.
