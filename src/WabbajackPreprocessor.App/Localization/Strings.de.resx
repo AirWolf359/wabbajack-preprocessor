@@ -147,7 +147,7 @@
   <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>{0} konnte nicht gelesen werden ({1}). Die daraus installierten Mods wurden nicht geprüft.</value></data>
   <data name="DiffTitleFmt" xml:space="preserve"><value>Unterschiede: {0}</value></data>
   <data name="DiffOriginalFmt" xml:space="preserve"><value>Verglichen mit dem Original {0} in {1}</value></data>
-  <data name="DiffVariantNote" xml:space="preserve"><value>Das Archiv enthält mehrere Versionen dieser Datei, und es ist nirgends festgehalten, welche installiert wurde. Verglichen wird mit der Version, die Ihrer Datei am ähnlichsten ist.</value></data>
+  <data name="DiffVariantNote" xml:space="preserve"><value>Das Archiv enthält mehrere Versionen dieser Datei, und es ist nirgends festgehalten, welche installiert wurde. Verglichen wird mit der Version, die deiner Datei am ähnlichsten ist.</value></data>
   <data name="DiffAddedNote" xml:space="preserve"><value>Diese Datei ist nicht im Archiv des Mods, daher wird ihr gesamter Inhalt als hinzugefügt angezeigt.</value></data>
   <data name="DiffLoading" xml:space="preserve"><value>Wird geladen…</value></data>
   <data name="DiffTooLarge" xml:space="preserve"><value>Diese Datei ist zu groß, um sie hier zu vergleichen.</value></data>
@@ -179,4 +179,48 @@
   <data name="RemoveEffectRuntimeFiles" xml:space="preserve"><value>Werden bei jedem Start der App angelegt und bei geschlossener App nicht benötigt.</value></data>
   <data name="RemoveKindSettingsBackup" xml:space="preserve"><value>Sicherung der Settings-Datei</value></data>
   <data name="RemoveEffectSettingsBackup" xml:space="preserve"><value>Beim Klick auf „Änderungen anwenden“ erstellt. Behalte sie, falls du zu dieser Version zurückkehren möchtest.</value></data>
+  <data name="MenuHowTo" xml:space="preserve"><value>So _funktioniert's</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>So funktioniert's</value></data>
+  <data name="HelpTopicsAccessibleName" xml:space="preserve"><value>Hilfethemen</value></data>
+  <data name="HelpStartTitle" xml:space="preserve"><value>Erste Schritte</value></data>
+  <data name="HelpRemoveTitle" xml:space="preserve"><value>Gespeicherte Dateien und Entfernen</value></data>
+  <data name="HelpStepsHeading" xml:space="preserve"><value>Schritte</value></data>
+  <data name="HelpUndoHeading" xml:space="preserve"><value>Änderungen rückgängig machen</value></data>
+  <data name="HelpWhatHeading" xml:space="preserve"><value>Was hier steht</value></data>
+  <data name="HelpDoHeading" xml:space="preserve"><value>Was zu tun ist</value></data>
+  <data name="HelpStartIntro" xml:space="preserve"><value>Diese App räumt die Compiler-Settings-Datei auf, mit der Wabbajack deine Modliste erstellt. Sie liest deine Ordner von Mod Organizer 2 (MO2), ändert aber nie deine Mods und kompiliert nichts. Das machst du weiterhin in Wabbajack.</value></data>
+  <data name="HelpStartSteps" xml:space="preserve"><value>1. Wenn die Modliste im Compiler von Wabbajack geöffnet ist, schließe sie dort zuerst. Wabbajack speichert beim Arbeiten seine eigene Kopie der Einstellungen und kann damit deine Änderungen von hier überschreiben.
+2. Klicke auf „[BrowseButton]“ und wähle deine .compiler_settings-Datei. Sie liegt normalerweise im Hauptordner der MO2-Instanz, aus der du kompilierst.
+3. Gehe die Tabs durch. Die Zahl auf jedem Tab zeigt, wie viele Einträge gefunden wurden. Wenn du etwas in MO2 geändert hast, klicke auf „[AnalyzeButton]“, um erneut zu prüfen.
+4. Klicke auf „[ApplyButton]“. Erst dann wird die Settings-Datei geändert, und vorher wird daneben eine Sicherung gespeichert.
+5. Öffne die Modliste in Wabbajack und kompiliere sie wie gewohnt.</value></data>
+  <data name="HelpStartUndo" xml:space="preserve"><value>Um zu einer früheren Version zurückzukehren, lösche die aktuelle Settings-Datei oder benenne sie um. Gib dann der Sicherung, die ein Datum enthält und auf .bak endet, den ursprünglichen Namen der Settings-Datei.</value></data>
+  <data name="HelpStaleWhat" xml:space="preserve"><value>Tags in der Settings-Datei, die auf nicht mehr vorhandene Dateien oder Ordner zeigen oder doppelt aufgeführt sind. Sie sammeln sich an, wenn du Mods entfernst oder umbenennst. Sie zu entfernen ändert deine Modliste nicht.</value></data>
+  <data name="HelpStaleDo" xml:space="preserve"><value>• Angehakte Einträge werden entfernt, wenn du auf „[ApplyButton]“ klickst. Entferne den Haken bei allen, die du behalten willst.
+• Wenn du einen Mod umbenannt hast, trägt sein Tag noch den alten Namen. Vergib das Tag in Wabbajack erneut unter dem neuen Namen.</value></data>
+  <data name="HelpRedundantWhat" xml:space="preserve"><value>Mods mit dem Tag „[ListAlwaysEnabled]“, die in jedem ausgewählten Profil, das sie aufführt, ohnehin aktiviert sind. Das Tag bewirkt derzeit nichts, schadet aber auch nicht.</value></data>
+  <data name="HelpRedundantDo" xml:space="preserve"><value>• Um ein Tag zu entfernen, hake den Mod an und klicke auf „[ApplyButton]“.
+• Hake den Mod nicht an, wenn du ihn später vielleicht deaktivierst, aber trotzdem ausliefern willst.</value></data>
+  <data name="HelpDisabledWhat" xml:space="preserve"><value>Mods, die in jedem ausgewählten Profil deaktiviert sind. Wabbajack nimmt sie nicht in die Modliste auf.</value></data>
+  <data name="HelpDisabledDo" xml:space="preserve"><value>• Wenn ein Mod eine Option ist, die deine Nutzer einschalten können, hake ihn an. Er erhält das Tag „[ListAlwaysEnabled]“ und wird deaktiviert ausgeliefert.
+• Wenn du einen Mod nicht ausliefern willst, hake ihn nicht an.</value></data>
+  <data name="HelpNoDownloadWhat" xml:space="preserve"><value>Mods, die kompiliert werden, sich aber keinem Archiv in deinem Download-Ordner zuordnen lassen. Oft sind das selbst erstellte Patches oder Ausgaben von Tools wie BodySlide oder DynDOLOD. Wenn Wabbajack die Herkunft einer Datei nicht findet, bricht die Kompilierung mit einem Fehler ab.
+Diese Prüfung ist eine Schätzung. Wabbajack vergleicht Dateiinhalte, daher lässt sich ein hier aufgeführter Mod möglicherweise trotzdem kompilieren.</value></data>
+  <data name="HelpNoDownloadDo" xml:space="preserve"><value>• Wenn der Mod aus einem Download stammt, lade das Archiv erneut herunter oder installiere den Mod neu.
+• Wenn du die Dateien selbst erstellt hast, wähle „[ListNoMatchInclude]“. Damit werden nur Dateien aufgenommen, die Wabbajack sonst nirgends findet.
+• Vermeide „[ListInclude]“ in den meisten Fällen. Damit wird jede Datei aufgenommen, auch solche, die Nutzer herunterladen könnten. Das vergrößert die Modliste und kann die Arbeit anderer Autoren weiterverbreiten.
+• Ein ⚑ zeigt, wie viele der Dateien Wabbajack bereits ohne Tag verarbeitet.</value></data>
+  <data name="HelpChangedWhat" xml:space="preserve"><value>Dateien, die vom Archiv abweichen, aus dem ihr Mod installiert wurde, oder die nicht darin enthalten sind. Oft hat ein Mod deine eigenen Einstellungen in seiner Konfigurationsdatei gespeichert, und Wabbajack würde sie an alle ausliefern.
+„[AnalyzeButton]“ prüft das nicht. Klicke auf „[ScanButton]“, um zu beginnen. Der erste Scan kann bei einer großen Liste 20 Minuten oder länger dauern, spätere sind viel schneller. Du kannst abbrechen und später weitermachen.
+Dateien im Overwrite-Ordner von MO2 werden nicht gescannt, weil Wabbajack sie nie ausliefert.</value></data>
+  <data name="HelpChangedDo" xml:space="preserve"><value>• Um zu sehen, was sich in einer Textdatei geändert hat, klicke auf „[ShowDiffButton]“.
+• Wenn du eine Änderung nicht ausliefern willst, bearbeite die Datei oder installiere den Mod neu und scanne dann erneut.
+• Wenn die Änderung Absicht ist, klicke auf „[MarkIntentionalButton]“. Die Datei bleibt ausgeblendet, bis sie sich wieder ändert.
+• Mods ohne Archiv können nicht geprüft werden. Sie stehen ganz unten; sieh ihre Konfigurationsdateien selbst durch.</value></data>
+  <data name="HelpWarningsWhat" xml:space="preserve"><value>Probleme, durch die die anderen Tabs unvollständig sein können oder die Kompilierung abbrechen kann.</value></data>
+  <data name="HelpWarningsDo" xml:space="preserve"><value>• Profil oder Download-Ordner nicht gefunden: Korrigiere die Angabe in den Compiler-Einstellungen von Wabbajack.
+• Downloads ohne .meta-Datei oder als unbekannt markiert: Suche sie im Download-Tab von MO2 und nutze „Query Info“, oder lade sie über MO2 erneut herunter.
+• Von Wabbajack installierte Modliste: Öffne stattdessen die Settings-Datei in dem Ordner, aus dem du kompilierst.</value></data>
+  <data name="HelpRemoveBody" xml:space="preserve"><value>Die App speichert Design und Sprache, die als beabsichtigt markierten Änderungen und die Ergebnisse früherer Scans. Außerdem legt sie jedes Mal eine Sicherung der Settings-Datei an, wenn du Änderungen anwendest.
+Um all das zu entfernen, wähle „[MenuTools]“ und dann „[MenuRemoveData]“. Schließe danach die App und lösche ihre .exe-Datei. Eine Deinstallation ist nicht nötig.</value></data>
 </root>

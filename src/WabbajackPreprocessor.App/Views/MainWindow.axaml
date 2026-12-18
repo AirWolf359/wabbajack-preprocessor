@@ -156,6 +156,10 @@
                           Command="{Binding #Root.OpenRemoveDataCommand}" />
             </MenuItem>
             <MenuItem Header="{Binding [MenuHelp], Source={x:Static loc:L.Instance}}">
+                <MenuItem Header="{Binding [MenuHowTo], Source={x:Static loc:L.Instance}}"
+                          InputGesture="F1"
+                          Command="{Binding #Root.OpenHelpCommand}" />
+                <Separator />
                 <MenuItem Header="{Binding [MenuGitHub], Source={x:Static loc:L.Instance}}"
                           Command="{Binding #Root.OpenRepoCommand}" />
                 <MenuItem Header="{Binding [MenuAbout], Source={x:Static loc:L.Instance}}"
@@ -525,5 +529,6 @@
 
     <Window.KeyBindings>
         <KeyBinding Gesture="Ctrl+O" Command="{Binding #Root.BrowseCommand}" />
+        <KeyBinding Gesture="F1" Command="{Binding #Root.OpenHelpCommand}" />
     </Window.KeyBindings>
 </Window>

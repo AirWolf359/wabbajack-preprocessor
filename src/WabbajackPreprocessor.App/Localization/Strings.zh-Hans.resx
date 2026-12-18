@@ -147,7 +147,7 @@
   <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>无法读取 {0}（{1}）。从它安装的模组未被检查。</value></data>
   <data name="DiffTitleFmt" xml:space="preserve"><value>差异：{0}</value></data>
   <data name="DiffOriginalFmt" xml:space="preserve"><value>与 {1} 中的原文件 {0} 比较</value></data>
-  <data name="DiffVariantNote" xml:space="preserve"><value>压缩包中有此文件的多个版本，且没有记录安装的是哪一个。此处与最接近您文件的版本进行比较。</value></data>
+  <data name="DiffVariantNote" xml:space="preserve"><value>压缩包中有此文件的多个版本，且没有记录安装的是哪一个。此处与最接近你文件的版本进行比较。</value></data>
   <data name="DiffAddedNote" xml:space="preserve"><value>此文件不在模组的压缩包中，因此其全部内容显示为新增。</value></data>
   <data name="DiffLoading" xml:space="preserve"><value>正在加载…</value></data>
   <data name="DiffTooLarge" xml:space="preserve"><value>此文件太大，无法在此比较。</value></data>
@@ -179,4 +179,48 @@
   <data name="RemoveEffectRuntimeFiles" xml:space="preserve"><value>每次启动应用时生成，应用关闭后不再需要。</value></data>
   <data name="RemoveKindSettingsBackup" xml:space="preserve"><value>设置文件备份</value></data>
   <data name="RemoveEffectSettingsBackup" xml:space="preserve"><value>在您点击“应用更改”时创建。如果可能需要恢复到该版本，请保留。</value></data>
+  <data name="MenuHowTo" xml:space="preserve"><value>使用方法(_U)</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>使用方法</value></data>
+  <data name="HelpTopicsAccessibleName" xml:space="preserve"><value>帮助主题</value></data>
+  <data name="HelpStartTitle" xml:space="preserve"><value>入门</value></data>
+  <data name="HelpRemoveTitle" xml:space="preserve"><value>已保存的文件与删除</value></data>
+  <data name="HelpStepsHeading" xml:space="preserve"><value>步骤</value></data>
+  <data name="HelpUndoHeading" xml:space="preserve"><value>撤销更改</value></data>
+  <data name="HelpWhatHeading" xml:space="preserve"><value>此处列出的内容</value></data>
+  <data name="HelpDoHeading" xml:space="preserve"><value>如何处理</value></data>
+  <data name="HelpStartIntro" xml:space="preserve"><value>本应用用于整理 Wabbajack 构建整合包时使用的编译器设置文件。它会读取你的 Mod Organizer 2（MO2）文件夹，但绝不会更改你的模组，也不会进行编译。编译仍在 Wabbajack 中完成。</value></data>
+  <data name="HelpStartSteps" xml:space="preserve"><value>1. 如果整合包已在 Wabbajack 的编译器中打开，请先在那里关闭。Wabbajack 会在你操作时保存它自己的设置副本，可能会覆盖你在这里所做的更改。
+2. 点击“[BrowseButton]”，选择你的 .compiler_settings 文件。它通常位于你用来编译的 MO2 实例的主文件夹中。
+3. 逐个查看各选项卡。选项卡上的数字表示找到的项目数。在 MO2 中做了更改后，点击“[AnalyzeButton]”可重新检查。
+4. 点击“[ApplyButton]”。在此之前设置文件不会改变，并且会先在其旁边保存一份备份。
+5. 在 Wabbajack 中打开整合包，照常编译。</value></data>
+  <data name="HelpStartUndo" xml:space="preserve"><value>要恢复到以前的版本，请删除或重命名当前的设置文件，然后将备份（文件名含日期并以 .bak 结尾）改为设置文件原来的名称。</value></data>
+  <data name="HelpStaleWhat" xml:space="preserve"><value>设置文件中指向已不存在的文件或文件夹的标签，或重复列出的标签。它们会随着你移除和重命名模组而累积。删除它们不会改变你的整合包。</value></data>
+  <data name="HelpStaleDo" xml:space="preserve"><value>• 点击“[ApplyButton]”时会删除已勾选的条目。想保留的条目请取消勾选。
+• 如果你重命名了某个模组，它的标签仍是旧名称。请在 Wabbajack 中用新名称重新添加标签。</value></data>
+  <data name="HelpRedundantWhat" xml:space="preserve"><value>带有“[ListAlwaysEnabled]”标签，但在所有列出它们的已选配置文件中本就已启用的模组。该标签目前不起作用，但也没有坏处。</value></data>
+  <data name="HelpRedundantDo" xml:space="preserve"><value>• 要移除标签，请勾选模组并点击“[ApplyButton]”。
+• 如果你以后可能禁用该模组但仍想分发它，请不要勾选。</value></data>
+  <data name="HelpDisabledWhat" xml:space="preserve"><value>在所有已选配置文件中都被禁用的模组。Wabbajack 不会将它们放入整合包。</value></data>
+  <data name="HelpDisabledDo" xml:space="preserve"><value>• 如果某个模组是供用户自行启用的可选项，请勾选它。它会获得“[ListAlwaysEnabled]”标签，并以禁用状态分发。
+• 如果不想分发某个模组，请不要勾选。</value></data>
+  <data name="HelpNoDownloadWhat" xml:space="preserve"><value>将被编译、但无法对应到下载文件夹中任何压缩包的模组。它们通常是你自己制作的补丁，或 BodySlide、DynDOLOD 等工具的输出。如果 Wabbajack 找不到某个文件的来源，编译会因错误而中止。
+此检查只是估计。Wabbajack 比较的是文件内容，因此列在这里的模组仍有可能编译成功。</value></data>
+  <data name="HelpNoDownloadDo" xml:space="preserve"><value>• 如果模组来自下载，请重新下载压缩包或重新安装该模组。
+• 如果文件是你自己制作的，请选择“[ListNoMatchInclude]”。它只加入 Wabbajack 在其他地方找不到的文件。
+• 多数情况下请避免使用“[ListInclude]”。它会加入所有文件，包括用户本可自行下载的文件，这会增大整合包，并可能再分发其他作者的作品。
+• ⚑ 标记表示其中有多少文件无需标签即可由 Wabbajack 处理。</value></data>
+  <data name="HelpChangedWhat" xml:space="preserve"><value>与模组安装来源压缩包不同、或不在其中的文件。常见情况是模组把你自己的设置保存到了它的配置文件中，而 Wabbajack 会将其分发给所有人。
+“[AnalyzeButton]”不会检查这一项。点击“[ScanButton]”开始。对于大型整合包，首次扫描可能需要 20 分钟或更久，之后会快得多。你可以取消并稍后继续。
+MO2 的 overwrite 文件夹中的文件不会被扫描，因为 Wabbajack 从不分发它们。</value></data>
+  <data name="HelpChangedDo" xml:space="preserve"><value>• 要查看文本文件的更改内容，请点击“[ShowDiffButton]”。
+• 如果不想分发某项更改，请编辑该文件或重新安装模组，然后再次扫描。
+• 如果更改是有意为之，请点击“[MarkIntentionalButton]”。该文件会保持隐藏，直到再次发生更改。
+• 没有压缩包的模组无法检查。它们列在底部，请自行查看其配置文件。</value></data>
+  <data name="HelpWarningsWhat" xml:space="preserve"><value>可能导致其他选项卡不完整或使编译中止的问题。</value></data>
+  <data name="HelpWarningsDo" xml:space="preserve"><value>• 找不到配置文件或下载文件夹：请在 Wabbajack 的编译器设置中更正。
+• 下载文件没有 .meta 文件或被标记为未知：请在 MO2 的下载选项卡中找到它们并使用“Query Info”，或通过 MO2 重新下载。
+• 由 Wabbajack 安装的整合包：请改为打开你用来编译的文件夹中的设置文件。</value></data>
+  <data name="HelpRemoveBody" xml:space="preserve"><value>本应用会保存主题和语言、你标记为有意的更改，以及以往扫描的结果。每次应用更改时，还会保存一份设置文件的备份。
+要全部删除，请选择“[MenuTools]”，再选择“[MenuRemoveData]”。然后关闭应用并删除其 .exe 文件。无需卸载。</value></data>
 </root>

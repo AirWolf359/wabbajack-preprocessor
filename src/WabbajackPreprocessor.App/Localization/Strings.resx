@@ -182,4 +182,48 @@
   <data name="RemoveEffectRuntimeFiles" xml:space="preserve"><value>Created each time the app starts, and not needed while it is closed.</value></data>
   <data name="RemoveKindSettingsBackup" xml:space="preserve"><value>Settings file backup</value></data>
   <data name="RemoveEffectSettingsBackup" xml:space="preserve"><value>Made when you clicked Apply changes. Keep it if you might want to go back to that version.</value></data>
+  <data name="MenuHowTo" xml:space="preserve"><value>_How to use</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>How to use</value></data>
+  <data name="HelpTopicsAccessibleName" xml:space="preserve"><value>Help topics</value></data>
+  <data name="HelpStartTitle" xml:space="preserve"><value>Getting started</value></data>
+  <data name="HelpRemoveTitle" xml:space="preserve"><value>Saved files and removal</value></data>
+  <data name="HelpStepsHeading" xml:space="preserve"><value>Steps</value></data>
+  <data name="HelpUndoHeading" xml:space="preserve"><value>Undoing changes</value></data>
+  <data name="HelpWhatHeading" xml:space="preserve"><value>What this lists</value></data>
+  <data name="HelpDoHeading" xml:space="preserve"><value>What to do</value></data>
+  <data name="HelpStartIntro" xml:space="preserve"><value>This app tidies the compiler settings file that Wabbajack uses to build your modlist. It reads your Mod Organizer 2 (MO2) folders but never changes your mods, and it doesn't compile anything. You still do that in Wabbajack.</value></data>
+  <data name="HelpStartSteps" xml:space="preserve"><value>1. If the modlist is open in Wabbajack's compiler, close it there first. Wabbajack saves its own copy of the settings as you work, which can overwrite the changes you make here.
+2. Click “[BrowseButton]” and choose your .compiler_settings file. It's normally in the main folder of the MO2 instance you compile from.
+3. Go through the tabs. The number on each tab is how many items it found. To check again after changing something in MO2, click “[AnalyzeButton]”.
+4. Click “[ApplyButton]”. The settings file isn't changed until you do this, and a backup is saved next to it first.
+5. Open the modlist in Wabbajack and compile it as usual.</value></data>
+  <data name="HelpStartUndo" xml:space="preserve"><value>To go back to an earlier version, delete or rename the current settings file. Then rename the backup, which has a date and ends in .bak, to the settings file's original name.</value></data>
+  <data name="HelpStaleWhat" xml:space="preserve"><value>Tags in the settings file that point at files or folders that no longer exist, or that are listed twice. They build up as you remove and rename mods. Removing them doesn't change your modlist.</value></data>
+  <data name="HelpStaleDo" xml:space="preserve"><value>• Ticked entries are removed when you click “[ApplyButton]”. Untick any you want to keep.
+• If you renamed a mod, its tag still has the old name. Tag the mod again in Wabbajack under its new name.</value></data>
+  <data name="HelpRedundantWhat" xml:space="preserve"><value>Mods tagged “[ListAlwaysEnabled]” that are already enabled in every selected profile that lists them. The tag has no effect right now, but it does no harm either.</value></data>
+  <data name="HelpRedundantDo" xml:space="preserve"><value>• To remove a tag, tick the mod and click “[ApplyButton]”.
+• Leave the mod unticked if you might disable it later but still want to ship it.</value></data>
+  <data name="HelpDisabledWhat" xml:space="preserve"><value>Mods that are disabled in every selected profile. Wabbajack leaves them out of the modlist.</value></data>
+  <data name="HelpDisabledDo" xml:space="preserve"><value>• If a mod is an option your users can turn on, tick it. It gets the “[ListAlwaysEnabled]” tag and ships disabled.
+• If you don't want to ship a mod, leave it unticked.</value></data>
+  <data name="HelpNoDownloadWhat" xml:space="preserve"><value>Mods that will be compiled but can't be traced to an archive in your downloads folder. Often these are patches you made, or output from tools such as BodySlide or DynDOLOD. If Wabbajack can't find where a file came from, compilation stops with an error.
+This check is an estimate. Wabbajack compares file contents, so a mod listed here may still compile.</value></data>
+  <data name="HelpNoDownloadDo" xml:space="preserve"><value>• If the mod came from a download, get the archive again or reinstall the mod.
+• If you made the files, choose “[ListNoMatchInclude]”. It adds only the files Wabbajack can't find anywhere else.
+• Avoid “[ListInclude]” in most cases. It adds every file, even ones users could download, which makes the modlist bigger and can redistribute other authors' work.
+• A ⚑ shows how many of the files Wabbajack already handles without a tag.</value></data>
+  <data name="HelpChangedWhat" xml:space="preserve"><value>Files that differ from the archive their mod was installed from, or that aren't in it. Often a mod has saved your own settings in its config file, and Wabbajack would ship them to everyone.
+“[AnalyzeButton]” doesn't check this. Click “[ScanButton]” to start. The first scan can take 20 minutes or more on a big list, and later ones are much faster. You can cancel and continue later.
+Files in MO2's overwrite folder aren't scanned, because Wabbajack never ships them.</value></data>
+  <data name="HelpChangedDo" xml:space="preserve"><value>• To see what changed in a text file, click “[ShowDiffButton]”.
+• If you don't want to ship a change, edit the file or reinstall the mod, then scan again.
+• If you made the change on purpose, click “[MarkIntentionalButton]”. The file stays hidden until it changes again.
+• Mods without an archive can't be checked. They're listed at the bottom, so look through their config files yourself.</value></data>
+  <data name="HelpWarningsWhat" xml:space="preserve"><value>Problems that can make the other tabs incomplete or stop compilation.</value></data>
+  <data name="HelpWarningsDo" xml:space="preserve"><value>• Profile or downloads folder not found: correct it in Wabbajack's compiler settings.
+• Downloads without a .meta file, or marked as unknown: find them in MO2's Downloads tab and use Query Info, or download them again through MO2.
+• Modlist installed by Wabbajack: open the settings file in the folder you compile from instead.</value></data>
+  <data name="HelpRemoveBody" xml:space="preserve"><value>The app saves your theme and language, the changes you marked as intentional, and the results of past scans. It also keeps a backup of the settings file each time you apply changes.
+To remove all of this, choose “[MenuTools]”, then “[MenuRemoveData]”. Then close the app and delete its .exe file. There's nothing to uninstall.</value></data>
 </root>

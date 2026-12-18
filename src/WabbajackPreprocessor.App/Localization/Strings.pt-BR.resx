@@ -179,4 +179,48 @@
   <data name="RemoveEffectRuntimeFiles" xml:space="preserve"><value>Criados sempre que o aplicativo é iniciado e desnecessários enquanto ele está fechado.</value></data>
   <data name="RemoveKindSettingsBackup" xml:space="preserve"><value>Backup do arquivo de configurações</value></data>
   <data name="RemoveEffectSettingsBackup" xml:space="preserve"><value>Criado quando você clicou em “Aplicar alterações”. Guarde-o se talvez queira voltar a essa versão.</value></data>
+  <data name="MenuHowTo" xml:space="preserve"><value>_Como usar</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>Como usar</value></data>
+  <data name="HelpTopicsAccessibleName" xml:space="preserve"><value>Tópicos de ajuda</value></data>
+  <data name="HelpStartTitle" xml:space="preserve"><value>Primeiros passos</value></data>
+  <data name="HelpRemoveTitle" xml:space="preserve"><value>Arquivos salvos e remoção</value></data>
+  <data name="HelpStepsHeading" xml:space="preserve"><value>Passos</value></data>
+  <data name="HelpUndoHeading" xml:space="preserve"><value>Desfazer alterações</value></data>
+  <data name="HelpWhatHeading" xml:space="preserve"><value>O que aparece aqui</value></data>
+  <data name="HelpDoHeading" xml:space="preserve"><value>O que fazer</value></data>
+  <data name="HelpStartIntro" xml:space="preserve"><value>Este aplicativo organiza o arquivo de configurações do compilador que o Wabbajack usa para criar sua lista de mods. Ele lê suas pastas do Mod Organizer 2 (MO2), mas nunca altera seus mods nem compila nada. Isso continua sendo feito no Wabbajack.</value></data>
+  <data name="HelpStartSteps" xml:space="preserve"><value>1. Se a lista de mods estiver aberta no compilador do Wabbajack, feche-a lá primeiro. O Wabbajack salva a própria cópia das configurações enquanto você trabalha e pode sobrescrever as alterações feitas aqui.
+2. Clique em “[BrowseButton]” e escolha seu arquivo .compiler_settings. Ele normalmente fica na pasta principal da instância do MO2 usada para compilar.
+3. Percorra as abas. O número em cada uma mostra quantos itens foram encontrados. Para conferir de novo depois de mudar algo no MO2, clique em “[AnalyzeButton]”.
+4. Clique em “[ApplyButton]”. O arquivo de configurações só é alterado nesse momento, e antes disso um backup é salvo ao lado dele.
+5. Abra a lista de mods no Wabbajack e compile normalmente.</value></data>
+  <data name="HelpStartUndo" xml:space="preserve"><value>Para voltar a uma versão anterior, exclua ou renomeie o arquivo de configurações atual. Depois, dê ao backup, que tem uma data e termina em .bak, o nome original do arquivo de configurações.</value></data>
+  <data name="HelpStaleWhat" xml:space="preserve"><value>Tags no arquivo de configurações que apontam para arquivos ou pastas que não existem mais, ou que aparecem duas vezes. Elas se acumulam quando você remove e renomeia mods. Removê-las não altera sua lista de mods.</value></data>
+  <data name="HelpStaleDo" xml:space="preserve"><value>• As entradas marcadas são removidas quando você clica em “[ApplyButton]”. Desmarque as que quiser manter.
+• Se você renomeou um mod, a tag dele ainda tem o nome antigo. Adicione a tag novamente no Wabbajack com o novo nome.</value></data>
+  <data name="HelpRedundantWhat" xml:space="preserve"><value>Mods com a tag “[ListAlwaysEnabled]” que já estão ativados em todos os perfis selecionados em que aparecem. A tag não tem efeito no momento, mas também não atrapalha.</value></data>
+  <data name="HelpRedundantDo" xml:space="preserve"><value>• Para remover uma tag, marque o mod e clique em “[ApplyButton]”.
+• Deixe o mod desmarcado se você talvez o desative depois, mas ainda quiser distribuí-lo.</value></data>
+  <data name="HelpDisabledWhat" xml:space="preserve"><value>Mods desativados em todos os perfis selecionados. O Wabbajack os deixa fora da lista de mods.</value></data>
+  <data name="HelpDisabledDo" xml:space="preserve"><value>• Se um mod for uma opção que os usuários podem ativar, marque-o. Ele recebe a tag “[ListAlwaysEnabled]” e é distribuído desativado.
+• Se não quiser distribuir um mod, deixe-o desmarcado.</value></data>
+  <data name="HelpNoDownloadWhat" xml:space="preserve"><value>Mods que serão compilados, mas que não podem ser associados a um arquivo compactado na sua pasta de downloads. Muitas vezes são patches feitos por você ou arquivos gerados por ferramentas como BodySlide ou DynDOLOD. Se o Wabbajack não encontrar a origem de um arquivo, a compilação para com um erro.
+Esta verificação é uma estimativa. O Wabbajack compara o conteúdo dos arquivos, então um mod listado aqui ainda pode compilar.</value></data>
+  <data name="HelpNoDownloadDo" xml:space="preserve"><value>• Se o mod veio de um download, baixe o arquivo compactado novamente ou reinstale o mod.
+• Se você criou os arquivos, escolha “[ListNoMatchInclude]”. Essa tag adiciona apenas os arquivos que o Wabbajack não encontra em nenhum outro lugar.
+• Evite “[ListInclude]” na maioria dos casos. Essa tag adiciona todos os arquivos, até os que os usuários poderiam baixar, o que aumenta a lista e pode redistribuir o trabalho de outros autores.
+• O símbolo ⚑ mostra quantos dos arquivos o Wabbajack já trata sem tag.</value></data>
+  <data name="HelpChangedWhat" xml:space="preserve"><value>Arquivos que diferem do arquivo compactado de onde o mod foi instalado, ou que não estão nele. Muitas vezes um mod salvou as suas próprias configurações no arquivo de configuração dele, e o Wabbajack as distribuiria para todo mundo.
+“[AnalyzeButton]” não verifica isso. Clique em “[ScanButton]” para começar. A primeira vez pode levar 20 minutos ou mais em uma lista grande; as seguintes são bem mais rápidas. Você pode cancelar e continuar depois.
+Os arquivos da pasta overwrite do MO2 não são verificados, porque o Wabbajack nunca os distribui.</value></data>
+  <data name="HelpChangedDo" xml:space="preserve"><value>• Para ver o que mudou em um arquivo de texto, clique em “[ShowDiffButton]”.
+• Se não quiser distribuir uma alteração, edite o arquivo ou reinstale o mod e verifique de novo.
+• Se a alteração foi proposital, clique em “[MarkIntentionalButton]”. O arquivo fica oculto até mudar novamente.
+• Mods sem arquivo compactado não podem ser verificados. Eles aparecem no final; confira você mesmo os arquivos de configuração deles.</value></data>
+  <data name="HelpWarningsWhat" xml:space="preserve"><value>Problemas que podem deixar as outras abas incompletas ou interromper a compilação.</value></data>
+  <data name="HelpWarningsDo" xml:space="preserve"><value>• Perfil ou pasta de downloads não encontrados: corrija nas configurações do compilador do Wabbajack.
+• Downloads sem arquivo .meta ou marcados como desconhecidos: encontre-os na aba de downloads do MO2 e use “Query Info”, ou baixe-os novamente pelo MO2.
+• Lista de mods instalada pelo Wabbajack: abra, em vez dela, o arquivo de configurações da pasta usada para compilar.</value></data>
+  <data name="HelpRemoveBody" xml:space="preserve"><value>O aplicativo salva o tema e o idioma, as alterações marcadas como intencionais e os resultados de verificações anteriores. Também guarda um backup do arquivo de configurações cada vez que você aplica alterações.
+Para remover tudo isso, escolha “[MenuTools]” e depois “[MenuRemoveData]”. Em seguida, feche o aplicativo e exclua o arquivo .exe. Não há nada para desinstalar.</value></data>
 </root>
