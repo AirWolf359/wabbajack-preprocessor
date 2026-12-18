@@ -147,6 +147,7 @@
   <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>无法读取 {0}（{1}）。从它安装的模组未被检查。</value></data>
   <data name="DiffTitleFmt" xml:space="preserve"><value>差异：{0}</value></data>
   <data name="DiffOriginalFmt" xml:space="preserve"><value>与 {1} 中的原文件 {0} 比较</value></data>
+  <data name="DiffVariantNote" xml:space="preserve"><value>压缩包中有此文件的多个版本，且没有记录安装的是哪一个。此处与最接近您文件的版本进行比较。</value></data>
   <data name="DiffAddedNote" xml:space="preserve"><value>此文件不在模组的压缩包中，因此其全部内容显示为新增。</value></data>
   <data name="DiffLoading" xml:space="preserve"><value>正在加载…</value></data>
   <data name="DiffTooLarge" xml:space="preserve"><value>此文件太大，无法在此比较。</value></data>

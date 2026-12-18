@@ -147,6 +147,7 @@
   <data name="ProblemArchiveUnreadableFmt" xml:space="preserve"><value>Не удалось прочитать {0} ({1}). Моды, установленные из него, не проверены.</value></data>
   <data name="DiffTitleFmt" xml:space="preserve"><value>Различия: {0}</value></data>
   <data name="DiffOriginalFmt" xml:space="preserve"><value>Сравнение с оригиналом {0} в {1}</value></data>
+  <data name="DiffVariantNote" xml:space="preserve"><value>В архиве несколько версий этого файла, и нигде не записано, какая из них была установлена. Сравнение выполнено с версией, наиболее похожей на ваш файл.</value></data>
   <data name="DiffAddedNote" xml:space="preserve"><value>Этого файла нет в архиве мода, поэтому всё его содержимое показано как добавленное.</value></data>
   <data name="DiffLoading" xml:space="preserve"><value>Загрузка…</value></data>
   <data name="DiffTooLarge" xml:space="preserve"><value>Этот файл слишком велик для сравнения здесь.</value></data>

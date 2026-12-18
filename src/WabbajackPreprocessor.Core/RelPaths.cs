@@ -41,4 +41,16 @@ public static class RelPaths
     /// <summary>True when any entry in <paramref name="entries"/> covers <paramref name="path"/>.</summary>
     public static bool IsCoveredBy(string path, IEnumerable<string> entries) =>
         entries.Any(e => IsSameOrUnder(path, e));
+
+    /// <summary>How many path segments two paths have in common, counted from the end:
+    /// <c>00 Core\meshes\x.nif</c> and <c>meshes\x.nif</c> share two.</summary>
+    public static int SharedTrailingSegments(string a, string b)
+    {
+        var x = Split(a);
+        var y = Split(b);
+        var n = 0;
+        while (n < x.Length && n < y.Length && Comparer.Equals(x[^(n + 1)], y[^(n + 1)]))
+            n++;
+        return n;
+    }
 }

@@ -51,7 +51,9 @@ when you change a setting: Wabbajack ships that changed file to every user,
 silently. Each finding says what Wabbajack will do with it (patch it, embed
 it, or fail to find it), and you can:
 
-- **Show differences** for text files, line by line against the original;
+- **Show differences** for text files, line by line against the original (if the
+  archive holds several versions of the file, against the most similar one, and
+  the window says so);
 - **Open folder** to fix the file by hand (or reinstall the mod);
 - **Mark as intentional**, which hides the finding until the file changes again.
 
