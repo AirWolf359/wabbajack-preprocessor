@@ -1,0 +1,161 @@
+using System.Buffers;
+using System.Security.Cryptography;
+using SharpCompress.Archives;
+
+namespace WabbajackPreprocessor.Core.ChangedFiles;
+
+/// <summary>One file inside a download archive. <see cref="Key"/> is the entry path,
+/// normalized to backslashes.</summary>
+public sealed record ArchiveEntryInfo(string Key, long Size)
+{
+    public string FileName => RelPaths.Split(Key) is { Length: > 0 } parts ? parts[^1] : Key;
+}
+
+/// <summary>Content fingerprints: the first 16 bytes of SHA-256, as hex. Used only to
+/// test two same-sized files for equality, where 128 bits is far beyond enough.</summary>
+public static class ContentHash
+{
+    public static string Compute(Stream stream, CancellationToken ct, Action<long>? onBytes = null)
+    {
+        using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        var buffer = ArrayPool<byte>.Shared.Rent(1 << 20);
+        try
+        {
+            int read;
+            while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
+            {
+                ct.ThrowIfCancellationRequested();
+                sha.AppendData(buffer, 0, read);
+                onBytes?.Invoke(read);
+            }
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(buffer);
+        }
+        return Convert.ToHexString(sha.GetHashAndReset(), 0, 16);
+    }
+
+    public static string ComputeFile(string path, CancellationToken ct, Action<long>? onBytes = null)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete,
+            bufferSize: 1, FileOptions.SequentialScan);
+        return Compute(stream, ct, onBytes);
+    }
+}
+
+/// <summary>Reads download archives (.7z, .zip, .rar and others SharpCompress supports).</summary>
+public static class ArchiveContents
+{
+    static ArchiveContents()
+    {
+        // SharpCompress caps decompression dictionaries at 64 MiB by default, as a guard
+        // against hostile archives. These are the user's own mod downloads (trusted input),
+        // and real ones exceed that: 7-Zip's Ultra preset alone uses 64 MiB plus headers.
+        // The cap is only a ceiling; memory is allocated per archive as it needs.
+        const long limit = 1L << 30; // 1 GiB
+        SharpCompress.Common.DictionarySizeLimits.Lzma = Math.Max(SharpCompress.Common.DictionarySizeLimits.Lzma, limit);
+        SharpCompress.Common.DictionarySizeLimits.Lzma2 = Math.Max(SharpCompress.Common.DictionarySizeLimits.Lzma2, limit);
+        SharpCompress.Common.DictionarySizeLimits.Rar4 = Math.Max(SharpCompress.Common.DictionarySizeLimits.Rar4, limit);
+        SharpCompress.Common.DictionarySizeLimits.Rar5 = Math.Max(SharpCompress.Common.DictionarySizeLimits.Rar5, limit);
+    }
+
+    /// <summary>Lists the archive's files from its headers, without decompressing them.</summary>
+    public static IReadOnlyList<ArchiveEntryInfo> List(string archivePath)
+    {
+        using var archive = ArchiveFactory.OpenArchive(archivePath);
+        return archive.Entries
+            .Where(e => !e.IsDirectory && !string.IsNullOrEmpty(e.Key))
+            .Select(e => new ArchiveEntryInfo(RelPaths.Normalize(e.Key!), e.Size))
+            .Where(e => e.Key.Length > 0)
+            .ToList();
+    }
+
+    /// <summary>
+    /// Fingerprints the entries named in <paramref name="keys"/>. Solid archives (common
+    /// for .7z) can only be decompressed front to back, so they are read in one
+    /// sequential pass; other archives open just the entries needed.
+    /// </summary>
+    public static Dictionary<string, string> HashEntries(
+        string archivePath, IReadOnlySet<string> keys, CancellationToken ct, Action<long>? onBytes = null)
+    {
+        var result = new Dictionary<string, string>(RelPaths.Comparer);
+        if (keys.Count == 0)
+            return result;
+
+        using var archive = ArchiveFactory.OpenArchive(archivePath);
+        if (!archive.IsSolid)
+        {
+            foreach (var entry in archive.Entries)
+            {
+                ct.ThrowIfCancellationRequested();
+                if (entry.IsDirectory || string.IsNullOrEmpty(entry.Key))
+                    continue;
+                var key = RelPaths.Normalize(entry.Key);
+                if (!keys.Contains(key) || result.ContainsKey(key))
+                    continue;
+                using var stream = entry.OpenEntryStream();
+                result[key] = ContentHash.Compute(stream, ct, onBytes);
+                if (result.Count == keys.Count)
+                    break;
+            }
+            return result;
+        }
+
+        using var reader = archive.ExtractAllEntries();
+        while (reader.MoveToNextEntry())
+        {
+            ct.ThrowIfCancellationRequested();
+            var entry = reader.Entry;
+            if (entry.IsDirectory || string.IsNullOrEmpty(entry.Key))
+                continue;
+            var key = RelPaths.Normalize(entry.Key);
+            if (!keys.Contains(key) || result.ContainsKey(key))
+                continue;
+            using var stream = reader.OpenEntryStream();
+            result[key] = ContentHash.Compute(stream, ct, onBytes);
+            if (result.Count == keys.Count)
+                break;
+        }
+        return result;
+    }
+
+    /// <summary>Reads one entry's bytes, for showing differences. Returns null when the
+    /// entry is missing or larger than <paramref name="maxBytes"/>.</summary>
+    public static byte[]? ReadEntry(string archivePath, string key, long maxBytes, CancellationToken ct = default)
+    {
+        using var archive = ArchiveFactory.OpenArchive(archivePath);
+        var target = RelPaths.Normalize(key);
+        if (!archive.IsSolid)
+        {
+            var entry = archive.Entries.FirstOrDefault(e =>
+                !e.IsDirectory && !string.IsNullOrEmpty(e.Key) && RelPaths.AreEqual(e.Key!, target));
+            if (entry is null || entry.Size > maxBytes)
+                return null;
+            using var stream = entry.OpenEntryStream();
+            return ReadAll(stream, entry.Size, ct);
+        }
+
+        using var reader = archive.ExtractAllEntries();
+        while (reader.MoveToNextEntry())
+        {
+            ct.ThrowIfCancellationRequested();
+            var entry = reader.Entry;
+            if (entry.IsDirectory || string.IsNullOrEmpty(entry.Key) || !RelPaths.AreEqual(entry.Key, target))
+                continue;
+            if (entry.Size > maxBytes)
+                return null;
+            using var stream = reader.OpenEntryStream();
+            return ReadAll(stream, entry.Size, ct);
+        }
+        return null;
+    }
+
+    private static byte[] ReadAll(Stream stream, long size, CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        using var buffer = new MemoryStream(size is > 0 and < int.MaxValue ? (int)size : 0);
+        stream.CopyTo(buffer);
+        return buffer.ToArray();
+    }
+}

@@ -17,37 +17,15 @@ public static class Analyzer
     {
         var warnings = new List<AnalysisWarning>();
 
-        // Selected profiles: the main profile plus AdditionalProfiles, kept when present on disk.
-        var profilesUsed = new List<string>();
-        foreach (var profile in settings.AllProfiles)
-        {
-            if (instance.Profiles.ContainsKey(profile))
-                profilesUsed.Add(profile);
-            else
-                warnings.Add(new AnalysisWarning(WarningKind.ProfileNotFound, profile));
-        }
-        if (profilesUsed.Count == 0)
+        var profiles = ProfileState.Compute(settings, instance);
+        foreach (var missing in profiles.MissingProfiles)
+            warnings.Add(new AnalysisWarning(WarningKind.ProfileNotFound, missing));
+        if (profiles.ProfilesUsed.Count == 0)
             warnings.Add(new AnalysisWarning(WarningKind.NoProfilesFound));
 
-        // A mod counts as enabled if any selected profile's modlist enables it (Wabbajack
-        // rules: '+' lines and separators). disabledIn records the profiles that list a
-        // mod as disabled; a mod in neither structure is unlisted everywhere.
-        var enabledMods = new HashSet<string>(RelPaths.Comparer);
-        var disabledIn = new Dictionary<string, List<string>>(RelPaths.Comparer);
-        foreach (var profile in profilesUsed)
-        {
-            foreach (var entry in instance.Profiles[profile])
-            {
-                if (entry.Kind == ModlistEntryKind.Foreign)
-                    continue;
-                if (entry.WabbajackEnabled)
-                    enabledMods.Add(entry.Name);
-                else
-                    (disabledIn.TryGetValue(entry.Name, out var list)
-                        ? list
-                        : disabledIn[entry.Name] = []).Add(profile);
-            }
-        }
+        var profilesUsed = profiles.ProfilesUsed;
+        var enabledMods = profiles.EnabledMods;
+        var disabledIn = profiles.DisabledIn;
 
         var (staleEntries, redundantAlwaysEnabled) =
             FindStaleEntries(settings, instance, enabledMods, disabledIn);
@@ -93,8 +71,8 @@ public static class Analyzer
     }
 
     private static (List<StaleEntry> Stale, List<StaleEntry> Redundant) FindStaleEntries(
-        CompilerSettings settings, Mo2Instance instance, HashSet<string> enabledMods,
-        Dictionary<string, List<string>> disabledIn)
+        CompilerSettings settings, Mo2Instance instance, IReadOnlySet<string> enabledMods,
+        IReadOnlyDictionary<string, List<string>> disabledIn)
     {
         var stale = new List<StaleEntry>();
         var redundant = new List<StaleEntry>();
@@ -143,7 +121,7 @@ public static class Analyzer
 
     private static List<DisabledModFinding> FindDisabledMods(
         CompilerSettings settings, Mo2Instance instance,
-        HashSet<string> enabledMods, Dictionary<string, List<string>> disabledIn)
+        IReadOnlySet<string> enabledMods, IReadOnlyDictionary<string, List<string>> disabledIn)
     {
         var findings = new List<DisabledModFinding>();
         foreach (var mod in instance.Mods)
@@ -163,7 +141,7 @@ public static class Analyzer
 
     private static List<MissingDownloadFinding> FindModsWithoutDownload(
         CompilerSettings settings, Mo2Instance instance,
-        HashSet<string> enabledMods, List<AnalysisWarning> warnings)
+        IReadOnlySet<string> enabledMods, List<AnalysisWarning> warnings)
     {
         if (!Directory.Exists(instance.DownloadsPath))
             warnings.Add(new AnalysisWarning(WarningKind.DownloadsFolderMissing, instance.DownloadsPath));
@@ -285,7 +263,7 @@ public static class Analyzer
             foreach (var (relPath, name) in EnumerateModFiles(instance, findings[i].ModName))
             {
                 total++;
-                if (AutoInlinedExtensions.Contains(Path.GetExtension(name)))
+                if (WabbajackRules.IsAutoInlined(name))
                     autoInlined++;
                 else if (knownPaths.Contains(relPath) || knownNames.Contains(name))
                     overlap++;
@@ -302,15 +280,6 @@ public static class Analyzer
         }
         return findings;
     }
-
-    /// <summary>
-    /// Extensions Wabbajack inlines with no tag needed: Consts.ConfigFileExtensions
-    /// (IncludeAllConfigs) plus .txt (IncludeRegex(".*\.txt")). Note .toml is NOT in
-    /// the set. See docs/wabbajack-formats.md §2.1 steps 10 and 12.
-    /// </summary>
-    private static readonly HashSet<string> AutoInlinedExtensions = new(
-        [".json", ".ini", ".yml", ".xml", ".yaml", ".compiler_settings", ".mo2_compiler_settings", ".txt"],
-        StringComparer.OrdinalIgnoreCase);
 
     private static IEnumerable<(string RelPath, string Name)> EnumerateModFiles(
         Mo2Instance instance, string modName)

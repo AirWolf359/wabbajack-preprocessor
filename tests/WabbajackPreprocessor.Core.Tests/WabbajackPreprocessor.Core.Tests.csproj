@@ -19,6 +19,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- solid-mod.7z: a genuinely solid 7z (made with Windows' bsdtar, which SharpCompress
+         cannot write), holding 00 Core/Solid.esp, 00 Core/readme.txt and
+         00 Core/SKSE/Plugins/solid.ini ("[General]\r\nValue=1\r\n"). -->
+    <None Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\WabbajackPreprocessor.Core\WabbajackPreprocessor.Core.csproj" />
   </ItemGroup>
 

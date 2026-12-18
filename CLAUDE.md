@@ -26,7 +26,12 @@ Windows exe.
     `SettingsUpdater` (applies a `SettingsUpdatePlan`)
   - `Wabbajack/` — read-only access to Wabbajack's own records in
     `%LOCALAPPDATA%\Wabbajack\saved_settings`, used to tell an installed copy of a
-    modlist from the dev instance (`InstanceOriginDetector`)
+    modlist from the dev instance (`InstanceOriginDetector`); `WabbajackRules` encodes
+    which file types Wabbajack drops, patches or inlines
+  - `ChangedFiles/` — the Changed files scan: compares compiled mods' files with the
+    archives they were installed from (`ChangedFilesScanner`, SharpCompress for
+    7z/zip/rar), `ScanCache` (fingerprints keyed on size + last-write time, so repeat
+    scans only re-read what changed), `IntentionalChanges` (marks), `TextDiff`
   - `RelPaths` — Wabbajack-style relative path helpers
 - `src/WabbajackPreprocessor.App` — Avalonia MVVM GUI (CommunityToolkit.Mvvm).
   `MainViewModel` orchestrates; row types live in `ViewModels/FindingItems.cs`.
