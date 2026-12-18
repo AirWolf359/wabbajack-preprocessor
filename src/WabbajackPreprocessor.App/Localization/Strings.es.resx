@@ -121,7 +121,9 @@
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Progreso del análisis</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Aún sin analizar. Haz clic en «Escanear» para comparar los mods compilados con los archivos comprimidos desde los que se instalaron.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Último análisis {0}: {1} mods y {2} archivos comprobados en {3}. {4} archivos cambiados para revisar.</value></data>
-  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} mods compilados no tienen un archivo comprimido de origen identificable y no se comprobaron (consulta la pestaña «Sin descarga»).</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} mods compilados no tienen archivo comprimido de origen en la carpeta de descargas y no se comprobaron (se enumeran al final).</value></data>
+  <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Mods sin archivo comprimido de origen ({0})</value></data>
+  <data name="NoArchiveNote" xml:space="preserve"><value>No hay ningún archivo comprimido con el que comparar estos mods, así que no se pueden detectar cambios en ellos. Sus archivos de configuración y .txt se distribuyen igualmente salvo que se ignoren; revísalos a mano.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Análisis cancelado.</value></data>
   <data name="ScanFailedFmt" xml:space="preserve"><value>Error en el análisis: {0}</value></data>
   <data name="StatusScanDoneFmt" xml:space="preserve"><value>Análisis de archivos cambiados completado: {0} archivos cambiados para revisar.</value></data>

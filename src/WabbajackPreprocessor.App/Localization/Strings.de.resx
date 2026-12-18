@@ -121,7 +121,9 @@
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Scan-Fortschritt</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Noch nicht gescannt. Klicke auf „Scannen“, um die kompilierten Mods mit den Archiven zu vergleichen, aus denen sie installiert wurden.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Letzter Scan {0}: {1} Mods und {2} Dateien in {3} geprüft. {4} geänderte Dateien sollten geprüft werden.</value></data>
-  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} kompilierte Mods haben kein eindeutiges Quellarchiv und wurden nicht geprüft (siehe Tab „Kein Download“).</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} kompilierte Mods haben kein Quellarchiv im Download-Ordner und wurden nicht geprüft (unten aufgelistet).</value></data>
+  <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Mods ohne Quellarchiv ({0})</value></data>
+  <data name="NoArchiveNote" xml:space="preserve"><value>Für diese Mods gibt es kein Archiv zum Vergleichen, daher lassen sich Änderungen nicht erkennen. Ihre Konfigurations- und .txt-Dateien werden trotzdem ausgeliefert, sofern sie nicht ignoriert werden. Bitte von Hand prüfen.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Scan abgebrochen.</value></data>
   <data name="ScanFailedFmt" xml:space="preserve"><value>Scan fehlgeschlagen: {0}</value></data>
   <data name="StatusScanDoneFmt" xml:space="preserve"><value>Scan der geänderten Dateien abgeschlossen: {0} geänderte Dateien sollten geprüft werden.</value></data>

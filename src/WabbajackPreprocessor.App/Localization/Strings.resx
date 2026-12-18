@@ -124,7 +124,9 @@
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Scan progress</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Not scanned yet. Click Scan to compare the compiled mods with the archives they were installed from.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Last scan {0}: {1} mods and {2} files checked in {3}. {4} changed files need a look.</value></data>
-  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} compiled mods have no identifiable source archive and were not checked (see the No download tab).</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} compiled mods have no source archive in the downloads folder and were not checked (listed at the bottom).</value></data>
+  <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Mods without a source archive ({0})</value></data>
+  <data name="NoArchiveNote" xml:space="preserve"><value>There is no archive to compare these mods with, so changes in them cannot be detected. Their config and .txt files still ship unless ignored, so check them by hand.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Scan cancelled.</value></data>
   <data name="ScanFailedFmt" xml:space="preserve"><value>Scan failed: {0}</value></data>
   <data name="StatusScanDoneFmt" xml:space="preserve"><value>Changed files scan complete: {0} changed files need a look.</value></data>

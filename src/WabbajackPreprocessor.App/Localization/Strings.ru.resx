@@ -121,7 +121,9 @@
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Ход сканирования</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Сканирование ещё не выполнялось. Нажмите «Сканировать», чтобы сравнить компилируемые моды с архивами, из которых они установлены.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Последнее сканирование {0}: проверено модов — {1}, файлов — {2} за {3}. Изменённых файлов для проверки: {4}.</value></data>
-  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>Компилируемых модов без определимого исходного архива (не проверены): {0} (см. вкладку «Без загрузки»).</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>Компилируемых модов без исходного архива в папке загрузок (не проверены): {0} (список внизу).</value></data>
+  <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Моды без исходного архива ({0})</value></data>
+  <data name="NoArchiveNote" xml:space="preserve"><value>Эти моды не с чем сравнить, поэтому изменения в них обнаружить нельзя. Их файлы конфигурации и .txt всё равно попадут в сборку, если их не игнорировать, поэтому проверьте их вручную.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Сканирование отменено.</value></data>
   <data name="ScanFailedFmt" xml:space="preserve"><value>Сканирование не удалось: {0}</value></data>
   <data name="StatusScanDoneFmt" xml:space="preserve"><value>Сканирование изменённых файлов завершено. Файлов для проверки: {0}.</value></data>

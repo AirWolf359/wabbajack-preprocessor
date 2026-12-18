@@ -121,7 +121,9 @@
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Progression de l&apos;analyse</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Pas encore analysé. Cliquez sur « Scanner » pour comparer les mods compilés aux archives à partir desquelles ils ont été installés.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Dernière analyse {0} : {1} mods et {2} fichiers vérifiés en {3}. {4} fichiers modifiés à examiner.</value></data>
-  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} mods compilés n&apos;ont pas d&apos;archive source identifiable et n&apos;ont pas été vérifiés (voir l&apos;onglet « Sans téléchargement »).</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>{0} mods compilés n&apos;ont pas d&apos;archive source dans le dossier de téléchargements et n&apos;ont pas été vérifiés (liste en bas).</value></data>
+  <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>Mods sans archive source ({0})</value></data>
+  <data name="NoArchiveNote" xml:space="preserve"><value>Aucune archive ne permet de comparer ces mods, donc leurs modifications ne peuvent pas être détectées. Leurs fichiers de configuration et .txt sont quand même distribués sauf s&apos;ils sont ignorés : vérifiez-les à la main.</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>Analyse annulée.</value></data>
   <data name="ScanFailedFmt" xml:space="preserve"><value>Échec de l&apos;analyse : {0}</value></data>
   <data name="StatusScanDoneFmt" xml:space="preserve"><value>Analyse des fichiers modifiés terminée : {0} fichiers modifiés à examiner.</value></data>

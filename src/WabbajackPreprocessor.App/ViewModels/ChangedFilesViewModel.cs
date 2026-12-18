@@ -34,6 +34,9 @@ public partial class ChangedFilesViewModel : ObservableObject
     public ObservableCollection<ChangedModGroup> Groups { get; } = [];
     public ObservableCollection<string> Problems { get; } = [];
 
+    /// <summary>Compiled mods the scan had no archive to compare with, by name.</summary>
+    public ObservableCollection<string> ModsWithoutArchive { get; } = [];
+
     public string? SourcePath => _instance?.SourcePath;
 
     [ObservableProperty]
@@ -51,6 +54,8 @@ public partial class ChangedFilesViewModel : ObservableObject
     [ObservableProperty] private string _progressText = "";
     [ObservableProperty] private string _summary = L.Get("ScanNotYet");
     [ObservableProperty] private bool _hasProblems;
+    [ObservableProperty] private bool _hasModsWithoutArchive;
+    [ObservableProperty] private string _modsWithoutArchiveHeader = "";
 
     /// <summary>Changed files not marked intentional: the tab badge.</summary>
     [ObservableProperty]
@@ -177,8 +182,8 @@ public partial class ChangedFilesViewModel : ObservableObject
             report.ScannedAt.ToString("g", System.Globalization.CultureInfo.CurrentUICulture),
             report.ModsChecked, report.FilesChecked,
             report.Duration.ToString(@"h\:mm\:ss"), UnresolvedCount);
-        if (report.ModsWithoutArchive > 0)
-            text += " " + L.F("ScanSkippedNoArchiveFmt", report.ModsWithoutArchive);
+        if (report.ModsWithoutArchive.Count > 0)
+            text += " " + L.F("ScanSkippedNoArchiveFmt", report.ModsWithoutArchive.Count);
         return text;
     }
 
@@ -187,6 +192,7 @@ public partial class ChangedFilesViewModel : ObservableObject
     private void RebuildGroups()
     {
         Groups.Clear();
+        RebuildModsWithoutArchive();
         if (_report is null || _settings is null || _instance is null)
         {
             UnresolvedCount = 0;
@@ -214,6 +220,21 @@ public partial class ChangedFilesViewModel : ObservableObject
 
         foreach (var group in items.GroupBy(i => i.Change.ModName, StringComparer.OrdinalIgnoreCase))
             Groups.Add(new ChangedModGroup(group.Key, [.. group]));
+    }
+
+    private void RebuildModsWithoutArchive()
+    {
+        ModsWithoutArchive.Clear();
+        if (_report is not null && _settings is not null)
+        {
+            foreach (var name in _report.ModsWithoutArchive)
+            {
+                if (!RelPaths.IsCoveredBy($"mods\\{name}", _settings.Ignore))
+                    ModsWithoutArchive.Add(name);
+            }
+        }
+        HasModsWithoutArchive = ModsWithoutArchive.Count > 0;
+        ModsWithoutArchiveHeader = L.F("NoArchiveHeaderFmt", ModsWithoutArchive.Count);
     }
 
     internal void ToggleIntentional(ChangedFileItem item)

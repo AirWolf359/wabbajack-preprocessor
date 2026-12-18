@@ -121,7 +121,9 @@
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>扫描进度</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>尚未扫描。点击“扫描”，将编译模组与其安装来源压缩包进行比较。</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>上次扫描 {0}：在 {3} 内检查了 {1} 个模组、{2} 个文件。有 {4} 个已更改的文件需要查看。</value></data>
-  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>有 {0} 个编译模组无法确定来源压缩包，未被检查（见“无下载来源”标签页）。</value></data>
+  <data name="ScanSkippedNoArchiveFmt" xml:space="preserve"><value>有 {0} 个编译模组在下载文件夹中没有来源压缩包，未被检查（列于底部）。</value></data>
+  <data name="NoArchiveHeaderFmt" xml:space="preserve"><value>没有来源压缩包的模组（{0}）</value></data>
+  <data name="NoArchiveNote" xml:space="preserve"><value>这些模组没有可供比较的压缩包，因此无法检测其中的更改。除非被忽略，它们的配置文件和 .txt 文件仍会随列表发布，请手动检查。</value></data>
   <data name="ScanCancelled" xml:space="preserve"><value>扫描已取消。</value></data>
   <data name="ScanFailedFmt" xml:space="preserve"><value>扫描失败：{0}</value></data>
   <data name="StatusScanDoneFmt" xml:space="preserve"><value>已更改文件扫描完成：有 {0} 个已更改的文件需要查看。</value></data>
