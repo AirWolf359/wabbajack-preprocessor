@@ -117,7 +117,8 @@
   <data name="ScanButton" xml:space="preserve"><value>Skanuj</value></data>
   <data name="CancelButton" xml:space="preserve"><value>Anuluj</value></data>
   <data name="ScanPreparing" xml:space="preserve"><value>Przygotowywanie skanowania…</value></data>
-  <data name="ScanProgressFmt" xml:space="preserve"><value>Sprawdzanie modów: {0} z {1} ({2})</value></data>
+  <data name="ScanProgressFmt" xml:space="preserve"><value>Sprawdzanie modów: {0} z {1}</value></data>
+  <data name="ScanReadingFmt" xml:space="preserve"><value>Odczytano {0}% z {1}: {2}</value></data>
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Postęp skanowania</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Jeszcze nie skanowano. Kliknij „Skanuj”, aby porównać kompilowane mody z archiwami, z których je zainstalowano.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Ostatnie skanowanie {0}: sprawdzono {1} modów i {2} plików w {3}. Zmienione pliki do przejrzenia: {4}.</value></data>

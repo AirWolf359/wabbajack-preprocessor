@@ -103,14 +103,11 @@ public sealed class ScanCache
         return found;
     }
 
-    public void AddEntryHashes(string path, long size, long writeTicks, IReadOnlyDictionary<string, string> hashes)
+    public void AddEntryHash(string path, long size, long writeTicks, string key, string hash)
     {
         var record = Current(path, size, writeTicks);
         lock (record)
-        {
-            foreach (var (key, hash) in hashes)
-                record.Hashes[key] = hash;
-        }
+            record.Hashes[key] = hash;
     }
 
     // --- persistence ---

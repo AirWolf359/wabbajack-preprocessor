@@ -117,7 +117,8 @@
   <data name="ScanButton" xml:space="preserve"><value>Scanner</value></data>
   <data name="CancelButton" xml:space="preserve"><value>Annuler</value></data>
   <data name="ScanPreparing" xml:space="preserve"><value>Préparation de l&apos;analyse…</value></data>
-  <data name="ScanProgressFmt" xml:space="preserve"><value>Vérification des mods : {0} sur {1} ({2})</value></data>
+  <data name="ScanProgressFmt" xml:space="preserve"><value>Vérification des mods : {0} sur {1}</value></data>
+  <data name="ScanReadingFmt" xml:space="preserve"><value>Lecture {0} % de {1} : {2}</value></data>
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>Progression de l&apos;analyse</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>Pas encore analysé. Cliquez sur « Scanner » pour comparer les mods compilés aux archives à partir desquelles ils ont été installés.</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>Dernière analyse {0} : {1} mods et {2} fichiers vérifiés en {3}. {4} fichiers modifiés à examiner.</value></data>

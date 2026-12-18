@@ -76,15 +76,39 @@ public static class ArchiveContents
     /// for .7z) can only be decompressed front to back, so they are read in one
     /// sequential pass; other archives open just the entries needed.
     /// </summary>
+    /// <param name="onHashed">Called with each entry's key and fingerprint as soon as it is
+    /// known, so a cancelled read keeps what it finished.</param>
+    /// <param name="onProgress">Called with uncompressed bytes read so far and in total.</param>
     public static Dictionary<string, string> HashEntries(
-        string archivePath, IReadOnlySet<string> keys, CancellationToken ct, Action<long>? onBytes = null)
+        string archivePath, IReadOnlySet<string> keys, CancellationToken ct,
+        Action<string, string>? onHashed = null, Action<long, long>? onProgress = null)
     {
         var result = new Dictionary<string, string>(RelPaths.Comparer);
         if (keys.Count == 0)
             return result;
 
         using var archive = ArchiveFactory.OpenArchive(archivePath);
-        if (!archive.IsSolid)
+        // Reaching an entry in a solid archive means decompressing everything before it,
+        // so there every entry counts towards the work, wanted or not.
+        var solid = archive.IsSolid;
+        var total = archive.Entries
+            .Where(e => !e.IsDirectory && !string.IsNullOrEmpty(e.Key)
+                        && (solid || keys.Contains(RelPaths.Normalize(e.Key))))
+            .Sum(e => e.Size);
+        var done = 0L;
+        void Advance(long bytes)
+        {
+            done += bytes;
+            onProgress?.Invoke(done, total);
+        }
+        void Hash(string key, Stream stream)
+        {
+            var hash = ContentHash.Compute(stream, ct, Advance);
+            result[key] = hash;
+            onHashed?.Invoke(key, hash);
+        }
+
+        if (!solid)
         {
             foreach (var entry in archive.Entries)
             {
@@ -95,7 +119,7 @@ public static class ArchiveContents
                 if (!keys.Contains(key) || result.ContainsKey(key))
                     continue;
                 using var stream = entry.OpenEntryStream();
-                result[key] = ContentHash.Compute(stream, ct, onBytes);
+                Hash(key, stream);
                 if (result.Count == keys.Count)
                     break;
             }
@@ -111,9 +135,12 @@ public static class ArchiveContents
                 continue;
             var key = RelPaths.Normalize(entry.Key);
             if (!keys.Contains(key) || result.ContainsKey(key))
+            {
+                Advance(entry.Size); // decompressed by the next MoveToNextEntry
                 continue;
+            }
             using var stream = reader.OpenEntryStream();
-            result[key] = ContentHash.Compute(stream, ct, onBytes);
+            Hash(key, stream);
             if (result.Count == keys.Count)
                 break;
         }

@@ -117,7 +117,8 @@
   <data name="ScanButton" xml:space="preserve"><value>扫描</value></data>
   <data name="CancelButton" xml:space="preserve"><value>取消</value></data>
   <data name="ScanPreparing" xml:space="preserve"><value>正在准备扫描…</value></data>
-  <data name="ScanProgressFmt" xml:space="preserve"><value>正在检查模组：{0} / {1}（{2}）</value></data>
+  <data name="ScanProgressFmt" xml:space="preserve"><value>正在检查模组：{0} / {1}</value></data>
+  <data name="ScanReadingFmt" xml:space="preserve"><value>正在读取 {0}%（共 {1}）：{2}</value></data>
   <data name="ScanProgressAccessibleName" xml:space="preserve"><value>扫描进度</value></data>
   <data name="ScanNotYet" xml:space="preserve"><value>尚未扫描。点击“扫描”，将编译模组与其安装来源压缩包进行比较。</value></data>
   <data name="ScanSummaryFmt" xml:space="preserve"><value>上次扫描 {0}：在 {3} 内检查了 {1} 个模组、{2} 个文件。有 {4} 个已更改的文件需要查看。</value></data>

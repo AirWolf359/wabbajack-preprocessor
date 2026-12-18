@@ -71,6 +71,11 @@ public sealed class ChangedFilesReport
     public required IReadOnlyList<ScanProblem> Problems { get; init; }
 }
 
-public enum ScanPhase { ReadingArchives, Comparing }
+/// <summary>One large read in progress: an archive being decompressed, or a mod's files
+/// being fingerprinted.</summary>
+/// <param name="Name">Archive file name, or mod name.</param>
+public sealed record ScanActivity(string Name, long BytesDone, long BytesTotal);
 
-public sealed record ScanProgress(ScanPhase Phase, int ModsDone, int ModsTotal, string? CurrentMod);
+/// <param name="Active">What is being read right now, most remaining work first. A single
+/// multi-gigabyte archive can take many minutes, during which no mod finishes.</param>
+public sealed record ScanProgress(int ModsDone, int ModsTotal, IReadOnlyList<ScanActivity> Active);
