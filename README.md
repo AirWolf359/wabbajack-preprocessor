@@ -100,6 +100,10 @@ byte-for-byte, so untouched parts of the file never change.
 4. Click **Apply changes**. A `.bak` copy of the previous settings file is
    written alongside before anything is saved.
 
+For help inside the app, press **F1** or choose **Help → How to use**. Once a
+file is loaded, it opens on the tab you're looking at, and it can stay open
+while you work.
+
 > **Note:** "no matching download" is a heuristic. Wabbajack itself matches files
 > purely by hash, so a flagged mod may still compile fine if its files happen to
 > match another archive. The tool tells you what deserves a look; the decision

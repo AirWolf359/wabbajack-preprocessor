@@ -76,6 +76,9 @@ changes in that direction; the README states the same policy publicly.
 - Source control: never commit directly to `main`. Branch (`feature/…`, `fix/…`,
   `ci/…`, `docs/…`) → PR → wait for green CI → squash merge, delete branch.
   Releases are cut by tagging `vX.Y.Z`.
+- The in-app help (Help → How to use, `HelpViewModel` plus the `Help*` strings) has one
+  topic per tab, in tab order. Update it in all eight languages when a tab is added,
+  moved or changes behavior. `[ControlKey]` in a help string becomes that control's label.
 - **Accessibility is a first-class requirement for every UI change.** Avalonia
   exposes UI Automation on Windows, but only if we do our part: every interactive
   control needs an accessible name (`AutomationProperties.Name`, bound per-row for

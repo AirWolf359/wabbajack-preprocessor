@@ -179,4 +179,48 @@
   <data name="RemoveEffectRuntimeFiles" xml:space="preserve"><value>Создаются при каждом запуске приложения и не нужны, когда оно закрыто.</value></data>
   <data name="RemoveKindSettingsBackup" xml:space="preserve"><value>Резервная копия файла настроек</value></data>
   <data name="RemoveEffectSettingsBackup" xml:space="preserve"><value>Создана при нажатии «Применить изменения». Сохраните её, если может понадобиться вернуться к этой версии.</value></data>
+  <data name="MenuHowTo" xml:space="preserve"><value>_Как пользоваться</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>Как пользоваться</value></data>
+  <data name="HelpTopicsAccessibleName" xml:space="preserve"><value>Разделы справки</value></data>
+  <data name="HelpStartTitle" xml:space="preserve"><value>Начало работы</value></data>
+  <data name="HelpRemoveTitle" xml:space="preserve"><value>Сохранённые файлы и удаление</value></data>
+  <data name="HelpStepsHeading" xml:space="preserve"><value>Шаги</value></data>
+  <data name="HelpUndoHeading" xml:space="preserve"><value>Отмена изменений</value></data>
+  <data name="HelpWhatHeading" xml:space="preserve"><value>Что здесь показано</value></data>
+  <data name="HelpDoHeading" xml:space="preserve"><value>Что делать</value></data>
+  <data name="HelpStartIntro" xml:space="preserve"><value>Это приложение приводит в порядок файл настроек компилятора, по которому Wabbajack собирает ваш список модов. Оно читает папки Mod Organizer 2 (MO2), но никогда не меняет моды и ничего не компилирует. Это по-прежнему делается в Wabbajack.</value></data>
+  <data name="HelpStartSteps" xml:space="preserve"><value>1. Если список модов открыт в компиляторе Wabbajack, сначала закройте его там. Wabbajack во время работы сохраняет собственную копию настроек и может перезаписать изменения, сделанные здесь.
+2. Нажмите «[BrowseButton]» и выберите файл .compiler_settings. Обычно он лежит в главной папке экземпляра MO2, из которого вы компилируете.
+3. Просмотрите вкладки. Число на вкладке показывает, сколько элементов найдено. Чтобы проверить снова после изменений в MO2, нажмите «[AnalyzeButton]».
+4. Нажмите «[ApplyButton]». До этого файл настроек не меняется, а перед сохранением рядом создаётся резервная копия.
+5. Откройте список модов в Wabbajack и скомпилируйте его как обычно.</value></data>
+  <data name="HelpStartUndo" xml:space="preserve"><value>Чтобы вернуться к прежней версии, удалите или переименуйте текущий файл настроек. Затем дайте резервной копии, в имени которой есть дата и которая заканчивается на .bak, исходное имя файла настроек.</value></data>
+  <data name="HelpStaleWhat" xml:space="preserve"><value>Теги в файле настроек, которые указывают на уже не существующие файлы или папки либо записаны дважды. Они накапливаются, когда вы удаляете и переименовываете моды. Их удаление не меняет список модов.</value></data>
+  <data name="HelpStaleDo" xml:space="preserve"><value>• Отмеченные записи удаляются при нажатии «[ApplyButton]». Снимите отметку с тех, которые хотите сохранить.
+• Если вы переименовали мод, в его теге осталось старое имя. Добавьте тег в Wabbajack заново под новым именем.</value></data>
+  <data name="HelpRedundantWhat" xml:space="preserve"><value>Моды с тегом «[ListAlwaysEnabled]», которые и так включены во всех выбранных профилях, где они есть. Сейчас тег ничего не делает, но и не мешает.</value></data>
+  <data name="HelpRedundantDo" xml:space="preserve"><value>• Чтобы убрать тег, отметьте мод и нажмите «[ApplyButton]».
+• Не отмечайте мод, если позже можете его отключить, но хотите по-прежнему распространять.</value></data>
+  <data name="HelpDisabledWhat" xml:space="preserve"><value>Моды, отключённые во всех выбранных профилях. Wabbajack не включает их в список модов.</value></data>
+  <data name="HelpDisabledDo" xml:space="preserve"><value>• Если мод — это вариант, который пользователи могут включить сами, отметьте его. Он получит тег «[ListAlwaysEnabled]» и будет распространяться отключённым.
+• Если вы не хотите распространять мод, не отмечайте его.</value></data>
+  <data name="HelpNoDownloadWhat" xml:space="preserve"><value>Моды, которые будут скомпилированы, но которые не удаётся связать ни с одним архивом в папке загрузок. Часто это ваши собственные патчи или файлы, созданные такими программами, как BodySlide или DynDOLOD. Если Wabbajack не найдёт, откуда взялся файл, компиляция остановится с ошибкой.
+Это приблизительная проверка. Wabbajack сравнивает содержимое файлов, поэтому мод из этого списка всё равно может скомпилироваться.</value></data>
+  <data name="HelpNoDownloadDo" xml:space="preserve"><value>• Если мод был загружен, скачайте архив снова или переустановите мод.
+• Если файлы создали вы, выберите «[ListNoMatchInclude]». Этот тег добавляет только те файлы, которые Wabbajack больше нигде не находит.
+• В большинстве случаев избегайте «[ListInclude]». Этот тег добавляет все файлы, даже те, которые пользователи могли бы скачать, из-за чего список модов растёт и может распространять чужую работу.
+• Значок ⚑ показывает, сколько файлов Wabbajack уже обрабатывает без тега.</value></data>
+  <data name="HelpChangedWhat" xml:space="preserve"><value>Файлы, которые отличаются от архива, из которого установлен мод, или отсутствуют в нём. Часто мод сохраняет ваши личные настройки в своём файле конфигурации, и Wabbajack передал бы их всем.
+«[AnalyzeButton]» этого не проверяет. Чтобы начать, нажмите «[ScanButton]». Первое сканирование большого списка может занять 20 минут и больше, последующие проходят намного быстрее. Можно отменить и продолжить позже.
+Файлы в папке overwrite MO2 не сканируются, потому что Wabbajack никогда их не распространяет.</value></data>
+  <data name="HelpChangedDo" xml:space="preserve"><value>• Чтобы увидеть, что изменилось в текстовом файле, нажмите «[ShowDiffButton]».
+• Если вы не хотите распространять изменение, исправьте файл или переустановите мод, а затем просканируйте снова.
+• Если изменение сделано намеренно, нажмите «[MarkIntentionalButton]». Файл будет скрыт, пока снова не изменится.
+• Моды без архива проверить нельзя. Они перечислены внизу, просмотрите их файлы конфигурации сами.</value></data>
+  <data name="HelpWarningsWhat" xml:space="preserve"><value>Проблемы, из-за которых другие вкладки могут быть неполными, а компиляция может остановиться.</value></data>
+  <data name="HelpWarningsDo" xml:space="preserve"><value>• Не найден профиль или папка загрузок: исправьте это в настройках компилятора Wabbajack.
+• Загрузки без файла .meta или помеченные как неизвестные: найдите их на вкладке загрузок MO2 и используйте «Query Info» или скачайте их снова через MO2.
+• Список модов установлен через Wabbajack: откройте вместо него файл настроек в папке, из которой вы компилируете.</value></data>
+  <data name="HelpRemoveBody" xml:space="preserve"><value>Приложение сохраняет тему и язык, изменения, отмеченные как намеренные, и результаты прошлых сканирований. Кроме того, при каждом применении изменений оно сохраняет резервную копию файла настроек.
+Чтобы удалить всё это, выберите «[MenuTools]», затем «[MenuRemoveData]». После этого закройте приложение и удалите его файл .exe. Деинсталляция не нужна.</value></data>
 </root>

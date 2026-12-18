@@ -1,0 +1,74 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WabbajackPreprocessor.App.ViewModels"
+        xmlns:loc="using:WabbajackPreprocessor.App.Localization"
+        x:Class="WabbajackPreprocessor.App.Views.HelpWindow"
+        x:DataType="vm:HelpViewModel"
+        Title="{Binding [HelpTitle], Source={x:Static loc:L.Instance}}"
+        Width="820" Height="600" MinWidth="560" MinHeight="360"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/avalonia-logo.ico">
+
+    <Window.Styles>
+        <Style Selector="ListBoxItem" x:DataType="vm:HelpTopic">
+            <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+        </Style>
+        <!-- The text pane takes focus so it can be scrolled from the keyboard. -->
+        <Style Selector="Border.pane">
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        <Style Selector="Border.pane:focus-within">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}" />
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Margin="12">
+        <Button DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,10,0,0"
+                IsCancel="True" Click="OnCloseClicked"
+                Content="{Binding [CloseButton], Source={x:Static loc:L.Instance}}" />
+
+        <Grid ColumnDefinitions="220,*">
+            <ListBox x:Name="TopicList" Grid.Column="0"
+                     ItemsSource="{Binding Topics}" SelectedItem="{Binding SelectedTopic}"
+                     AutomationProperties.Name="{Binding [HelpTopicsAccessibleName], Source={x:Static loc:L.Instance}}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HelpTopic">
+                        <TextBlock TextWrapping="Wrap" Text="{Binding Title}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <Border Grid.Column="1" Classes="pane" Margin="10,0,0,0">
+                <ScrollViewer x:Name="TextPane" Focusable="True" KeyDown="OnTextPaneKeyDown"
+                              AutomationProperties.Name="{Binding SelectedTopic.Title}">
+                    <StackPanel Margin="10,4,18,10" Spacing="4">
+                        <TextBlock FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"
+                                   AutomationProperties.HeadingLevel="1"
+                                   Text="{Binding SelectedTopic.Title}" />
+                        <ItemsControl ItemsSource="{Binding SelectedTopic.Sections}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:HelpSection">
+                                    <StackPanel Margin="0,14,0,0">
+                                        <TextBlock FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                                                   AutomationProperties.HeadingLevel="2"
+                                                   IsVisible="{Binding HasHeading}" Text="{Binding Heading}" />
+                                        <ItemsControl ItemsSource="{Binding Paragraphs}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="x:String">
+                                                    <TextBlock TextWrapping="Wrap" LineHeight="21" Margin="0,5,0,0"
+                                                               Text="{Binding}" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

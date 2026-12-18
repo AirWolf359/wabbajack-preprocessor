@@ -20,6 +20,7 @@ public partial class MainWindow : Window
                 ? new RemoveDataWindow { DataContext = vm.CreateRemoveDataViewModel() }.ShowDialog(this)
                 : Task.CompletedTask,
             () => DataContext is MainViewModel { ChangedFiles.IsIdle: true });
+        OpenHelpCommand = new RelayCommand(OpenHelp);
         OpenAboutCommand = new AsyncRelayCommand(() =>
             new AboutWindow().ShowDialog(this));
         OpenRepoCommand = new AsyncRelayCommand(async () =>
@@ -77,6 +78,27 @@ public partial class MainWindow : Window
         };
     }
 
+    private HelpWindow? _help;
+
+    /// <summary>Not modal, so it can stay open while working through the tabs. Opens on
+    /// the current tab's topic, or on getting started before anything is analyzed.</summary>
+    private void OpenHelp()
+    {
+        var topic = DataContext is MainViewModel { HasAnalysis: true }
+            ? HelpViewModel.TopicForTab(Tabs.SelectedIndex)
+            : 0;
+        if (_help is not null)
+        {
+            _help.ShowTopic(topic);
+            _help.Activate();
+            return;
+        }
+        _help = new HelpWindow { DataContext = new HelpViewModel() };
+        _help.Closed += (_, _) => _help = null;
+        _help.ShowTopic(topic);
+        _help.Show(this);
+    }
+
     private void RemeasureTabs()
     {
         foreach (var tab in Tabs.Items.OfType<TabItem>())
@@ -88,6 +110,7 @@ public partial class MainWindow : Window
     public IRelayCommand ExitCommand { get; }
     public IAsyncRelayCommand OpenSettingsCommand { get; }
     public IAsyncRelayCommand OpenRemoveDataCommand { get; }
+    public IRelayCommand OpenHelpCommand { get; }
     public IAsyncRelayCommand OpenAboutCommand { get; }
     public IAsyncRelayCommand OpenRepoCommand { get; }
 
