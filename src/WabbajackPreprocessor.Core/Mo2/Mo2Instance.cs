@@ -74,6 +74,9 @@ public sealed class Mo2Instance
         };
     }
 
+    /// <summary>Reads the same folders again, picking up anything MO2 has changed since.</summary>
+    public Mo2Instance Reload() => Load(SourcePath, DownloadsPath);
+
     private static List<ModFolder> LoadMods(string modsPath)
     {
         var mods = new List<ModFolder>();

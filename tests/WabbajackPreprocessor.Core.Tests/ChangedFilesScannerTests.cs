@@ -411,4 +411,28 @@ public sealed class ChangedFilesScannerTests : IDisposable
         reloaded.Unmark(_root, file);
         Assert.False(reloaded.IsIntentional(_root, file));
     }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Updating_A_Mod_After_Loading_The_Instance_Compares_With_The_New_Archive(bool oldArchiveKept)
+    {
+        var old = ZipMod("Updated", new() { ["a.ini"] = "version one", ["b.txt"] = "first" });
+        var cache = new ScanCache();
+        var instance = Load(); // as the app does on Analyze, before the update
+        Assert.Empty(ChangedFilesScanner.Scan(Settings(), instance, cache).Changes);
+
+        // MO2 replaces the folder's files and points meta.ini at the new archive.
+        if (!oldArchiveKept)
+            File.Delete(Path.Combine(Downloads, old));
+        Directory.Delete(Path.Combine(Mods, "Updated"), recursive: true);
+        ZipMod("Updated", new() { ["a.ini"] = "version two", ["b.txt"] = "second", ["c.ini"] = "new" },
+            enabled: false); // already in the profile
+
+        var report = ChangedFilesScanner.Scan(Settings(), instance, cache);
+
+        Assert.Empty(report.Changes);
+        Assert.Empty(report.ModsWithoutArchive);
+        Assert.Equal(3, report.FilesChecked);
+    }
 }

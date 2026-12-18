@@ -45,12 +45,16 @@ public static class ChangedFilesScanner
 
     private sealed record Candidate(int ArchiveIndex, ArchiveEntryInfo Entry);
 
+    /// <summary>Scans the instance as it is on disk now. <paramref name="instance"/> only
+    /// says where it is: it may have been loaded long ago, and a mod updated in MO2 since
+    /// then would be compared with the archive of the version it replaced.</summary>
     public static ChangedFilesReport Scan(
         CompilerSettings settings, Mo2Instance instance, ScanCache cache,
         IProgress<ScanProgress>? progress = null, CancellationToken ct = default, int? maxParallelism = null)
     {
         var started = DateTimeOffset.Now;
         var stopwatch = Stopwatch.StartNew();
+        instance = instance.Reload();
         var profiles = ProfileState.Compute(settings, instance);
         var byIds = instance.Downloads
             .Where(d => !string.IsNullOrWhiteSpace(d.ModId) && !string.IsNullOrWhiteSpace(d.FileId))
